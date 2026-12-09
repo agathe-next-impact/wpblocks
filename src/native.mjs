@@ -295,6 +295,13 @@ const siteInfo = (opts = {}) => stack([
 /* Bandeau d'annonce : congés ou fermeture, affiché entre deux dates (à régler), refermable */
 const announcement = () => B("core/group", { align: "full", style: { spacing: { padding: { top: "0", bottom: "0" }, margin: { top: "0", bottom: "0" } } }, layout: { type: "default" } }, B("vitrine/announcement", { align: "full", message: "<strong>Fermeture estivale du 3 au 24 août.</strong> Les demandes de devis restent traitées sous 48 heures.", linkText: "Nous écrire", linkUrl: "#contact" }));
 
+/* Compte à rebours : événement, ouverture ou portes ouvertes, message de fin à l'échéance */
+const countdown = () => section("minimal", [
+  head({ eb: "Portes ouvertes", title: "Venez voir <em>l'atelier</em>", text: "Samedi 13 mars, de 10 h à 18 h : démonstrations de pose, devis sur place et café offert.", center: true }),
+  B("vitrine/countdown", { target: "2027-03-13T10:00", endMessage: "<strong>C'est aujourd'hui !</strong> Nous vous attendons jusqu'à 18 h, 12 rue des Tanneurs."}),
+  btns([["Préparer ma visite", "arrow", "#contact"]], { layout: { type: "flex", justifyContent: "center" } }),
+]);
+
 /* Liste à aperçu : services en grandes lignes, photo qui suit le curseur au survol */
 const hoverItem = (title, meta) => B("vitrine/hover-item", { title, meta, url: "#" });
 const hoverList = () => section("minimal", [
@@ -462,6 +469,7 @@ export const nativePatterns = [
   S("native-bento", "Grille bento", "Grille native à tuiles de tailles différentes (réglages Largeur et Hauteur de chaque tuile), compteurs et carte accent.", bento()),
   S("native-story", "Récit au défilement", "Colonne gauche collante (position sticky native) et étapes qui apparaissent une à une à droite.", story()),
   S("native-announcement", "Bandeau d'annonce", "Bloc « Bandeau d'annonce » pleine largeur : message, lien, bouton de fermeture mémorisé. Dates de début et de fin dans les réglages ; à placer en haut de page ou dans l'en-tête du site.", announcement()),
+  S("native-countdown", "Compte à rebours", "Bloc « Compte à rebours » centré sous un en-tête et au-dessus d'un bouton : jours, heures, minutes, secondes jusqu'à la date choisie, puis message de fin, bloc masqué ou compteur à zéro.", countdown()),
   S("native-hover-list", "Services en liste à aperçu", "Bloc « Liste à aperçu » : cinq métiers en grandes lignes numérotées ; au survol, la photo du métier suit le curseur, sur mobile elle s'affiche en miniature. Photos à choisir dans chaque ligne.", hoverList()),
   S("native-timeline", "Frise chronologique", "Bloc « Frise chronologique » : cinq étapes alternées de part et d'autre d'une ligne qui se remplit au défilement ; année, titre, texte et photo facultative dans chaque étape.", timeline()),
   S("native-price-list", "Carte des prestations", "Prestations par catégorie en cartes : nom, détail ou durée, pointillés de liaison et prix (style de groupe « Pointillés »). Le style s'applique aussi à tout groupe « Ligne » inséré librement.", priceList()),

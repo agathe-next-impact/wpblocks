@@ -87,7 +87,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 
 **Compositions HTML (29)** : le contenu est un bloc « HTML personnalisé » ; textes, liens et images se modifient dans le code du bloc. Pour une photo, remplacez `<div class="vx-media" …></div>` par `<div class="vx-media"><img src="…" alt="…"></div>`.
 
-**Compositions natives (22)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
+**Compositions natives (23)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
 
 | Besoin | Outil WordPress utilisé |
 | --- | --- |
@@ -99,6 +99,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 | Services en liste à aperçu | Bloc **Liste à aperçu** : cinq lignes numérotées (titre, détail, lien) ; photo d'aperçu à choisir dans chaque ligne |
 | Frise chronologique | Bloc **Frise chronologique** : cinq étapes (groupes : année en sur-titre, titre, texte, Couverture facultative) alternées de part et d'autre de la ligne |
 | Bandeau d'annonce | Bloc **Bandeau d'annonce** pleine largeur : message (gras possible), lien, fermeture mémorisée ; dates de début et de fin dans le panneau « Programmation » |
+| Compte à rebours | Bloc **Compte à rebours** centré entre l'en-tête et le bouton : date et heure de l'événement, message de fin tapé dans le bloc, comportement à l'échéance dans le panneau « Échéance » |
 | Carte des prestations | Grille de cartes par catégorie ; chaque prestation : une ligne « nom, pointillés, prix » (style de groupe **Pointillés**) et son détail en dessous |
 | Prestations en onglets | En-tête puis bloc **Onglets** en largeur « large » : dans chaque onglet, colonnes avec titre, texte, liste cochée, bouton et Couverture pour la photo |
 | Simulateur de devis | En-tête puis bloc **Simulateur de devis** en largeur « large » : questions à gauche, estimation collante à droite (barre de prix collée en bas de l'écran sur mobile) |
@@ -141,7 +142,7 @@ Pour changer de style : sélectionner la section, panneau Styles, choisir « Vit
 
 ### Structure verrouillée
 
-Chaque composition livrée (22 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
+Chaque composition livrée (23 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
 
 | Possible | Impossible |
 | --- | --- |
@@ -187,7 +188,7 @@ Les anciennes classes restent reconnues pour les contenus existants (Avancé ›
 
 ## Blocs Vitrine (API Interactivity)
 
-Quinze besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
+Seize besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
 
 | Bloc | Réglages | Côté visiteur |
 | --- | --- | --- |
@@ -201,6 +202,7 @@ Quinze besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vra
 | **Liste à aperçu** `vitrine/hover-list` et **Ligne à aperçu** `vitrine/hover-item` | Liste : numérotation, « Aperçu qui suit le curseur », format des photos (4:5, 1:1, 4:3, 3:2), taille du texte, couleurs. Ligne : titre et détail tapés dans la ligne, photo choisie dans la miniature puis « Remplacer la photo » dans la barre d'outils, lien et texte alternatif dans les réglages | Avec une souris et au moins 640 px de large : la photo de la ligne survolée apparaît sous le curseur et le suit avec une légère traîne, les autres lignes s'atténuent, la flèche pivote. Au clavier, la photo de la ligne focalisée apparaît à droite. Sur écran tactile ou étroit : miniature fixe dans la ligne, détail sous le titre. Sans JavaScript ou si moins d'animations est demandé : photo fixe à droite de la ligne survolée. Toute la ligne est un lien ; liste `ol` si numérotée. |
 | **Frise chronologique** `vitrine/timeline` | Disposition alternée ou ligne à gauche, « Ligne qui se remplit au défilement ». Chaque étape est un Groupe libre : année, titre, texte, photo, bouton | Ligne de fond et ligne d'accent qui se remplit jusqu'à 60 % de la hauteur de l'écran ; la pastille de chaque étape atteinte se remplit. Une colonne sous 640 px de large du bloc. Sans JavaScript ou si le visiteur demande moins d'animations : ligne pleine, pastilles pleines. Le défilement n'est écouté que lorsque la frise est proche de l'écran. |
 | **Bandeau d'annonce** `vitrine/announcement` | Message et texte du lien tapés dans le bandeau, adresse du lien, début et fin (date et heure du site), ton (accent, encre, doux), « Le visiteur peut le fermer », « Reste en haut au défilement » | S'affiche seul entre les deux dates, sans republier la page. Fermé, il reste masqué pour ce visiteur jusqu'à ce que le message ou les dates changent. Voir « Bandeau d'annonce » plus bas. |
+| **Compte à rebours** `vitrine/countdown` | Date et heure (heure du site), « Une fois la date passée » (message de fin, masquer le bloc, laisser à zéro), présentation Cartes ou Sobre, jours, secondes, date en toutes lettres, alignement, taille du texte | Jours, heures, minutes, secondes recalculés chaque seconde depuis l'échéance absolue : une page en cache reste exacte. Sans les jours, les heures comptent le total. Libellés au singulier ou au pluriel. Voir « Compte à rebours » plus bas. |
 | **Onglets** `vitrine/tabs` et **Onglet** `vitrine/tab` | Voir « Onglets » ci-dessous | Barre d'onglets accessible, accordéon sous la largeur choisie, ouverture par lien |
 | **Simulateur de devis** `vitrine/estimate` et **Question du simulateur** `vitrine/estimate-question` | Voir « Simulateur de devis » ci-dessous | Fourchette recalculée à chaque choix, détail transmis au formulaire de contact |
 | **Carte (chargée au clic)** `vitrine/map` | Adresse (vide : celle des Coordonnées Vitrine), latitude et longitude, zoom 10 à 19, format 16:9, 3:2, 4:3 ou 1:1 (carré sur mobile), texte du bouton, « Se souvenir du choix » | Voir « Carte chargée au clic » ci-dessous |
@@ -260,7 +262,7 @@ Vérifié dans WordPress 6.9.4 avec un visiteur sur le fuseau de New York et le 
 
 Les compositions natives ne contiennent aucun HTML écrit à la main. `src/native.mjs` décrit des arbres de blocs ; `tools/serialize-native.mjs` les passe à `createBlock()` puis `serialize()` de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library` à l'étiquette npm `wp-6.9`) et écrit `src/native/*.html`. Le balisage est donc celui que l'éditeur produirait lui-même.
 
-Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 22 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 92 fichiers et 2 184 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
+Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 23 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 94 fichiers et 2 200 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
 
 ```bash
 cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd .. && node build.mjs
@@ -284,6 +286,26 @@ Fonctionnement, y compris avec un cache de pages :
 3. Le module `view.js` affiche ou masque le bandeau à l'heure exacte si la page reste ouverte, et gère la fermeture : le focus passe au contenu qui suit.
 
 L'éditeur affiche l'état calculé au-dessus du bandeau, qui reste toujours visible pour être modifié : « Affiché sur le site jusqu'au… », « Programmé : affiché à partir du… », « Terminé : le bandeau n'est plus affiché sur le site », ou une erreur si la fin précède le début.
+
+## Compte à rebours
+
+Pour un événement, une ouverture, des portes ouvertes ou la fin d'une offre. Reprend le compte à rebours du héros Mesh sous forme de bloc autonome.
+
+| Réglage | Effet |
+|---|---|
+| Date et heure | Fuseau de Réglages › Général. Sans date, rien n'est affiché sur le site ; l'éditeur le signale |
+| Une fois la date passée | **Afficher le message de fin** (tapé dans le bloc, gras, italique et lien possibles ; sans message, le compteur reste à zéro), **Masquer le bloc**, ou **Laisser le compteur à zéro** |
+| Présentation | **Cartes** : une carte par unité, fond tiré de la couleur du texte, donc lisible sur une section claire ou foncée. **Sobre** : grands chiffres séparés par deux points |
+| Jours, Secondes | Sans les jours, les heures comptent le total (52 heures) |
+| Date en toutes lettres | « Le 13 mars 2027 à 10 h » sous le compteur, dans une balise `time` |
+
+Fonctionnement :
+
+1. Le serveur écrit le temps restant au moment du rendu, l'échéance absolue (`data-vx-target`, en millisecondes) et le comportement choisi. Après l'échéance avec « Masquer le bloc », rien n'est écrit.
+2. Le module `view.js` recalcule dès le chargement, puis à chaque changement de seconde de l'horloge (pas de dérive), et se recale quand l'onglet revient au premier plan. Une page servie depuis un cache affiche donc le bon temps restant ; à l'échéance, le message de fin remplace le compteur (ou le bloc disparaît) sans rechargement.
+3. Accessibilité : le compteur porte `role="timer"` (non annoncé à chaque seconde par les lecteurs d'écran) et un libellé « Temps restant avant le… » ; le message de fin est annoncé (`role="status"`). Rien n'est animé.
+
+Dans l'éditeur, l'aperçu tourne en direct, l'état de l'échéance est rappelé en tête des réglages et le message de fin reste modifiable dans un cadre pointillé, même avant l'échéance.
 
 ## Onglets
 

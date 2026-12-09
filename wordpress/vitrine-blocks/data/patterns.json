@@ -528,6 +528,18 @@
     "viewportWidth": 1280
   },
   {
+    "slug": "vitrine/native-countdown",
+    "file": "native-countdown.html",
+    "title": "Compte à rebours",
+    "description": "Bloc « Compte à rebours » centré sous un en-tête et au-dessus d'un bouton : jours, heures, minutes, secondes jusqu'à la date choisie, puis message de fin, bloc masqué ou compteur à zéro.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
     "slug": "vitrine/native-hover-list",
     "file": "native-hover-list.html",
     "title": "Services en liste à aperçu",

@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/countdown",
+	"title": "Compte à rebours",
+	"category": "vitrine",
+	"icon": "clock",
+	"description": "Temps restant avant un événement, une ouverture ou des portes ouvertes, mis à jour chaque seconde. À l'échéance : message de votre choix, bloc masqué ou compteur à zéro.",
+	"keywords": [ "compte à rebours", "minuteur", "événement", "ouverture", "portes ouvertes", "lancement", "date" ],
+	"textdomain": "vitrine-blocks",
+	"attributes": {
+		"target": { "type": "string", "default": "" },
+		"showDays": { "type": "boolean", "default": true },
+		"showSeconds": { "type": "boolean", "default": true },
+		"showDate": { "type": "boolean", "default": true },
+		"afterEnd": { "type": "string", "enum": [ "message", "hide", "zeros" ], "default": "message" },
+		"endMessage": { "type": "string", "default": "", "role": "content" },
+		"look": { "type": "string", "enum": [ "cards", "plain" ], "default": "cards" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"spacing": { "margin": [ "top", "bottom" ] },
+		"typography": { "fontSize": true, "textAlign": true }
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

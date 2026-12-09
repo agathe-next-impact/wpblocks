@@ -5,7 +5,7 @@
 	var be = wp.blockEditor;
 	var C = wp.components;
 	var __ = wp.i18n.__;
-	var fmt = function ( v ) { return v ? wp.date.dateI18n( 'j F Y à G \\h i', v ).replace( ' h 00', ' h' ) : ''; };
+	var fmt = function ( v ) { return v ? wp.date.dateI18n( 'j F Y à G \\h i', wp.date.getDate( v ) ).replace( ' h 00', ' h' ) : ''; };
 	wp.blocks.registerBlockType( 'vitrine/announcement', {
 		edit: function ( props ) {
 			var a = props.attributes, set = props.setAttributes;
