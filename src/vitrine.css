@@ -2,7 +2,9 @@
 
 /* =====================================================================
    VITRINE · librairie de sections pour sites vitrines
-   @S(nom) est remplacé au build par .vx:is([data-vx="nom"], .is-style-vx-nom, .is-style-vx-nom *)
+   @S(nom) cible au build : une section .vx[data-vx="nom"], une section HTML dans un Groupe
+   porteur (.vx-host.is-style-vx-nom .vx) et tout bloc portant le style de section « nom ».
+   @SECTIONS désigne tout bloc portant l'un des 9 styles de section (hors Groupe porteur).
    ===================================================================== */
 
 @property --m1x { syntax: "<percentage>"; inherits: false; initial-value: 15%; }
@@ -15,7 +17,7 @@
 @property --m4y { syntax: "<percentage>"; inherits: false; initial-value: 80%; }
 
 /* ---------- 1. Moteur de styles ---------- */
-.vx {
+.vx, @SECTIONS {
   --v-bg: var(--paper); --v-surface: var(--paper-2); --v-card: var(--paper);
   --v-ink: var(--ink); --v-muted: var(--ink-muted); --v-line: var(--line);
   --v-accent: var(--minimal-accent); --v-on-accent: var(--minimal-on-accent);
@@ -28,6 +30,8 @@
   --v-shadow: none; --v-shadow-h: var(--shadow-soft);
   --v-bw: 1px; --v-card-pad: var(--space-8); --v-pad: var(--space-24);
   --v-btn-case: none; --v-btn-track: 0;
+}
+.vx {
   position: relative; isolation: isolate; overflow: clip;
   background: var(--v-bg); color: var(--v-ink);
   font-family: var(--v-fb); font-size: 16px; line-height: 1.6;
@@ -36,10 +40,17 @@
   transition: background-color var(--dur-medium) var(--ease-out), color var(--dur-medium) var(--ease-out);
 }
 .vx *, .vx *::before, .vx *::after { box-sizing: border-box; }
+/* Bloc portant un style de section : couleurs et polices viennent de theme.json (style_data),
+   le CSS n'ajoute que le support des fonds animés. */
+@SECTIONS { position: relative; isolation: isolate; }
+/* Sections pleine largeur empilées : pas d’espace de bloc entre elles (fonds bord à bord). */
+:where(.is-layout-constrained, .is-layout-flow) > :is(@SECTIONS, .vx-host).alignfull + :is(@SECTIONS, .vx-host).alignfull { margin-block-start: 0; }
+:is(@S(aurora), @S(mesh), @S(dark)):not(.vx) { overflow: clip; }
 :where(.vx) a { color: inherit; }
 .vx img { max-width: 100%; display: block; }
 
 @S(swiss) {
+  --v-card-r: 0px; --v-card-bx: 0px; --v-card-bb: 0px; --v-card-px: 0px; --v-card-pb: 0px; --v-card-pt: var(--space-6); --v-card-bc: var(--v-ink); --v-card-bg: transparent;
   --v-bg: var(--swiss-paper); --v-surface: var(--swiss-paper); --v-card: var(--swiss-paper);
   --v-ink: var(--swiss-ink); --v-muted: var(--swiss-muted); --v-line: var(--swiss-ink);
   --v-accent: var(--swiss-red); --v-on-accent: var(--swiss-on-red);
@@ -71,6 +82,7 @@
   --v-shadow: none; --v-shadow-h: var(--shadow-soft); --v-bw: 0px;
 }
 @S(editorial) {
+  --v-card-r: 0px; --v-card-bx: 0px; --v-card-bb: 0px; --v-card-px: 0px; --v-card-pb: 0px; --v-card-pt: var(--space-6); --v-card-bc: var(--v-ink); --v-card-bg: transparent;
   --v-bg: var(--ed-paper); --v-surface: var(--ed-paper); --v-card: var(--ed-paper);
   --v-ink: var(--ed-ink); --v-muted: var(--ed-muted); --v-line: var(--ed-ink);
   --v-accent: var(--ed-ink); --v-on-accent: var(--ed-paper);
@@ -912,8 +924,8 @@
 /* =====================================================================
    13. WordPress : neutralise les marges du groupe porteur de style
    ===================================================================== */
-.wp-block-group[class*="is-style-vx-"]:not(.vx) { padding: 0 !important; margin-block: 0 !important; max-width: none; }
-.wp-block-group[class*="is-style-vx-"]:not(.vx) > .vx { margin: 0; }
+.vx-host { padding: 0 !important; margin-block: 0 !important; max-width: none; background: none !important; }
+.vx-host > .vx { margin: 0; }
 
 /* =====================================================================
    14. Compositions natives : blocs Gutenberg de base (Groupe, Titre,

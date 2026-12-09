@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { components, STYLES } from "./src/components.mjs";
 import { nativePatterns } from "./src/native.mjs";
+import { readEngine, presets, sectionStyles, blockStyles, engineRootCss, themeJson, themeVariations, darkPaletteVariation } from "./src/wp.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, "src");
@@ -16,32 +17,67 @@ const STYLE_LABELS = { minimal: "Minimal", swiss: "Swiss", material: "Material",
 const write = (p, s) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 
-/* ---------- 1. tokens.json → tokens.css ---------- */
+/* ---------- 1. tokens.json → tokens.css ----------
+   Chaque variable lit d'abord le préréglage WordPress de même nom (--wp--preset--…),
+   puis retombe sur la valeur du jeton : hors WordPress rien ne change, dans WordPress
+   une couleur modifiée dans l'éditeur de site se répercute sur toute la librairie. */
 const tokens = JSON.parse(fs.readFileSync(path.join(SRC, "tokens.json"), "utf8"));
+const fonts = JSON.parse(fs.readFileSync(path.join(SRC, "fonts", "fonts.json"), "utf8"));
 const themes = tokens.color.themes.map((t) => t.id);
 const colorVal = (v) => (typeof v === "string" && /^\{.+\}$/.test(v) ? `var(--${v.slice(1, -1)})` : v);
-function themeBlock(theme) {
+function themeBlock(theme, bridge) {
   return tokens.color.tokens.map((t) => {
-    const v = typeof t.value === "string" ? (theme === themes[0] ? t.value : null) : (t.value[theme] ?? (theme === themes[0] ? null : null));
-    return v == null ? null : `  --${t.name}: ${colorVal(v)};`;
+    const v = typeof t.value === "string" ? (theme === themes[0] ? t.value : null) : (t.value[theme] ?? null);
+    if (v == null) return null;
+    const val = colorVal(v);
+    return `  --${t.name}: ${bridge && !/^var\(/.test(val) ? `var(--wp--preset--color--${t.name}, ${val})` : val};`;
   }).filter(Boolean).join("\n");
 }
-let tokensCss = `/* Vitrine — generated from tokens.json */\n:root, [data-theme="${themes[0]}"] {\n${themeBlock(themes[0])}\n`;
-tokensCss += tokens.shadow.tokens.map((t) => `  --${t.name}: ${t.value};`).join("\n") + "\n}\n";
-for (const th of themes.slice(1)) tokensCss += `[data-theme="${th}"] {\n${themeBlock(th)}\n}\n`;
+let tokensCss = `/* Vitrine · généré depuis tokens.json. Chaque variable lit d'abord le préréglage WordPress de même nom. */\n:root, [data-theme="${themes[0]}"] {\n${themeBlock(themes[0], true)}\n`;
+tokensCss += tokens.shadow.tokens.map((t) => `  --${t.name}: var(--wp--preset--shadow--${t.name.replace(/^shadow-/, "")}, ${t.value});`).join("\n") + "\n}\n";
+for (const th of themes.slice(1)) tokensCss += `[data-theme="${th}"] {\n${themeBlock(th, false)}\n}\n`;
 tokensCss += ":root {\n";
-for (const fam of ["spacing", "radius", "duration", "easing"]) tokensCss += tokens[fam].tokens.map((t) => `  --${t.name}: ${t.value};`).join("\n") + "\n";
-tokensCss += Object.entries(tokens.type.families).map(([k, v]) => `  --font-${k}: ${v};`).join("\n") + "\n}\n";
-tokensCss += `@media (prefers-color-scheme: dark) {\n  .vx-auto-dark {\n${themeBlock("dark").replace(/^ {2}/gm, "    ")}\n  }\n}\n`;
+tokensCss += tokens.spacing.tokens.map((t) => `  --${t.name}: var(--wp--preset--spacing--${t.name}, ${t.value});`).join("\n") + "\n";
+for (const fam of ["radius", "duration", "easing"]) tokensCss += tokens[fam].tokens.map((t) => `  --${t.name}: ${t.value};`).join("\n") + "\n";
+tokensCss += Object.entries(tokens.type.families).map(([k, v]) => `  --font-${k}: var(--wp--preset--font-family--${k}, ${v});`).join("\n") + "\n}\n";
+tokensCss += `@media (prefers-color-scheme: dark) {\n  .vx-auto-dark {\n${themeBlock("dark", false).replace(/^ {2}/gm, "    ")}\n  }\n}\n`;
+const fontFaceCss = (base) => fonts.map((f) => `@font-face { font-family: "${f.family}"; font-style: ${f.style}; font-weight: ${f.weight}; font-display: swap; src: url("${base}${f.file}") format("woff2"); unicode-range: ${f.unicodeRange}; }`).join("\n") + "\n";
 
-/* ---------- 2. CSS : macro @S(style) ---------- */
-const css = fs.readFileSync(path.join(SRC, "vitrine.css"), "utf8")
-  .replace(/@S\((\w+)\)/g, (_, s) => `.vx:is([data-vx="${s}"], .is-style-vx-${s}, .is-style-vx-${s} *)`);
+/* ---------- 2. CSS : macros @S(style) et @SECTIONS ----------
+   @S(x) cible : une section HTML .vx[data-vx=x], une section HTML posée dans un Groupe
+   porteur (.vx-host.is-style-vx-x .vx), ou tout bloc auquel le style de section x est appliqué. */
+const SECTIONS = `:is(${STYLES.map((s) => `.is-style-vx-${s}`).join(", ")}):not(.vx-host)`;
+const cssSrc = fs.readFileSync(path.join(SRC, "vitrine.css"), "utf8");
+const cssBody = cssSrc
+  .replace(/@SECTIONS/g, SECTIONS)
+  .replace(/@S\((\w+)\)/g, (_, s) => `:is(.vx[data-vx="${s}"], .vx-host.is-style-vx-${s} .vx, .is-style-vx-${s}:not(.vx-host))`);
+const css = cssBody; // bundle (artifact) : garde l'@import Google Fonts
+const cssWp = cssBody.replace(/^@import url\([^)]*\);\n/, ""); // WordPress : polices locales via theme.json
 const js = fs.readFileSync(path.join(SRC, "vitrine.js"), "utf8");
 if (/<\/script|<!--/i.test(js)) throw new Error("bundle.js contient </script ou <!--");
 if (/<\/style/i.test(css)) throw new Error("bundle.css contient </style");
 
-/* ---------- 3. Plugin WordPress ---------- */
+/* ---------- 3. WordPress : extension + thème ---------- */
+const VERSION = "2.0.0";
+const REQUIRES = "6.6";
+const engine = readEngine(cssSrc);
+const sections = sectionStyles(tokens, engine);
+const blockStyleList = [...sections.map(({ style, ...rest }) => rest), ...blockStyles()];
+const fill = (txt) => txt.replace(/\{\{VERSION\}\}/g, VERSION).replace(/\{\{REQUIRES\}\}/g, REQUIRES);
+function copyTree(from, to) {
+  for (const e of fs.readdirSync(from, { withFileTypes: true })) {
+    const a = path.join(from, e.name), b = path.join(to, e.name);
+    if (e.isDirectory()) copyTree(a, b);
+    else if (/\.(php|css|html|txt|json)$/.test(e.name)) write(b, fill(fs.readFileSync(a, "utf8")));
+    else { fs.mkdirSync(to, { recursive: true }); fs.copyFileSync(a, b); }
+  }
+}
+const THEME = path.join(ROOT, "wordpress", "vitrine-theme");
+fs.rmSync(WP, { recursive: true, force: true });
+fs.rmSync(THEME, { recursive: true, force: true });
+
+// 3a. Extension
+copyTree(path.join(SRC, "wp-plugin"), WP);
 const styleOf = (c) => (c.style === "switch" ? (c.html.match(/data-vx="(\w+)"/) || [])[1] || "minimal" : c.style);
 const stripForWp = (html) => html
   .replace(/^(<(?:section|footer)[^>]*?) data-vx="\w+"/, "$1")
@@ -52,154 +88,34 @@ const patterns = [];
 for (const c of components) {
   const slug = kebab(c.name);
   const st = styleOf(c);
-  const body = `<!-- wp:group {"align":"full","className":"is-style-vx-${st}","layout":{"type":"default"}} -->\n<div class="wp-block-group alignfull is-style-vx-${st}"><!-- wp:html -->\n${stripForWp(c.html)}\n<!-- /wp:html --></div>\n<!-- /wp:group -->\n`;
+  const body = `<!-- wp:group {"align":"full","className":"vx-host is-style-vx-${st}","layout":{"type":"default"}} -->\n<div class="wp-block-group alignfull vx-host is-style-vx-${st}"><!-- wp:html -->\n${stripForWp(c.html)}\n<!-- /wp:html --></div>\n<!-- /wp:group -->\n`;
   write(path.join(WP, "patterns", `${slug}.html`), body);
   patterns.push({ slug: `vitrine/${slug}`, file: `${slug}.html`, title: `${c.name} · ${c.subtitle}`, description: c.summary, categories: ["vitrine", catOf(c.group)], style: st, viewportWidth: 1280 });
 }
 for (const n of nativePatterns) {
   write(path.join(WP, "patterns", `${n.slug}.html`), n.content + "\n");
-  patterns.push({ slug: `vitrine/${n.slug}`, file: `${n.slug}.html`, title: n.title, description: n.description, categories: ["vitrine", "vitrine-natifs"], style: n.style, viewportWidth: 1280 });
+  patterns.push({ slug: `vitrine/${n.slug}`, file: `${n.slug}.html`, title: n.title, description: n.description, categories: ["vitrine", "vitrine-natifs"], style: n.style, viewportWidth: 1280, ...(n.blockTypes ? { blockTypes: n.blockTypes } : {}) });
 }
-write(path.join(WP, "patterns.json"), JSON.stringify(patterns, null, 2) + "\n");
+const json = (o) => JSON.stringify(o, null, 2) + "\n";
+write(path.join(WP, "data", "patterns.json"), json(patterns));
+write(path.join(WP, "data", "presets.json"), json(presets(tokens, fonts, { fontSrc: (f) => `{{FONTS}}${f}` })));
+write(path.join(WP, "data", "block-styles.json"), json(blockStyleList));
 write(path.join(WP, "assets", "vitrine-tokens.css"), tokensCss);
-write(path.join(WP, "assets", "vitrine.css"), css);
+write(path.join(WP, "assets", "vitrine-fonts.css"), fontFaceCss("fonts/"));
+write(path.join(WP, "assets", "vitrine.css"), cssWp);
 write(path.join(WP, "assets", "vitrine.js"), js);
+for (const f of fonts) { fs.mkdirSync(path.join(WP, "assets", "fonts"), { recursive: true }); fs.copyFileSync(path.join(SRC, "fonts", f.file), path.join(WP, "assets", "fonts", f.file)); }
 
-const phpStyles = STYLES.map((s) => `\t\t'${s}' => '${STYLE_LABELS[s]}',`).join("\n");
-write(path.join(WP, "vitrine-blocks.php"), `<?php
-/**
- * Plugin Name:       Vitrine Blocks
- * Description:       ${components.length} sections de site vitrine animées et ${nativePatterns.length} sections en blocs natifs éditables (héros, services, tarifs, galerie, FAQ, contact…) en 9 styles : Minimal, Swiss, Material, Bento, Éditorial, Scroll storytelling, Dark mode, Aurora, Mesh gradient.
- * Version:           1.1.0
- * Requires at least: 6.6
- * Requires PHP:      7.4
- * License:           GPL-2.0-or-later
- * Text Domain:       vitrine-blocks
- */
+// 3b. Thème bloc
+copyTree(path.join(SRC, "wp-theme"), THEME);
+const themeSettings = presets(tokens, fonts, { fontSrc: (f) => `file:./assets/fonts/${f}` });
+write(path.join(THEME, "theme.json"), json(themeJson(themeSettings, sections, engineRootCss(tokens, engine.minimal))));
+for (const v of themeVariations(sections, (st) => engineRootCss(tokens, engine[st]))) write(path.join(THEME, "styles", v.file), json(v.json));
+write(path.join(THEME, "styles", "minimal-nuit.json"), json(darkPaletteVariation(tokens, themeSettings.color.palette)));
+for (const f of fonts) { fs.mkdirSync(path.join(THEME, "assets", "fonts"), { recursive: true }); fs.copyFileSync(path.join(SRC, "fonts", f.file), path.join(THEME, "assets", "fonts", f.file)); }
 
-defined( 'ABSPATH' ) || exit;
-
-define( 'VITRINE_BLOCKS_VERSION', '1.1.0' );
-
-/** Les 9 styles, proposés comme variations du bloc Groupe. */
-function vitrine_blocks_styles() {
-	return array(
-${phpStyles}
-	);
-}
-
-/**
- * Feuilles de style en façade comme dans l'éditeur (iframe).
- * Le script n'est chargé qu'en façade : dans l'éditeur, les textes restent intacts et modifiables
- * (le découpage des titres en mots et les compteurs ne s'y appliquent pas).
- */
-add_action( 'enqueue_block_assets', function () {
-	$base = plugin_dir_url( __FILE__ ) . 'assets/';
-	wp_enqueue_style( 'vitrine-tokens', $base . 'vitrine-tokens.css', array(), VITRINE_BLOCKS_VERSION );
-	wp_enqueue_style( 'vitrine', $base . 'vitrine.css', array( 'vitrine-tokens' ), VITRINE_BLOCKS_VERSION );
-	if ( is_admin() ) {
-		return;
-	}
-	wp_enqueue_script( 'vitrine', $base . 'vitrine.js', array(), VITRINE_BLOCKS_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-} );
-
-/** Ajoute la classe vx-js au plus tôt pour éviter un flash de contenu avant les révélations. */
-add_action( 'wp_head', function () {
-	echo "<script>document.documentElement.classList.add('vx-js');</script>\\n";
-}, 1 );
-
-add_action( 'init', function () {
-	foreach ( vitrine_blocks_styles() as $slug => $label ) {
-		register_block_style( 'core/group', array( 'name' => 'vx-' . $slug, 'label' => 'Vitrine · ' . $label ) );
-	}
-
-	register_block_pattern_category( 'vitrine', array( 'label' => 'Vitrine' ) );
-	register_block_pattern_category( 'vitrine-heros', array( 'label' => 'Vitrine · Héros' ) );
-	register_block_pattern_category( 'vitrine-sections', array( 'label' => 'Vitrine · Sections' ) );
-	register_block_pattern_category( 'vitrine-signature', array( 'label' => 'Vitrine · Mises en page signature' ) );
-	register_block_pattern_category( 'vitrine-micro', array( 'label' => 'Vitrine · Micro-animations' ) );
-	register_block_pattern_category( 'vitrine-natifs', array( 'label' => 'Vitrine · Blocs natifs (éditables)' ) );
-
-	$manifest = json_decode( file_get_contents( __DIR__ . '/patterns.json' ), true );
-	if ( ! is_array( $manifest ) ) {
-		return;
-	}
-	foreach ( $manifest as $p ) {
-		$file = __DIR__ . '/patterns/' . basename( $p['file'] );
-		if ( ! is_readable( $file ) ) {
-			continue;
-		}
-		register_block_pattern( $p['slug'], array(
-			'title'         => $p['title'],
-			'description'   => $p['description'],
-			'categories'    => $p['categories'],
-			'content'       => file_get_contents( $file ),
-			'viewportWidth' => $p['viewportWidth'],
-			'keywords'      => array( 'vitrine', $p['style'] ),
-		) );
-	}
-} );
-`);
-
-const palette = tokens.color.tokens.filter((t) => !/^(minimal-|.*-on-|bento-on)/.test(t.name)).map((t) => {
-  const v = typeof t.value === "string" ? t.value : t.value.light;
-  return /^\{/.test(v) ? null : { slug: t.name, name: t.name, color: v };
-}).filter(Boolean);
-write(path.join(WP, "theme-json-snippet.json"), JSON.stringify({
-  $schema: "https://schemas.wp.org/trunk/theme.json", version: 3,
-  settings: {
-    color: { palette },
-    typography: { fontFamilies: Object.entries(tokens.type.families).map(([k, v]) => ({ slug: k, name: k, fontFamily: v })) },
-    spacing: { spacingSizes: tokens.spacing.tokens.map((t, i) => ({ slug: t.name, name: t.name, size: t.value })) }
-  }
-}, null, 2) + "\n");
-
-write(path.join(WP, "readme.txt"), `=== Vitrine Blocks ===
-Requires at least: 6.6
-Tested up to: 6.9
-Stable tag: 1.1.0
-License: GPLv2 or later
-
-${components.length} sections de site vitrine animées et ${nativePatterns.length} sections en blocs natifs éditables, en 9 styles.
-
-== Installation ==
-1. Copier le dossier vitrine-blocks dans wp-content/plugins/ (ou le zipper et l'envoyer par Extensions > Ajouter).
-2. Activer « Vitrine Blocks ».
-3. Dans l'éditeur : Insérer (+) > Compositions > Vitrine.
-
-== Changer de style ==
-Chaque composition est un bloc Groupe pleine largeur. Sélectionnez ce Groupe, puis Styles dans la barre latérale :
-Minimal, Swiss, Material, Bento, Éditorial, Scroll storytelling, Dark mode, Aurora, Mesh gradient.
-
-== Deux familles de compositions ==
-1. Vitrine · Blocs natifs (éditables) : ${nativePatterns.length} sections (${nativePatterns.map((n) => n.title.replace(/ éditables?$/, "")).join(", ")})
-   construites uniquement avec des blocs de base. Chaque titre, paragraphe, bouton, question ou prix se modifie
-   directement dans l'éditeur, comme n'importe quel contenu WordPress.
-2. Les autres catégories : ${components.length} sections complètes dans un bloc HTML personnalisé. Rendu et animations
-   identiques à la librairie, mais textes et images se modifient dans le code du bloc.
-   Remplacez un <div class="vx-media"> par <div class="vx-media"><img src="..." alt="..."></div> pour mettre une photo.
-
-== Animer un bloc natif ==
-Bloc sélectionné > Avancé > Classe(s) CSS additionnelle(s) :
-vx-reveal (apparition), vx-reveal--blur, vx-reveal--scale, vx-reveal--left, vx-reveal--right, vx-reveal--mask,
-vx-split (titre mot par mot), vx-count (paragraphe contenant un nombre, qui compte jusqu'à sa valeur),
-vx-stagger (sur un bloc Colonnes ou Groupe : ses enfants apparaissent en cascade), vx-spotlight, vx-tilt.
-Les animations ne jouent que sur la page publiée : dans l'éditeur, le texte reste fixe pour être modifiable.
-
-== Image d'un bloc natif ==
-Les emplacements d'image sont des Groupes portant la classe vx-media : insérez-y un bloc Image, il remplit le cadre.
-
-== Tarifs mensuel / annuel ==
-Le paragraphe « Mensuel | Annuel | 2 mois offerts » devient un interrupteur sur la page publiée.
-Chaque formule contient deux paragraphes de prix : vx-price-month et vx-price-year. Les deux restent visibles dans l'éditeur.
-
-== Formulaire de contact ==
-La composition Contact fournit le style (.vx-form, .vx-field). Branchez-la sur votre extension de formulaire
-(action du formulaire) ou reprenez ces classes dans le gabarit de votre extension.
-
-== Animations ==
-Tout est piloté par des attributs data-vx-* (voir README du système de design). prefers-reduced-motion est respecté.
-`);
+write(path.join(WP, "readme.txt"), fill(fs.readFileSync(path.join(SRC, "wp-readme.txt"), "utf8"))
+  .replace("{{COUNT_HTML}}", String(components.length)).replace("{{COUNT_NATIVE}}", String(nativePatterns.length)));
 
 /* ---------- 4. Page démo ---------- */
 const switchBar = '<div class="vx-sw" data-vx-switcher></div>';
@@ -208,6 +124,7 @@ let demo = `<!doctype html>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vitrine · démo des ${components.length} sections</title>
+<link rel="stylesheet" href="../wordpress/vitrine-blocks/assets/vitrine-fonts.css">
 <link rel="stylesheet" href="../wordpress/vitrine-blocks/assets/vitrine-tokens.css">
 <link rel="stylesheet" href="../wordpress/vitrine-blocks/assets/vitrine.css">
 <style>

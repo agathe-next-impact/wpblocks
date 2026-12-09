@@ -1,0 +1,326 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.9/theme.json",
+  "version": 3,
+  "title": "Minimal nuit",
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "paper",
+          "name": "Paper",
+          "color": "#0c0c0e"
+        },
+        {
+          "slug": "paper-2",
+          "name": "Paper 2",
+          "color": "#151518"
+        },
+        {
+          "slug": "ink",
+          "name": "Ink",
+          "color": "#f3f3f4"
+        },
+        {
+          "slug": "ink-muted",
+          "name": "Ink muted",
+          "color": "#a3a3ad"
+        },
+        {
+          "slug": "line",
+          "name": "Line",
+          "color": "#2a2a2f"
+        },
+        {
+          "slug": "swiss-paper",
+          "name": "Swiss paper",
+          "color": "#121212"
+        },
+        {
+          "slug": "swiss-ink",
+          "name": "Swiss ink",
+          "color": "#f1efe9"
+        },
+        {
+          "slug": "swiss-muted",
+          "name": "Swiss muted",
+          "color": "#a8a6a0"
+        },
+        {
+          "slug": "swiss-red",
+          "name": "Swiss red",
+          "color": "#ff3b30"
+        },
+        {
+          "slug": "swiss-on-red",
+          "name": "Swiss on red",
+          "color": "#0b0b0b"
+        },
+        {
+          "slug": "m3-surface",
+          "name": "Material surface",
+          "color": "#0f1513"
+        },
+        {
+          "slug": "m3-surface-container",
+          "name": "Material surface container",
+          "color": "#1b211f"
+        },
+        {
+          "slug": "m3-on-surface",
+          "name": "Material on surface",
+          "color": "#dee4e1"
+        },
+        {
+          "slug": "m3-on-surface-variant",
+          "name": "Material on surface variant",
+          "color": "#bec9c5"
+        },
+        {
+          "slug": "m3-outline",
+          "name": "Material outline",
+          "color": "#899390"
+        },
+        {
+          "slug": "m3-outline-variant",
+          "name": "Material outline variant",
+          "color": "#3f4946"
+        },
+        {
+          "slug": "m3-primary",
+          "name": "Material primary",
+          "color": "#80d5c7"
+        },
+        {
+          "slug": "m3-on-primary",
+          "name": "Material on primary",
+          "color": "#003731"
+        },
+        {
+          "slug": "m3-primary-container",
+          "name": "Material primary container",
+          "color": "#005047"
+        },
+        {
+          "slug": "m3-on-primary-container",
+          "name": "Material on primary container",
+          "color": "#9ff2e2"
+        },
+        {
+          "slug": "bento-ground",
+          "name": "Bento ground",
+          "color": "#0f0f10"
+        },
+        {
+          "slug": "bento-tile",
+          "name": "Bento tile",
+          "color": "#1b1b1d"
+        },
+        {
+          "slug": "bento-ink",
+          "name": "Bento ink",
+          "color": "#f2f2f0"
+        },
+        {
+          "slug": "bento-muted",
+          "name": "Bento muted",
+          "color": "#a6a5a0"
+        },
+        {
+          "slug": "bento-lime",
+          "name": "Bento lime",
+          "color": "#c6f36b"
+        },
+        {
+          "slug": "bento-coral",
+          "name": "Bento coral",
+          "color": "#ff7a5c"
+        },
+        {
+          "slug": "bento-sky",
+          "name": "Bento sky",
+          "color": "#22384f"
+        },
+        {
+          "slug": "bento-on-color",
+          "name": "Bento on color",
+          "color": "#141414"
+        },
+        {
+          "slug": "ed-paper",
+          "name": "Éditorial paper",
+          "color": "#171511"
+        },
+        {
+          "slug": "ed-ink",
+          "name": "Éditorial ink",
+          "color": "#efe8da"
+        },
+        {
+          "slug": "ed-muted",
+          "name": "Éditorial muted",
+          "color": "#a9a191"
+        },
+        {
+          "slug": "ed-accent",
+          "name": "Éditorial accent",
+          "color": "#e7795f"
+        },
+        {
+          "slug": "story-paper",
+          "name": "Story paper",
+          "color": "#0e1012"
+        },
+        {
+          "slug": "story-ink",
+          "name": "Story ink",
+          "color": "#f1eee8"
+        },
+        {
+          "slug": "story-muted",
+          "name": "Story muted",
+          "color": "#a4a7ad"
+        },
+        {
+          "slug": "story-accent",
+          "name": "Story accent",
+          "color": "#fb923c"
+        },
+        {
+          "slug": "story-panel-1",
+          "name": "Story panel 1",
+          "color": "#3b2b1d"
+        },
+        {
+          "slug": "story-panel-2",
+          "name": "Story panel 2",
+          "color": "#1f3328"
+        },
+        {
+          "slug": "story-panel-3",
+          "name": "Story panel 3",
+          "color": "#272a3d"
+        },
+        {
+          "slug": "night-0",
+          "name": "Sombre 0",
+          "color": "#09090b"
+        },
+        {
+          "slug": "night-1",
+          "name": "Sombre 1",
+          "color": "#131316"
+        },
+        {
+          "slug": "night-2",
+          "name": "Sombre 2",
+          "color": "#1d1d22"
+        },
+        {
+          "slug": "night-line",
+          "name": "Sombre line",
+          "color": "#2a2a31"
+        },
+        {
+          "slug": "night-ink",
+          "name": "Sombre ink",
+          "color": "#f4f4f5"
+        },
+        {
+          "slug": "night-muted",
+          "name": "Sombre muted",
+          "color": "#a1a1aa"
+        },
+        {
+          "slug": "night-acid",
+          "name": "Sombre acid",
+          "color": "#d4ff3a"
+        },
+        {
+          "slug": "night-on-acid",
+          "name": "Sombre on acid",
+          "color": "#09090b"
+        },
+        {
+          "slug": "aurora-night",
+          "name": "Aurora night",
+          "color": "#050a14"
+        },
+        {
+          "slug": "aurora-ink",
+          "name": "Aurora ink",
+          "color": "#eef5f3"
+        },
+        {
+          "slug": "aurora-muted",
+          "name": "Aurora muted",
+          "color": "#a9bcc0"
+        },
+        {
+          "slug": "aurora-green",
+          "name": "Aurora green",
+          "color": "#34e3a4"
+        },
+        {
+          "slug": "aurora-teal",
+          "name": "Aurora teal",
+          "color": "#14b8c8"
+        },
+        {
+          "slug": "aurora-rose",
+          "name": "Aurora rose",
+          "color": "#f472b6"
+        },
+        {
+          "slug": "aurora-glass",
+          "name": "Aurora glass",
+          "color": "rgba(255, 255, 255, 0.06)"
+        },
+        {
+          "slug": "aurora-line",
+          "name": "Aurora line",
+          "color": "rgba(255, 255, 255, 0.14)"
+        },
+        {
+          "slug": "mesh-base",
+          "name": "Mesh base",
+          "color": "#140f17"
+        },
+        {
+          "slug": "mesh-ink",
+          "name": "Mesh ink",
+          "color": "#f7eef4"
+        },
+        {
+          "slug": "mesh-muted",
+          "name": "Mesh muted",
+          "color": "#c9bccf"
+        },
+        {
+          "slug": "mesh-peach",
+          "name": "Mesh peach",
+          "color": "#7a3b22"
+        },
+        {
+          "slug": "mesh-butter",
+          "name": "Mesh butter",
+          "color": "#5e5012"
+        },
+        {
+          "slug": "mesh-mint",
+          "name": "Mesh mint",
+          "color": "#1f5a44"
+        },
+        {
+          "slug": "mesh-rose",
+          "name": "Mesh rose",
+          "color": "#6e2338"
+        },
+        {
+          "slug": "mesh-card",
+          "name": "Mesh card",
+          "color": "rgba(20, 15, 23, 0.6)"
+        }
+      ]
+    }
+  }
+}
