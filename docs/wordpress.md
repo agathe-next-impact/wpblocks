@@ -86,7 +86,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 
 **Compositions HTML (29)** : le contenu est un bloc « HTML personnalisé » ; textes, liens et images se modifient dans le code du bloc. Pour une photo, remplacez `<div class="vx-media" …></div>` par `<div class="vx-media"><img src="…" alt="…"></div>`.
 
-**Compositions natives (13)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
+**Compositions natives (15)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
 
 | Besoin | Outil WordPress utilisé |
 | --- | --- |
@@ -94,6 +94,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 | Grilles de cartes | Groupe en mise en page **Grille**, mode « largeur minimale » (18 ou 20rem : 3 colonnes, 15rem : 4 colonnes) ; passe seule à 2 puis 1 colonne. En 6.9, un nombre de colonnes fixe reste figé sur mobile, d'où ce choix. |
 | Bento | Même grille ; chaque tuile règle sa **largeur** et sa **hauteur** en colonnes et rangées (Réglages › Disposition). WordPress replie les tuiles larges sur petit écran. |
 | Galerie filtrable | Bloc **Galerie filtrable** : grille native, un bloc « Élément de galerie » par projet, catégories saisies sur chaque élément ; les boutons de filtre se créent seuls |
+| Avant / après | Bloc **Avant / après** : un grand comparateur en 16:9, puis deux chantiers en cartes (format 4:3) dans une grille de 2 colonnes |
 | Récit au défilement | Groupe en **Position › Collante** dans la colonne gauche, étapes animées à droite |
 | Héros | Colonnes + bloc **Couverture** (style Cadre) prêt à recevoir une photo ; variante plein écran en Couverture 88 vh avec voile dégradé |
 | FAQ | Bloc **Accordéon** de WordPress 6.9 : une question ouverte à la fois, clavier et ARIA gérés par WordPress |
@@ -123,12 +124,13 @@ Pour changer de style : sélectionner la section, panneau Styles, choisir « Vit
 | Chiffre animé | Bloc « Compteur animé » (réglages ci-dessous) ; sur un titre ou un paragraphe libre, réglage Animation › Compteur : le premier nombre du texte compte jusqu'à sa valeur (« 1240 », « 4,9 », « 98 % »). Exposant via Format › Exposant. |
 | Tarifs | Bloc « Tarifs mensuel ou annuel » : libellés dans ses réglages ; montants dans chaque bloc « Prix ». Formule mise en avant : style « Carte accent ». |
 | Galerie filtrable | Sélectionner un élément › réglages › **Catégories**, séparées par des virgules (« Maisons, Rénovation »). Le nombre de projets d'une composition est fixe ; pour une galerie dont on choisit le nombre d'éléments, insérer le bloc « Galerie filtrable » seul (outil d'insertion › Vitrine). Dans l'éditeur, chaque élément affiche ses catégories en pastille et cliquer un filtre atténue les autres éléments. |
+| Avant / après | Sélectionner le bloc : deux zones « Photo avant » et « Photo après » (import, médiathèque ou glisser-déposer), puis « Remplacer » dans la barre d'outils. Glisser la poignée dans l'éditeur règle sa position initiale. Format, étiquettes, textes alternatifs et option « Suivre la souris » dans les réglages. |
 | FAQ | Questions et réponses modifiables ; leur nombre est fixé par la composition. « Ouvert par défaut » dans les réglages de l'élément ; « Fermeture automatique » sur l'Accordéon. |
 | Formulaire | Bloc « Formulaire de contact » : étiquette de chaque champ modifiable dans le canevas ; type, obligation et choix dans les réglages du Champ ; objet de l'e-mail et messages après envoi dans les réglages du formulaire. |
 
 ### Structure verrouillée
 
-Chaque composition livrée (14 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
+Chaque composition livrée (15 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
 
 | Possible | Impossible |
 | --- | --- |
@@ -174,7 +176,7 @@ Les anciennes classes restent reconnues pour les contenus existants (Avancé ›
 
 ## Blocs Vitrine (API Interactivity)
 
-Sept besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
+Huit besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
 
 | Bloc | Réglages | Côté visiteur |
 | --- | --- | --- |
@@ -184,6 +186,7 @@ Sept besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais
 | **Défilement continu** `vitrine/marquee` | Durée d'un tour, sens, pause au survol, fondu des bords, libellé du bouton pause | Défilement CSS sans fin, copie masquée aux lecteurs d'écran (`aria-hidden`, `inert`), bouton pause (WCAG 2.2.2), arrêt si « réduire les animations ». |
 | **Galerie filtrable** `vitrine/gallery` et **Élément de galerie** `vitrine/gallery-item` | Grille native (largeur minimale des colonnes, espacement) ; libellé du bouton « tout », nom accessible des filtres, nombre d'éléments par filtre ; catégories sur chaque élément ; l'élément accepte n'importe quels blocs | Boutons de filtre créés depuis les catégories, dans l'ordre d'apparition (`aria-pressed`, groupe nommé). Les éléments hors filtre reçoivent l'attribut `hidden`, les autres réapparaissent avec un fondu court. Nombre de résultats annoncé (`aria-live`). Sans JavaScript, tout reste visible et les boutons sont masqués. L'état initial est calculé aussi par le serveur (état dérivé PHP de l'API Interactivity). |
 | **Formulaire de contact** `vitrine/contact-form` et **Champ** `vitrine/form-field` | Voir « Formulaire de contact » ci-dessous | Envoi sans rechargement, validation accessible, message enregistré dans « Messages » |
+| **Avant / après** `vitrine/before-after` | Photos avant et après (médiathèque : `srcset` et `sizes` générés), textes alternatifs, étiquettes (vides pour les masquer), format 16:9, 3:2, 4:3, 1:1 ou 4:5, position initiale, « Suivre la souris », nom accessible du curseur | La photo « avant » est découpée en CSS (`clip-path`) au-dessus de la photo « après ». La poignée est un vrai curseur `<input type="range">` transparent posé sur l'image : glisser à la souris ou au doigt, flèches, Origine et Fin au clavier, valeur annoncée (« Avant 35 %, Après 65 % »). Le défilement vertical de la page reste possible au doigt. Sans JavaScript, la comparaison reste figée à la position initiale. |
 | **Carrousel** `vitrine/carousel` | Diapositives visibles (1 à 4), aperçu de la suivante, nom accessible | Défilement natif aimanté (doigt, molette, clavier), boutons précédent et suivant désactivés aux extrémités, position « 2 / 5 » annoncée (`aria-live`). |
 
 Dans l'éditeur, le défilement est immobile et les deux prix restent visibles (le montant non prévisualisé est atténué) : tout reste modifiable sans bascule.
@@ -218,7 +221,7 @@ Modifier la composition elle-même change toutes les pages qui l'utilisent ; les
 
 Les compositions natives ne contiennent aucun HTML écrit à la main. `src/native.mjs` décrit des arbres de blocs ; `tools/serialize-native.mjs` les passe à `createBlock()` puis `serialize()` de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library` à l'étiquette npm `wp-6.9`) et écrit `src/native/*.html`. Le balisage est donc celui que l'éditeur produirait lui-même.
 
-Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 14 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 76 fichiers et 1 530 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
+Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 15 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 78 fichiers et 1 590 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
 
 ```bash
 cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd .. && node build.mjs

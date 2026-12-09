@@ -1,7 +1,7 @@
 <?php
 /**
  * Blocs sur mesure (dossier blocks/) : Compteur, Tarifs et Prix, Défilement continu, Carrousel,
- * Galerie filtrable et son Élément.
+ * Galerie filtrable et son Élément, Avant / après, Formulaire de contact et ses Champs.
  * Rendu serveur (render.php) + module d'interactivité (view.js, API Interactivity de WordPress).
  */
 

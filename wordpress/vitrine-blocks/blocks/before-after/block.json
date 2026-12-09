@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/before-after",
+	"title": "Avant / après",
+	"category": "vitrine",
+	"icon": "image-flip-horizontal",
+	"description": "Deux photos superposées et une poignée à faire glisser pour comparer l'avant et l'après d'un chantier, d'une rénovation ou d'une retouche. Souris, toucher et clavier.",
+	"keywords": [ "comparaison", "avant après", "rénovation", "chantier", "slider", "photo" ],
+	"textdomain": "vitrine-blocks",
+	"attributes": {
+		"beforeId": { "type": "number" },
+		"beforeUrl": { "type": "string", "default": "" },
+		"beforeAlt": { "type": "string", "default": "" },
+		"afterId": { "type": "number" },
+		"afterUrl": { "type": "string", "default": "" },
+		"afterAlt": { "type": "string", "default": "" },
+		"beforeLabel": { "type": "string", "default": "Avant" },
+		"afterLabel": { "type": "string", "default": "Après" },
+		"position": { "type": "number", "default": 50 },
+		"ratio": { "type": "string", "enum": [ "16/9", "3/2", "4/3", "1/1", "4/5" ], "default": "3/2" },
+		"followPointer": { "type": "boolean", "default": false },
+		"label": { "type": "string", "default": "Comparer avant et après" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"interactivity": true,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": [ "top", "bottom" ] },
+		"__experimentalBorder": { "radius": true }
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

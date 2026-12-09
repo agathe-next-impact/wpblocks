@@ -18,7 +18,7 @@
 //   le menu « Modifier » de WordPress le lève sans contrôle de droits ;
 // - les animations passent par l'attribut vxMotion (panneau « Animation » de l'éditeur), traduit
 //   en data-vx-* au rendu par inc/motion.php ;
-// - compteurs, tarifs, défilement, carrousel et galerie filtrable sont des blocs Vitrine (src/wp-plugin/blocks).
+// - compteurs, tarifs, défilement, carrousel, galerie filtrable et avant / après sont des blocs Vitrine (src/wp-plugin/blocks).
 
 export const B = (name, attrs = {}, ...inner) => ({ name, attrs, inner: inner.flat(Infinity).filter(Boolean) });
 const cls = (...c) => c.filter(Boolean).join(" ") || undefined;
@@ -195,6 +195,17 @@ const gallery = () => section("minimal", [
       ], { motion: { hover: "zoom" } })))),
 ]);
 
+/* Avant / après : un grand comparateur, puis deux chantiers en cartes */
+const beforeAfter = () => section("minimal", [
+  head({ eb: "Rénovation", title: "Avant, après : <em>jugez sur pièce</em>", text: "Faites glisser la poignée, au doigt, à la souris ou avec les flèches du clavier." }),
+  B("vitrine/before-after", { align: "wide", ratio: "16/9", position: 50, beforeAlt: "", afterAlt: "", ...fx({ reveal: "fade" }) }),
+  grid("28rem", [["Cuisine ouverte", "Maison de ville · 6 semaines"], ["Salle d'eau", "Appartement · 3 semaines"]].map(([t, m]) => card([
+    B("vitrine/before-after", { ratio: "4/3", position: 50 }),
+    H(t, 3, { fontSize: "title" }),
+    P(m, { className: "is-style-vx-muted" }),
+  ]))),
+]);
+
 /* Bento : grille native, chaque tuile règle sa largeur et sa hauteur (columnSpan / rowSpan) */
 const tile = (children, span = [1, 1], { accent = false, motion } = {}) => B("core/group", {
   className: accent ? "is-style-vx-card-accent" : "is-style-vx-card", ...(motion ? fx(motion) : {}),
@@ -352,6 +363,7 @@ export const nativePatterns = [
   S("native-logos", "Logos en défilement continu", "Bloc « Défilement continu » : bande de noms ou de logos qui défile sans fin, pause accessible, arrêt au survol.", logos()),
   S("native-projects", "Réalisations en carrousel", "Bloc « Carrousel » : une carte par diapositive, défilement aimanté natif, boutons et position annoncée.", projects()),
   S("native-gallery", "Galerie filtrable", "Bloc « Galerie filtrable » : grille native, catégories saisies sur chaque élément, boutons de filtre créés automatiquement, zoom lent des photos au survol.", gallery()),
+  S("native-before-after", "Avant / après", "Bloc « Avant / après » : deux photos superposées et une poignée à faire glisser (souris, toucher, clavier). Un grand comparateur puis deux chantiers en cartes.", beforeAfter()),
   S("native-bento", "Grille bento", "Grille native à tuiles de tailles différentes (réglages Largeur et Hauteur de chaque tuile), compteurs et carte accent.", bento()),
   S("native-story", "Récit au défilement", "Colonne gauche collante (position sticky native) et étapes qui apparaissent une à une à droite.", story()),
   S("native-contact", "Contact avec formulaire", "Coordonnées liées aux réglages et bloc « Formulaire de contact » : envoi sans rechargement, message reçu par e-mail et enregistré dans « Messages ».", contact()),
@@ -366,6 +378,6 @@ export const pagePatterns = [
   page("page-accueil", "Page d'accueil", "Héros, logos, services, chiffres, réalisations, témoignages et appel à l'action.", [hero(), logos(), services(), stats(), projects(), testimonials(), cta()]),
   page("page-accueil-image", "Page d'accueil avec photo", "Héros plein écran en Couverture, grille bento, méthode en récit au défilement, témoignages, FAQ et appel à l'action.", [heroCover(), bento(), story(), testimonials(), faq(), cta()]),
   page("page-tarifs", "Page tarifs", "Formules avec bascule mensuel ou annuel, questions fréquentes et appel à l'action.", [pricing(), faq(), cta()]),
-  page("page-realisations", "Page réalisations", "Galerie filtrable des projets, témoignages et appel à l'action.", [gallery(), testimonials(), cta()]),
+  page("page-realisations", "Page réalisations", "Galerie filtrable des projets, avant / après, témoignages et appel à l'action.", [gallery(), beforeAfter(), testimonials(), cta()]),
   page("page-contact", "Page contact", "Coordonnées liées, formulaire de contact et questions fréquentes.", [contact(), faq()]),
 ];

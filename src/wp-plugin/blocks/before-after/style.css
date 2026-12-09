@@ -1,0 +1,20 @@
+/* Avant / après */
+.wp-block-vitrine-before-after { margin-inline: 0; position: relative; display: grid; gap: 12px; width: 100%; }
+.wp-block-vitrine-before-after__stage { position: relative; aspect-ratio: var(--vx-ratio, 3/2); overflow: hidden; border-radius: inherit; border-radius: var(--v-radius-lg, 16px); isolation: isolate; user-select: none; -webkit-user-select: none; background: var(--v-soft, #eee); touch-action: pan-y; }
+.wp-block-vitrine-before-after__img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; object-fit: cover; display: block; pointer-events: none; }
+.wp-block-vitrine-before-after__img.is-empty.is-after { background: radial-gradient(120% 90% at 70% 20%, #fffdf8, #ece6da 60%, #ddd5c5); }
+.wp-block-vitrine-before-after__img.is-empty.is-before { background: repeating-linear-gradient(45deg, #d9d6d0 0 14px, #cfccc5 14px 28px); }
+.wp-block-vitrine-before-after__before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--vx-pos, 50%)) 0 0); }
+.wp-block-vitrine-before-after__handle { position: absolute; top: 0; bottom: 0; left: var(--vx-pos, 50%); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .12); pointer-events: none; }
+.wp-block-vitrine-before-after__handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; translate: -50% -50%; border-radius: 999px; background: #fff; box-shadow: 0 6px 20px -6px rgb(0 0 0 / .45); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E"); background-size: 22px; background-position: center; background-repeat: no-repeat; transition: scale .2s cubic-bezier(.34,1.56,.64,1); }
+.wp-block-vitrine-before-after__tag { position: absolute; top: 14px; padding: 5px 12px; border-radius: 999px; font: 600 13px/1.2 var(--wp--preset--font-family--body, inherit); color: #fff; background: rgb(15 15 18 / .62); backdrop-filter: blur(6px); pointer-events: none; transition: opacity .25s; }
+.wp-block-vitrine-before-after__tag.is-before { left: 14px; }
+.wp-block-vitrine-before-after__tag.is-after { right: 14px; }
+.wp-block-vitrine-before-after__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; background: transparent; }
+.wp-block-vitrine-before-after.follows-pointer .wp-block-vitrine-before-after__range { cursor: col-resize; }
+.wp-block-vitrine-before-after__range::-webkit-slider-thumb { -webkit-appearance: none; width: 2px; height: 100vh; }
+.wp-block-vitrine-before-after__range::-moz-range-thumb { width: 2px; height: 100vh; border: 0; }
+.wp-block-vitrine-before-after__stage:hover .wp-block-vitrine-before-after__handle::after { scale: 1.08; }
+.wp-block-vitrine-before-after__stage:has(.wp-block-vitrine-before-after__range:focus-visible) .wp-block-vitrine-before-after__handle::after { outline: 3px solid var(--v-accent, #2f45d6); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .wp-block-vitrine-before-after__handle::after, .wp-block-vitrine-before-after__tag { transition: none; } }
+.wp-block-vitrine-before-after__pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }

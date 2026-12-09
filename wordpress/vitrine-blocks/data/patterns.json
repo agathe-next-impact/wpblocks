@@ -480,6 +480,18 @@
     "viewportWidth": 1280
   },
   {
+    "slug": "vitrine/native-before-after",
+    "file": "native-before-after.html",
+    "title": "Avant / après",
+    "description": "Bloc « Avant / après » : deux photos superposées et une poignée à faire glisser (souris, toucher, clavier). Un grand comparateur puis deux chantiers en cartes.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
     "slug": "vitrine/native-bento",
     "file": "native-bento.html",
     "title": "Grille bento",
@@ -573,7 +585,7 @@
     "slug": "vitrine/page-realisations",
     "file": "page-realisations.html",
     "title": "Page réalisations",
-    "description": "Galerie filtrable des projets, témoignages et appel à l'action.",
+    "description": "Galerie filtrable des projets, avant / après, témoignages et appel à l'action.",
     "categories": [
       "vitrine",
       "vitrine-pages"
