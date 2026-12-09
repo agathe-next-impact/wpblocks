@@ -516,6 +516,18 @@
     "viewportWidth": 1280
   },
   {
+    "slug": "vitrine/native-timeline",
+    "file": "native-timeline.html",
+    "title": "Frise chronologique",
+    "description": "Bloc « Frise chronologique » : cinq étapes alternées de part et d'autre d'une ligne qui se remplit au défilement ; année, titre, texte et photo facultative dans chaque étape.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
     "slug": "vitrine/native-price-list",
     "file": "native-price-list.html",
     "title": "Carte des prestations",

@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/timeline",
+	"title": "Frise chronologique",
+	"category": "vitrine",
+	"icon": "backup",
+	"description": "Étapes d'une histoire le long d'une ligne qui se remplit au défilement : chaque étape est un groupe libre (année, titre, texte, photo). Alternée à gauche et à droite, ou alignée à gauche.",
+	"keywords": [ "frise", "chronologie", "histoire", "timeline", "étapes", "dates", "parcours" ],
+	"textdomain": "vitrine-blocks",
+	"allowedBlocks": [ "core/group" ],
+	"attributes": {
+		"layout": { "type": "string", "enum": [ "alternate", "left" ], "default": "alternate" },
+		"progress": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"color": { "text": true, "background": true },
+		"spacing": { "padding": true, "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

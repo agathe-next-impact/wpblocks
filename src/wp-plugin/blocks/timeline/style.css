@@ -1,0 +1,22 @@
+/* Frise chronologique : ligne verticale, une pastille par étape.
+   Alternée : étapes à gauche et à droite d'une ligne centrale ; une colonne sous 640 px de large du bloc. */
+.wp-block-vitrine-timeline { --vx-g: 4rem; --vx-dot: 14px; --vx-p: 1; width: 100%; container-type: inline-size; }
+.wp-block-vitrine-timeline__steps { position: relative; display: grid; grid-template-columns: var(--vx-g) minmax(0, 1fr); row-gap: var(--wp--preset--spacing--space-12, 3rem); }
+.wp-block-vitrine-timeline__steps > :not(.wp-block-vitrine-timeline__track) { grid-column: 2; position: relative; margin: 0 !important; min-width: 0; }
+.wp-block-vitrine-timeline__track { position: absolute; top: .4rem; bottom: .4rem; left: calc(var(--vx-g) / 2 - 1px); width: 2px; background: var(--v-line, rgb(0 0 0 / .14)); border-radius: 2px; pointer-events: none; }
+.wp-block-vitrine-timeline__fill { position: absolute; inset: 0; background: var(--v-accent, currentColor); border-radius: inherit; transform-origin: top; transform: scaleY(var(--vx-p)); }
+.wp-block-vitrine-timeline.is-live { --vx-p: 0; }
+.wp-block-vitrine-timeline__steps > :not(.wp-block-vitrine-timeline__track)::before { content: ""; position: absolute; top: .3em; left: calc(var(--vx-g) / -2 - var(--vx-dot) / 2); width: var(--vx-dot); height: var(--vx-dot); box-sizing: border-box; border-radius: 50%; border: 2px solid var(--v-accent, currentColor); background: var(--v-accent, currentColor); }
+.wp-block-vitrine-timeline.is-live .wp-block-vitrine-timeline__steps > :not(.wp-block-vitrine-timeline__track)::before { background: var(--v-bg, #fff); transition: background-color .3s, transform .3s; }
+.wp-block-vitrine-timeline.is-live .wp-block-vitrine-timeline__steps > .is-passed::before { background: var(--v-accent, currentColor); transform: scale(1.15); }
+
+@container (min-width: 640px) {
+	/* Une étape par rangée, une sur deux de chaque côté de la ligne centrale. */
+	.wp-block-vitrine-timeline.is-layout-alternate > .wp-block-vitrine-timeline__steps { display: flex; flex-direction: column; gap: var(--wp--preset--spacing--space-12, 3rem); }
+	.wp-block-vitrine-timeline.is-layout-alternate .wp-block-vitrine-timeline__track { left: calc(50% - 1px); }
+	.wp-block-vitrine-timeline.is-layout-alternate .wp-block-vitrine-timeline__steps > :not(.wp-block-vitrine-timeline__track) { width: calc(50% - var(--vx-g) / 2); }
+	.wp-block-vitrine-timeline.is-layout-alternate .wp-block-vitrine-timeline__steps > :not(.wp-block-vitrine-timeline__track):nth-child(even) { align-self: flex-start; text-align: right; }
+	.wp-block-vitrine-timeline.is-layout-alternate .wp-block-vitrine-timeline__steps > :not(.wp-block-vitrine-timeline__track):nth-child(odd) { align-self: flex-end; }
+	.wp-block-vitrine-timeline.is-layout-alternate .wp-block-vitrine-timeline__steps > :not(.wp-block-vitrine-timeline__track):nth-child(even) .is-style-vx-eyebrow { justify-content: flex-end; }
+	.wp-block-vitrine-timeline.is-layout-alternate .wp-block-vitrine-timeline__steps > :not(.wp-block-vitrine-timeline__track):nth-child(even)::before { left: auto; right: calc(var(--vx-g) / -2 - var(--vx-dot) / 2); }
+}

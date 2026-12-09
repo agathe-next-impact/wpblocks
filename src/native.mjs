@@ -18,7 +18,7 @@
 //   le menu « Modifier » de WordPress le lève sans contrôle de droits ;
 // - les animations passent par l'attribut vxMotion (panneau « Animation » de l'éditeur), traduit
 //   en data-vx-* au rendu par inc/motion.php ;
-// - compteurs, tarifs, défilement, carrousel, galerie filtrable, avant / après, horaires, carte, simulateur de devis et onglets sont des blocs Vitrine (src/wp-plugin/blocks).
+// - compteurs, tarifs, défilement, carrousel, galerie filtrable, avant / après, horaires, carte, simulateur de devis, onglets et frise sont des blocs Vitrine (src/wp-plugin/blocks).
 
 export const B = (name, attrs = {}, ...inner) => ({ name, attrs, inner: inner.flat(Infinity).filter(Boolean) });
 const cls = (...c) => c.filter(Boolean).join(" ") || undefined;
@@ -292,6 +292,23 @@ const siteInfo = (opts = {}) => stack([
 ].map(([k, key, v]) => stack([P(k, { className: "is-style-vx-eyebrow" }), P(v, { fontSize: "lead", ...bind({ content: key }, k) })], 1))
   .concat(stack([P("Horaires", { className: "is-style-vx-eyebrow" }), B("vitrine/hours", { groupDays: true })], 2)), 6, opts);
 
+/* Frise chronologique : étapes en groupes natifs (année, titre, texte, photo facultative) */
+const milestone = (year, title, text, photo) => B("core/group", { layout: { type: "flex", orientation: "vertical", justifyContent: "stretch" }, style: { spacing: { blockGap: sp(3) } } }, [
+  P(year, { className: "is-style-vx-eyebrow" }),
+  H(title, 3, { fontSize: "title" }),
+  P(text, { className: "is-style-vx-muted" }),
+  photo ? B("core/cover", { dimRatio: 0, minHeight: 200, className: "is-style-vx-frame", layout: { type: "constrained" } }, P("", { placeholder: photo })) : null,
+].filter(Boolean));
+const timeline = () => section("minimal", [
+  head({ eb: "Notre histoire", title: "Près de quarante ans <em>de métier</em>", text: "Une entreprise familiale qui a grandi sans changer de quartier ni de méthode." }),
+  B("vitrine/timeline", { align: "wide" },
+    milestone("1987", "L'atelier ouvre ses portes", "Jean Moreau s'installe rue des Tanneurs avec un apprenti et une camionnette.", "Photo d'archive de l'atelier"),
+    milestone("1998", "Premier grand chantier", "La rénovation du théâtre municipal fait connaître l'équipe dans toute la région."),
+    milestone("2009", "La deuxième génération", "Claire Moreau reprend l'entreprise et ouvre un pôle décoration.", "Photo de l'équipe"),
+    milestone("2017", "Label RGE", "Isolation et peintures écologiques rejoignent le savoir-faire de la maison."),
+    milestone("2026", "Aujourd'hui", "Douze compagnons, plus de 3 000 chantiers et le même numéro de téléphone.")),
+]);
+
 /* Carte des prestations : lignes « nom, détail, pointillés, prix » (style de groupe Pointillés) */
 const priceRow = (name, detail, price) => stack([
   B("core/group", { className: "is-style-vx-leader", style: { spacing: { blockGap: sp(3) } }, layout: { type: "flex", flexWrap: "nowrap" } },
@@ -429,6 +446,7 @@ export const nativePatterns = [
   S("native-before-after", "Avant / après", "Bloc « Avant / après » : deux photos superposées et une poignée à faire glisser (souris, toucher, clavier). Un grand comparateur puis deux chantiers en cartes.", beforeAfter()),
   S("native-bento", "Grille bento", "Grille native à tuiles de tailles différentes (réglages Largeur et Hauteur de chaque tuile), compteurs et carte accent.", bento()),
   S("native-story", "Récit au défilement", "Colonne gauche collante (position sticky native) et étapes qui apparaissent une à une à droite.", story()),
+  S("native-timeline", "Frise chronologique", "Bloc « Frise chronologique » : cinq étapes alternées de part et d'autre d'une ligne qui se remplit au défilement ; année, titre, texte et photo facultative dans chaque étape.", timeline()),
   S("native-price-list", "Carte des prestations", "Prestations par catégorie en cartes : nom, détail ou durée, pointillés de liaison et prix (style de groupe « Pointillés »). Le style s'applique aussi à tout groupe « Ligne » inséré librement.", priceList()),
   S("native-tabs", "Prestations en onglets", "Bloc « Onglets » : une prestation par onglet (texte, liste, bouton, photo), clavier et lecteurs d'écran gérés, accordéon sous 600 px de large.", tabs()),
   S("native-estimate", "Simulateur de devis", "Bloc « Simulateur de devis » : surface, choix et options avec leurs prix, fourchette recalculée en direct, et bouton qui place le détail dans le formulaire de contact.", estimate()),
