@@ -1,6 +1,6 @@
 /* Carte chargée au clic */
 .wp-block-vitrine-map { display: grid; gap: 10px; width: 100%; }
-.wp-block-vitrine-map__frame { position: relative; aspect-ratio: var(--vx-ratio, 4/3); border-radius: var(--v-radius-lg, 16px); overflow: hidden; background: var(--v-soft, #eeece6); border: 1px solid var(--v-line, rgba(0,0,0,.08)); }
+.wp-block-vitrine-map__frame { position: relative; aspect-ratio: var(--vx-ratio, 4/3); border-radius: var(--v-r-lg, 16px); overflow: hidden; background: var(--v-soft, #eeece6); border: 1px solid var(--v-line, rgba(0,0,0,.08)); }
 .wp-block-vitrine-map__iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .wp-block-vitrine-map__iframe[hidden], .wp-block-vitrine-map__consent[hidden], .wp-block-vitrine-map__load[hidden] { display: none; }
 .wp-block-vitrine-map__consent { position: absolute; inset: 0; display: grid; align-items: end; }
@@ -13,7 +13,7 @@
 .wp-block-vitrine-map__art .is-pin path { fill: var(--v-accent, #c0392b); }
 .wp-block-vitrine-map__art .is-pin-dot { fill: #fff; }
 .wp-block-vitrine-map__art .is-pin-shadow { fill: rgb(0 0 0 / .18); }
-.wp-block-vitrine-map__panel { position: relative; margin: 14px; padding: 14px 16px; border-radius: var(--v-radius, 12px); background: color-mix(in srgb, var(--v-bg, #fff) 92%, transparent); backdrop-filter: blur(8px); box-shadow: 0 10px 30px -14px rgb(0 0 0 / .35); display: grid; gap: 8px; justify-items: start; color: var(--v-ink, #141414); }
+.wp-block-vitrine-map__panel { position: relative; margin: 14px; padding: 14px 16px; border-radius: var(--v-r, 12px); background: color-mix(in srgb, var(--v-bg, #fff) 92%, transparent); backdrop-filter: blur(8px); box-shadow: 0 10px 30px -14px rgb(0 0 0 / .35); display: grid; gap: 8px; justify-items: start; color: var(--v-ink, #141414); }
 .wp-block-vitrine-map__address { margin: 0; font-weight: 600; }
 .wp-block-vitrine-map__load { font: inherit; font-weight: 600; min-height: 44px; padding: 0 20px; border-radius: var(--v-btn-r, 999px); border: 0; cursor: pointer; background: var(--v-ink, #141414); color: var(--v-bg, #fff); transition: transform .2s cubic-bezier(.34,1.56,.64,1); }
 .wp-block-vitrine-map__load:hover { transform: translateY(-1px); }

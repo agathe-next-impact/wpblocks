@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/estimate-question",
+	"title": "Question du simulateur",
+	"category": "vitrine",
+	"icon": "editor-help",
+	"description": "Une question du simulateur de devis : choix unique, choix multiples ou quantité (surface, nombre de pièces), chaque réponse avec sa fourchette de prix.",
+	"textdomain": "vitrine-blocks",
+	"ancestor": [ "vitrine/estimate" ],
+	"usesContext": [ "vitrine/estimate-currency", "vitrine/estimate-prices" ],
+	"attributes": {
+		"label": { "type": "string", "default": "", "role": "content" },
+		"help": { "type": "string", "default": "", "role": "content" },
+		"mode": { "type": "string", "enum": [ "single", "multiple", "quantity" ], "default": "single" },
+		"options": {
+			"type": "array",
+			"default": [],
+			"items": { "type": "object" }
+		},
+		"unit": { "type": "string", "default": "m²" },
+		"unitMin": { "type": "number", "default": 0 },
+		"unitMax": { "type": "number", "default": 0 },
+		"qty": { "type": "number", "default": 1 },
+		"qtyMin": { "type": "number", "default": 1 },
+		"qtyMax": { "type": "number", "default": 100 },
+		"qtyStep": { "type": "number", "default": 1 }
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"interactivity": true,
+		"spacing": { "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

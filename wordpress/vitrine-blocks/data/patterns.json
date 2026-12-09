@@ -516,6 +516,18 @@
     "viewportWidth": 1280
   },
   {
+    "slug": "vitrine/native-estimate",
+    "file": "native-estimate.html",
+    "title": "Simulateur de devis",
+    "description": "Bloc « Simulateur de devis » : surface, choix et options avec leurs prix, fourchette recalculée en direct, et bouton qui place le détail dans le formulaire de contact.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
     "slug": "vitrine/native-access",
     "file": "native-access.html",
     "title": "Accès et carte",
@@ -579,7 +591,7 @@
     "slug": "vitrine/page-tarifs",
     "file": "page-tarifs.html",
     "title": "Page tarifs",
-    "description": "Formules avec bascule mensuel ou annuel, questions fréquentes et appel à l'action.",
+    "description": "Formules avec bascule mensuel ou annuel, simulateur de devis, questions fréquentes et appel à l'action.",
     "categories": [
       "vitrine",
       "vitrine-pages"

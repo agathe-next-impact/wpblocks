@@ -1,0 +1,41 @@
+/* Simulateur de devis : questions à gauche, estimation collante à droite ; une colonne en largeur réduite. */
+.wp-block-vitrine-estimate { width: 100%; container-type: inline-size; }
+.wp-block-vitrine-estimate > * { min-width: 0; }
+.wp-block-vitrine-estimate { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--wp--preset--spacing--space-8, 2rem); align-items: start; }
+.wp-block-vitrine-estimate__questions { display: grid; gap: var(--wp--preset--spacing--space-8, 2rem); margin: 0; }
+@media (min-width: 900px) { .wp-block-vitrine-estimate { grid-template-columns: minmax(0, 1fr) minmax(17rem, 23rem); } }
+.wp-block-vitrine-estimate__result { position: sticky; top: calc(var(--wp-admin--admin-bar--height, 0px) + 1.5rem); display: grid; gap: .75rem; padding: 1.75rem; border-radius: var(--v-r-lg, 16px); background: var(--v-ink, #141414); color: var(--v-bg, #fff); }
+.wp-block-vitrine-estimate__result p, .wp-block-vitrine-estimate__result ul { margin: 0; }
+.wp-block-vitrine-estimate__title { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.wp-block-vitrine-estimate__total { font-family: var(--v-fd, inherit); font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); line-height: 1.15; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.wp-block-vitrine-estimate__lines { list-style: none; padding: .75rem 0 0; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); display: grid; gap: .3rem; font-size: .92rem; opacity: .85; }
+.wp-block-vitrine-estimate__lines li::before { content: "·"; margin-right: .5em; }
+.wp-block-vitrine-estimate__base, .wp-block-vitrine-estimate__note { font-size: .82rem; opacity: .7; line-height: 1.45; }
+.wp-block-vitrine-estimate__result .wp-block-buttons { margin-top: .5rem; }
+.wp-block-vitrine-estimate__result .wp-block-button__link { background: var(--v-bg, #fff); color: var(--v-ink, #141414); width: 100%; justify-content: center; }
+@media (max-width: 899px) { .wp-block-vitrine-estimate__result { position: static; scroll-margin-top: 1rem; } }
+.wp-block-vitrine-estimate__bar { display: none; }
+@media (max-width: 899px) {
+	.wp-block-vitrine-estimate a.wp-block-vitrine-estimate__bar, .wp-block-vitrine-estimate a.wp-block-vitrine-estimate__bar:hover { position: sticky; bottom: .75rem; z-index: 5; display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding: .8rem 1.1rem; border-radius: var(--v-r-lg, 16px); background: var(--v-ink, #141414); color: var(--v-bg, #fff); text-decoration: none; box-shadow: 0 12px 30px -12px rgb(0 0 0 / .45); font-size: .85rem; }
+	.wp-block-vitrine-estimate__bar span { opacity: .7; flex: none; }
+	.wp-block-vitrine-estimate__bar strong { text-align: right; font-variant-numeric: tabular-nums; }
+}
+
+/* Questions */
+.wp-block-vitrine-estimate-question { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: .75rem; }
+.wp-block-vitrine-estimate-question__label { padding: 0; font-weight: 600; font-size: 1.1rem; margin-bottom: .25rem; }
+.wp-block-vitrine-estimate-question__help { margin: -.5rem 0 0; font-size: .92rem; color: var(--v-muted, #666); }
+.wp-block-vitrine-estimate-question__options { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .6rem; }
+.wp-block-vitrine-estimate-question__option { position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: .65rem; row-gap: .15rem; align-items: start; padding: .9rem 1rem; border: 1px solid var(--v-line, rgb(0 0 0 / .14)); border-radius: var(--v-r, 12px); background: var(--v-bg, #fff); cursor: pointer; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.wp-block-vitrine-estimate-question__option:hover { border-color: color-mix(in srgb, var(--v-ink, #141414) 40%, transparent); }
+.wp-block-vitrine-estimate-question__option input { margin: .2rem 0 0; accent-color: var(--v-accent, #2f45d6); width: 1.05rem; height: 1.05rem; grid-row: span 2; }
+.wp-block-vitrine-estimate-question__option:has(input:checked) { border-color: var(--v-accent, #2f45d6); box-shadow: inset 0 0 0 1px var(--v-accent, #2f45d6); background: color-mix(in srgb, var(--v-accent, #2f45d6) 6%, var(--v-bg, #fff)); }
+.wp-block-vitrine-estimate-question__option:has(input:focus-visible) { outline: 3px solid var(--v-accent, #2f45d6); outline-offset: 2px; }
+.wp-block-vitrine-estimate-question__text { font-weight: 500; line-height: 1.35; }
+.wp-block-vitrine-estimate-question__price { font-size: .85rem; color: var(--v-muted, #666); font-variant-numeric: tabular-nums; }
+.wp-block-vitrine-estimate-question__qty { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem 1rem; }
+.wp-block-vitrine-estimate-question__range { width: 100%; accent-color: var(--v-accent, #2f45d6); margin: 0; }
+.wp-block-vitrine-estimate-question__num { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .7rem; border: 1px solid var(--v-line, rgb(0 0 0 / .14)); border-radius: var(--v-r, 12px); background: var(--v-bg, #fff); }
+.wp-block-vitrine-estimate-question__num:focus-within { outline: 3px solid var(--v-accent, #2f45d6); outline-offset: 2px; }
+.wp-block-vitrine-estimate-question__num input { width: 4.5rem; border: 0; background: transparent; font: inherit; font-weight: 600; text-align: right; color: inherit; outline: 0; font-variant-numeric: tabular-nums; }
+.wp-block-vitrine-estimate-question__qty .wp-block-vitrine-estimate-question__price { grid-column: 1 / -1; }

@@ -86,7 +86,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 
 **Compositions HTML (29)** : le contenu est un bloc « HTML personnalisé » ; textes, liens et images se modifient dans le code du bloc. Pour une photo, remplacez `<div class="vx-media" …></div>` par `<div class="vx-media"><img src="…" alt="…"></div>`.
 
-**Compositions natives (16)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
+**Compositions natives (17)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
 
 | Besoin | Outil WordPress utilisé |
 | --- | --- |
@@ -95,6 +95,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 | Bento | Même grille ; chaque tuile règle sa **largeur** et sa **hauteur** en colonnes et rangées (Réglages › Disposition). WordPress replie les tuiles larges sur petit écran. |
 | Galerie filtrable | Bloc **Galerie filtrable** : grille native, un bloc « Élément de galerie » par projet, catégories saisies sur chaque élément ; les boutons de filtre se créent seuls |
 | Avant / après | Bloc **Avant / après** : un grand comparateur en 16:9, puis deux chantiers en cartes (format 4:3) dans une grille de 2 colonnes |
+| Simulateur de devis | En-tête puis bloc **Simulateur de devis** en largeur « large » : questions à gauche, estimation collante à droite (barre de prix collée en bas de l'écran sur mobile) |
 | Accès | Colonnes : adresse liée, bloc **Horaires d'ouverture**, boutons Appeler et Écrire liés, et bloc **Carte** (4:3) à droite |
 | Récit au défilement | Groupe en **Position › Collante** dans la colonne gauche, étapes animées à droite |
 | Héros | Colonnes + bloc **Couverture** (style Cadre) prêt à recevoir une photo ; variante plein écran en Couverture 88 vh avec voile dégradé |
@@ -126,13 +127,14 @@ Pour changer de style : sélectionner la section, panneau Styles, choisir « Vit
 | Tarifs | Bloc « Tarifs mensuel ou annuel » : libellés dans ses réglages ; montants dans chaque bloc « Prix ». Formule mise en avant : style « Carte accent ». |
 | Galerie filtrable | Sélectionner un élément › réglages › **Catégories**, séparées par des virgules (« Maisons, Rénovation »). Le nombre de projets d'une composition est fixe ; pour une galerie dont on choisit le nombre d'éléments, insérer le bloc « Galerie filtrable » seul (outil d'insertion › Vitrine). Dans l'éditeur, chaque élément affiche ses catégories en pastille et cliquer un filtre atténue les autres éléments. |
 | Avant / après | Sélectionner le bloc : deux zones « Photo avant » et « Photo après » (import, médiathèque ou glisser-déposer), puis « Remplacer » dans la barre d'outils. Glisser la poignée dans l'éditeur règle sa position initiale. Format, étiquettes, textes alternatifs et option « Suivre la souris » dans les réglages. |
+| Simulateur de devis | Sélectionner une question : texte de la question dans le canevas ; type de réponse, aide, réponses et leurs prix minimum et maximum (ajouter, monter, descendre, supprimer) dans les réglages. Sélectionner le simulateur : forfait, arrondi, devise, mention HT ou TTC, titre, bouton et mention. L'estimation de l'éditeur se recalcule à chaque changement. Le nombre de questions d'une composition est fixe ; pour en choisir le nombre, insérer le bloc « Simulateur de devis » seul. |
 | Carte | Sélectionner le bloc : l'adresse affichée et le repère viennent des Coordonnées Vitrine. Pour une autre adresse, la saisir puis « Localiser l'adresse » ; latitude et longitude se corrigent à la main. Zoom, format, texte du bouton et « Se souvenir du choix » dans les réglages. |
 | FAQ | Questions et réponses modifiables ; leur nombre est fixé par la composition. « Ouvert par défaut » dans les réglages de l'élément ; « Fermeture automatique » sur l'Accordéon. |
 | Formulaire | Bloc « Formulaire de contact » : étiquette de chaque champ modifiable dans le canevas ; type, obligation et choix dans les réglages du Champ ; objet de l'e-mail et messages après envoi dans les réglages du formulaire. |
 
 ### Structure verrouillée
 
-Chaque composition livrée (16 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
+Chaque composition livrée (17 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
 
 | Possible | Impossible |
 | --- | --- |
@@ -178,7 +180,7 @@ Les anciennes classes restent reconnues pour les contenus existants (Avancé ›
 
 ## Blocs Vitrine (API Interactivity)
 
-Dix besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
+Onze besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
 
 | Bloc | Réglages | Côté visiteur |
 | --- | --- | --- |
@@ -189,6 +191,7 @@ Dix besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais 
 | **Galerie filtrable** `vitrine/gallery` et **Élément de galerie** `vitrine/gallery-item` | Grille native (largeur minimale des colonnes, espacement) ; libellé du bouton « tout », nom accessible des filtres, nombre d'éléments par filtre ; catégories sur chaque élément ; l'élément accepte n'importe quels blocs | Boutons de filtre créés depuis les catégories, dans l'ordre d'apparition (`aria-pressed`, groupe nommé). Les éléments hors filtre reçoivent l'attribut `hidden`, les autres réapparaissent avec un fondu court. Nombre de résultats annoncé (`aria-live`). Sans JavaScript, tout reste visible et les boutons sont masqués. L'état initial est calculé aussi par le serveur (état dérivé PHP de l'API Interactivity). |
 | **Formulaire de contact** `vitrine/contact-form` et **Champ** `vitrine/form-field` | Voir « Formulaire de contact » ci-dessous | Envoi sans rechargement, validation accessible, message enregistré dans « Messages » |
 | **Avant / après** `vitrine/before-after` | Photos avant et après (médiathèque : `srcset` et `sizes` générés), textes alternatifs, étiquettes (vides pour les masquer), format 16:9, 3:2, 4:3, 1:1 ou 4:5, position initiale, « Suivre la souris », nom accessible du curseur | La photo « avant » est découpée en CSS (`clip-path`) au-dessus de la photo « après ». La poignée est un vrai curseur `<input type="range">` transparent posé sur l'image : glisser à la souris ou au doigt, flèches, Origine et Fin au clavier, valeur annoncée (« Avant 35 %, Après 65 % »). Le défilement vertical de la page reste possible au doigt. Sans JavaScript, la comparaison reste figée à la position initiale. |
+| **Simulateur de devis** `vitrine/estimate` et **Question du simulateur** `vitrine/estimate-question` | Voir « Simulateur de devis » ci-dessous | Fourchette recalculée à chaque choix, détail transmis au formulaire de contact |
 | **Carte (chargée au clic)** `vitrine/map` | Adresse (vide : celle des Coordonnées Vitrine), latitude et longitude, zoom 10 à 19, format 16:9, 3:2, 4:3 ou 1:1 (carré sur mobile), texte du bouton, « Se souvenir du choix » | Voir « Carte chargée au clic » ci-dessous |
 | **Horaires d'ouverture** `vitrine/hours` | Statut, semaine, regroupement des jours identiques, fermetures à venir, données structurées ; couleurs, taille du texte, marges. Les horaires eux-mêmes : voir « Horaires d'ouverture » ci-dessous | Statut « Ouvert, ferme à 12 h 30 », « Ferme bientôt » (30 dernières minutes), « Fermé, ouvre lundi à 9 h » ou « Fermeture exceptionnelle, réouverture… » avec son motif ; ligne du jour en gras. |
 | **Carrousel** `vitrine/carousel` | Diapositives visibles (1 à 4), aperçu de la suivante, nom accessible | Défilement natif aimanté (doigt, molette, clavier), boutons précédent et suivant désactivés aux extrémités, position « 2 / 5 » annoncée (`aria-live`). |
@@ -246,11 +249,38 @@ Vérifié dans WordPress 6.9.4 avec un visiteur sur le fuseau de New York et le 
 
 Les compositions natives ne contiennent aucun HTML écrit à la main. `src/native.mjs` décrit des arbres de blocs ; `tools/serialize-native.mjs` les passe à `createBlock()` puis `serialize()` de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library` à l'étiquette npm `wp-6.9`) et écrit `src/native/*.html`. Le balisage est donc celui que l'éditeur produirait lui-même.
 
-Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 16 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 80 fichiers et 1 646 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
+Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 17 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 82 fichiers et 1 686 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
 
 ```bash
 cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd .. && node build.mjs
 ```
+
+## Simulateur de devis
+
+Bloc **Simulateur de devis** (`vitrine/estimate`) contenant des blocs **Question du simulateur** (`vitrine/estimate-question`). Le visiteur obtient une fourchette de prix, puis l'envoie avec sa demande de devis.
+
+| Type de question | Affichage | Effet sur l'estimation |
+| --- | --- | --- |
+| Choix unique | Cartes à bouton radio ; la première réponse est cochée au départ | Ajoute le minimum et le maximum de la réponse choisie |
+| Choix multiples | Cartes à case à cocher ; aucune cochée au départ | Ajoute ceux de chaque réponse cochée |
+| Quantité | Curseur et champ numérique liés, unité (m², pièces, jours), bornes et pas | Quantité multipliée par le prix unitaire minimum et maximum |
+
+| Réglage du simulateur | Rôle |
+| --- | --- |
+| Forfait minimum et maximum | Montant de base toujours compté (déplacement, préparation) ; « Ce que comprend le forfait » s'affiche sous l'estimation. |
+| Arrondi | Minimum arrondi vers le bas, maximum vers le haut (aucun, 10, 50, 100 ou 500) : une fourchette ronde paraît plus honnête qu'un montant au centime. |
+| Devise et mention de taxe | « € » et « HT » par défaut ; montants au format français (« 2 400 € »). |
+| Prix de chaque réponse | « Inclus », « + 250 € » ou « + 250 à 500 € » sous chaque réponse ; à couper pour n'afficher que le total. |
+| Bouton et lien | Vide : le formulaire de contact de la page s'il y en a un, sinon la page dont l'identifiant est « contact ». |
+
+| Comportement | Détail |
+| --- | --- |
+| Calcul | Au rendu serveur pour les choix de départ (lisible sans JavaScript), puis à chaque changement avec la même formule (API Interactivity). Une quantité hors bornes est ramenée dans les bornes à la sortie du champ. |
+| Accessibilité | Chaque question est un `fieldset` avec sa légende ; vrais boutons radio, cases et champ numérique, utilisables au clavier ; la fourchette est une région `aria-live="polite"`, annoncée à chaque changement. |
+| Mise en page | Questions à gauche, encadré d'estimation collant à droite à partir de 900 px ; en dessous, une seule colonne et une barre « Votre estimation » collée en bas de l'écran, qui s'arrête sur l'encadré. |
+| Transmission | Le bouton place en tête du champ Message du formulaire de contact : « Estimation en ligne : entre 2 600 € et 4 400 € HT », puis une ligne par réponse. Même page : remplissage immédiat, défilement jusqu'au formulaire, curseur dans le message. Autre page : le détail passe par `sessionStorage` (onglet courant seulement, effacé une fois utilisé). Le texte déjà saisi par le visiteur est conservé ; une estimation précédente est remplacée. |
+
+Vérifié dans WordPress 6.9.4 : calcul au rendu et après chaque choix (quantité, choix unique, choix multiples), curseur au clavier, quantité hors bornes, cases restées cochées après les mises à jour, transmission vers la page Contact et sur la même page avec texte du visiteur conservé, barre mobile, aperçu et réglages dans l'éditeur, aucune erreur de validation.
 
 ## Carte chargée au clic
 

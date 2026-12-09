@@ -15,4 +15,4 @@
 .wp-block-vitrine-hours__table tr:last-child th, .wp-block-vitrine-hours__table tr:last-child td { border-bottom: 0; }
 .wp-block-vitrine-hours__table tr.is-today th, .wp-block-vitrine-hours__table tr.is-today td { font-weight: 600; }
 .wp-block-vitrine-hours__table tr.is-today th::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: var(--vx-state); vertical-align: middle; }
-.wp-block-vitrine-hours__closures { margin: 0; padding: 12px 14px; list-style: none; border-radius: var(--v-radius, 10px); background: color-mix(in srgb, #c0392b 8%, transparent); font-size: .92em; display: grid; gap: 4px; }
+.wp-block-vitrine-hours__closures { margin: 0; padding: 12px 14px; list-style: none; border-radius: var(--v-r, 10px); background: color-mix(in srgb, #c0392b 8%, transparent); font-size: .92em; display: grid; gap: 4px; }

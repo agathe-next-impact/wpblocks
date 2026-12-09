@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/estimate",
+	"title": "Simulateur de devis",
+	"category": "vitrine",
+	"icon": "calculator",
+	"description": "Questions à choix et quantités avec prix, fourchette d'estimation calculée en direct et bouton qui transmet le détail au formulaire de contact.",
+	"keywords": [ "devis", "estimation", "simulateur", "prix", "tarif", "calculateur", "budget" ],
+	"textdomain": "vitrine-blocks",
+	"allowedBlocks": [ "vitrine/estimate-question" ],
+	"attributes": {
+		"baseMin": { "type": "number", "default": 0 },
+		"baseMax": { "type": "number", "default": 0 },
+		"baseLabel": { "type": "string", "default": "", "role": "content" },
+		"currency": { "type": "string", "default": "€" },
+		"taxLabel": { "type": "string", "default": "HT" },
+		"round": { "type": "number", "default": 10 },
+		"showPrices": { "type": "boolean", "default": true },
+		"resultTitle": { "type": "string", "default": "Votre estimation", "role": "content" },
+		"note": { "type": "string", "default": "Estimation indicative et non contractuelle. Le devis définitif est établi après une visite.", "role": "content" },
+		"ctaText": { "type": "string", "default": "Recevoir un devis précis", "role": "content" },
+		"ctaUrl": { "type": "string", "default": "" }
+	},
+	"providesContext": {
+		"vitrine/estimate-currency": "currency",
+		"vitrine/estimate-prices": "showPrices"
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"interactivity": true,
+		"color": { "text": true, "background": true },
+		"spacing": { "padding": true, "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

@@ -5,6 +5,25 @@ import { store, getContext, getElement, withSyncEvent } from '@wordpress/interac
 
 const tick = () => new Promise( ( r ) => setTimeout( r, 0 ) );
 
+/* Détail transmis par le Simulateur de devis : placé en tête du premier champ Message.
+   Une estimation déjà présente (même intitulé) est remplacée, le texte du visiteur est gardé. */
+function prefill( form, text, focus ) {
+	const area = form.querySelector( 'textarea[name]' );
+	if ( ! area || ! text ) return;
+	const head = text.split( ' : ' )[ 0 ];
+	let rest = area.value;
+	if ( rest.startsWith( head ) ) {
+		const end = rest.indexOf( '\n\n' );
+		rest = end < 0 ? '' : rest.slice( end + 2 );
+	}
+	area.value = text + rest;
+	try { sessionStorage.removeItem( 'vx-estimate' ); } catch ( e ) {}
+	if ( focus ) {
+		area.focus( { preventScroll: true } );
+		area.setSelectionRange( area.value.length, area.value.length );
+	}
+}
+
 store( 'vitrine/contact-form', {
 	state: {
 		get fieldError() {
@@ -21,6 +40,11 @@ store( 'vitrine/contact-form', {
 			const ctx = getContext();
 			ctx.ready = true;
 			ctx.started = Date.now();
+			const form = getElement().ref;
+			let stored = null;
+			try { stored = sessionStorage.getItem( 'vx-estimate' ); } catch ( e ) {}
+			if ( stored ) prefill( form, stored, false );
+			window.addEventListener( 'vx-estimate', ( e ) => { if ( form === document.querySelector( '.wp-block-vitrine-contact-form' ) ) prefill( form, e.detail, true ); } );
 		},
 	},
 	actions: {

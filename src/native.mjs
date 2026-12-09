@@ -18,7 +18,7 @@
 //   le menu « Modifier » de WordPress le lève sans contrôle de droits ;
 // - les animations passent par l'attribut vxMotion (panneau « Animation » de l'éditeur), traduit
 //   en data-vx-* au rendu par inc/motion.php ;
-// - compteurs, tarifs, défilement, carrousel, galerie filtrable, avant / après, horaires et carte sont des blocs Vitrine (src/wp-plugin/blocks).
+// - compteurs, tarifs, défilement, carrousel, galerie filtrable, avant / après, horaires, carte et simulateur de devis sont des blocs Vitrine (src/wp-plugin/blocks).
 
 export const B = (name, attrs = {}, ...inner) => ({ name, attrs, inner: inner.flat(Infinity).filter(Boolean) });
 const cls = (...c) => c.filter(Boolean).join(" ") || undefined;
@@ -292,6 +292,18 @@ const siteInfo = (opts = {}) => stack([
 ].map(([k, key, v]) => stack([P(k, { className: "is-style-vx-eyebrow" }), P(v, { fontSize: "lead", ...bind({ content: key }, k) })], 1))
   .concat(stack([P("Horaires", { className: "is-style-vx-eyebrow" }), B("vitrine/hours", { groupDays: true })], 2)), 6, opts);
 
+/* Simulateur de devis : questions à prix, fourchette en direct, détail transmis au formulaire de contact */
+const q = (label, mode, extra = {}) => B("vitrine/estimate-question", { label, mode, ...extra });
+const opt = (label, min, max = min) => ({ label, min, max });
+const estimate = () => section("minimal", [
+  head({ eb: "Simulateur", title: "Estimez votre <em>chantier</em> en une minute", text: "Une fourchette réaliste avant même de nous appeler. Le détail de vos choix accompagne ensuite votre demande de devis." }),
+  B("vitrine/estimate", { align: "wide", baseMin: 150, baseMax: 250, baseLabel: "Déplacement, protection des sols et nettoyage inclus.", round: 50, ...fx({ reveal: "fade" }) },
+    q("Surface de murs à peindre", "quantity", { help: "Comptez environ 2,5 fois la surface au sol d'une pièce.", unit: "m²", unitMin: 22, unitMax: 32, qty: 40, qtyMin: 10, qtyMax: 300, qtyStep: 5 }),
+    q("État des murs", "single", { options: [opt("Bon état", 0), opt("Petites fissures et trous", 250, 500), opt("Murs abîmés, enduit complet", 800, 1500)] }),
+    q("Finition", "single", { options: [opt("Mate ou velours", 0), opt("Satinée lessivable", 120, 250), opt("Peinture écologique labellisée", 200, 400)] }),
+    q("Options", "multiple", { options: [opt("Plafonds", 300, 600), opt("Portes et boiseries", 200, 450), opt("Radiateurs", 60, 120), opt("Déplacement des meubles", 100, 200)] })),
+]);
+
 /* Accès : adresse liée, horaires en direct, boutons d'appel et d'itinéraire, carte chargée au clic */
 const access = () => section("minimal", [
   B("core/columns", { align: "wide", verticalAlignment: "center", style: { spacing: { blockGap: { left: sp(16) } } } },
@@ -382,6 +394,7 @@ export const nativePatterns = [
   S("native-before-after", "Avant / après", "Bloc « Avant / après » : deux photos superposées et une poignée à faire glisser (souris, toucher, clavier). Un grand comparateur puis deux chantiers en cartes.", beforeAfter()),
   S("native-bento", "Grille bento", "Grille native à tuiles de tailles différentes (réglages Largeur et Hauteur de chaque tuile), compteurs et carte accent.", bento()),
   S("native-story", "Récit au défilement", "Colonne gauche collante (position sticky native) et étapes qui apparaissent une à une à droite.", story()),
+  S("native-estimate", "Simulateur de devis", "Bloc « Simulateur de devis » : surface, choix et options avec leurs prix, fourchette recalculée en direct, et bouton qui place le détail dans le formulaire de contact.", estimate()),
   S("native-access", "Accès et carte", "Adresse et horaires liés aux Coordonnées Vitrine, statut d'ouverture en direct, boutons Appeler et Écrire, et bloc « Carte » chargé seulement au clic du visiteur (aucune requête vers OpenStreetMap avant).", access()),
   S("native-contact", "Contact avec formulaire", "Coordonnées liées aux réglages et bloc « Formulaire de contact » : envoi sans rechargement, message reçu par e-mail et enregistré dans « Messages ».", contact()),
 ];
@@ -394,7 +407,7 @@ const page = (slug, title, description, trees) => ({
 export const pagePatterns = [
   page("page-accueil", "Page d'accueil", "Héros, logos, services, chiffres, réalisations, témoignages et appel à l'action.", [hero(), logos(), services(), stats(), projects(), testimonials(), cta()]),
   page("page-accueil-image", "Page d'accueil avec photo", "Héros plein écran en Couverture, grille bento, méthode en récit au défilement, témoignages, FAQ et appel à l'action.", [heroCover(), bento(), story(), testimonials(), faq(), cta()]),
-  page("page-tarifs", "Page tarifs", "Formules avec bascule mensuel ou annuel, questions fréquentes et appel à l'action.", [pricing(), faq(), cta()]),
+  page("page-tarifs", "Page tarifs", "Formules avec bascule mensuel ou annuel, simulateur de devis, questions fréquentes et appel à l'action.", [pricing(), estimate(), faq(), cta()]),
   page("page-realisations", "Page réalisations", "Galerie filtrable des projets, avant / après, témoignages et appel à l'action.", [gallery(), beforeAfter(), testimonials(), cta()]),
   page("page-contact", "Page contact", "Coordonnées liées, formulaire de contact, accès avec carte et questions fréquentes.", [contact(), access(), faq()]),
 ];
