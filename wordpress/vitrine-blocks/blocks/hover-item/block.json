@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/hover-item",
+	"title": "Ligne à aperçu",
+	"category": "vitrine",
+	"icon": "minus",
+	"description": "Une ligne de la Liste à aperçu : titre, détail, lien et photo d'aperçu.",
+	"textdomain": "vitrine-blocks",
+	"parent": [ "vitrine/hover-list" ],
+	"usesContext": [ "vitrine/hover-numbered" ],
+	"attributes": {
+		"title": { "type": "string", "default": "", "role": "content" },
+		"meta": { "type": "string", "default": "", "role": "content" },
+		"url": { "type": "string", "default": "", "role": "content" },
+		"imageId": { "type": "number", "default": 0 },
+		"imageUrl": { "type": "string", "default": "" },
+		"imageAlt": { "type": "string", "default": "", "role": "content" }
+	},
+	"supports": { "html": false, "reusable": false },
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

@@ -1,7 +1,7 @@
 <?php
 /**
  * Blocs sur mesure (dossier blocks/) : Compteur, Tarifs et Prix, Défilement continu, Carrousel,
- * Galerie filtrable et son Élément, Avant / après, Horaires d'ouverture, Carte chargée au clic, Simulateur de devis et ses Questions, Onglets et Onglet, Frise chronologique, Formulaire de contact et ses Champs.
+ * Galerie filtrable et son Élément, Avant / après, Horaires d'ouverture, Carte chargée au clic, Simulateur de devis et ses Questions, Onglets et Onglet, Frise chronologique, Liste à aperçu et ses Lignes, Formulaire de contact et ses Champs.
  * Rendu serveur (render.php) + module d'interactivité (view.js, API Interactivity de WordPress).
  */
 

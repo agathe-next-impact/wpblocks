@@ -18,7 +18,7 @@
 //   le menu « Modifier » de WordPress le lève sans contrôle de droits ;
 // - les animations passent par l'attribut vxMotion (panneau « Animation » de l'éditeur), traduit
 //   en data-vx-* au rendu par inc/motion.php ;
-// - compteurs, tarifs, défilement, carrousel, galerie filtrable, avant / après, horaires, carte, simulateur de devis, onglets et frise sont des blocs Vitrine (src/wp-plugin/blocks).
+// - compteurs, tarifs, défilement, carrousel, galerie filtrable, avant / après, horaires, carte, simulateur de devis, onglets, frise et liste à aperçu sont des blocs Vitrine (src/wp-plugin/blocks).
 
 export const B = (name, attrs = {}, ...inner) => ({ name, attrs, inner: inner.flat(Infinity).filter(Boolean) });
 const cls = (...c) => c.filter(Boolean).join(" ") || undefined;
@@ -292,6 +292,18 @@ const siteInfo = (opts = {}) => stack([
 ].map(([k, key, v]) => stack([P(k, { className: "is-style-vx-eyebrow" }), P(v, { fontSize: "lead", ...bind({ content: key }, k) })], 1))
   .concat(stack([P("Horaires", { className: "is-style-vx-eyebrow" }), B("vitrine/hours", { groupDays: true })], 2)), 6, opts);
 
+/* Liste à aperçu : services en grandes lignes, photo qui suit le curseur au survol */
+const hoverItem = (title, meta) => B("vitrine/hover-item", { title, meta, url: "#" });
+const hoverList = () => section("minimal", [
+  head({ eb: "Savoir-faire", title: "Ce que nous faisons <em>le mieux</em>", text: "Survolez un métier pour voir un chantier récent. Chaque ligne mène à sa page détaillée." }),
+  B("vitrine/hover-list", { align: "wide" },
+    hoverItem("Rénovation complète", "Appartements et maisons"),
+    hoverItem("Peinture et finitions", "Intérieur et façades"),
+    hoverItem("Sols et revêtements", "Parquet, carrelage, sols souples"),
+    hoverItem("Menuiserie sur mesure", "Placards, bibliothèques, verrières"),
+    hoverItem("Conseil en décoration", "Couleurs, matières, lumière")),
+]);
+
 /* Frise chronologique : étapes en groupes natifs (année, titre, texte, photo facultative) */
 const milestone = (year, title, text, photo) => B("core/group", { layout: { type: "flex", orientation: "vertical", justifyContent: "stretch" }, style: { spacing: { blockGap: sp(3) } } }, [
   P(year, { className: "is-style-vx-eyebrow" }),
@@ -446,6 +458,7 @@ export const nativePatterns = [
   S("native-before-after", "Avant / après", "Bloc « Avant / après » : deux photos superposées et une poignée à faire glisser (souris, toucher, clavier). Un grand comparateur puis deux chantiers en cartes.", beforeAfter()),
   S("native-bento", "Grille bento", "Grille native à tuiles de tailles différentes (réglages Largeur et Hauteur de chaque tuile), compteurs et carte accent.", bento()),
   S("native-story", "Récit au défilement", "Colonne gauche collante (position sticky native) et étapes qui apparaissent une à une à droite.", story()),
+  S("native-hover-list", "Services en liste à aperçu", "Bloc « Liste à aperçu » : cinq métiers en grandes lignes numérotées ; au survol, la photo du métier suit le curseur, sur mobile elle s'affiche en miniature. Photos à choisir dans chaque ligne.", hoverList()),
   S("native-timeline", "Frise chronologique", "Bloc « Frise chronologique » : cinq étapes alternées de part et d'autre d'une ligne qui se remplit au défilement ; année, titre, texte et photo facultative dans chaque étape.", timeline()),
   S("native-price-list", "Carte des prestations", "Prestations par catégorie en cartes : nom, détail ou durée, pointillés de liaison et prix (style de groupe « Pointillés »). Le style s'applique aussi à tout groupe « Ligne » inséré librement.", priceList()),
   S("native-tabs", "Prestations en onglets", "Bloc « Onglets » : une prestation par onglet (texte, liste, bouton, photo), clavier et lecteurs d'écran gérés, accordéon sous 600 px de large.", tabs()),

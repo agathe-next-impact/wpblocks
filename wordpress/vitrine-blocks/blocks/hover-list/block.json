@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/hover-list",
+	"title": "Liste à aperçu",
+	"category": "vitrine",
+	"icon": "list-view",
+	"description": "Grande liste de services ou de projets : au survol, la photo de la ligne suit le curseur ; sur mobile, elle s'affiche en miniature dans la ligne.",
+	"keywords": [ "services", "projets", "liste", "survol", "aperçu", "hover", "agence" ],
+	"textdomain": "vitrine-blocks",
+	"allowedBlocks": [ "vitrine/hover-item" ],
+	"attributes": {
+		"numbered": { "type": "boolean", "default": true },
+		"follow": { "type": "boolean", "default": true },
+		"ratio": { "type": "string", "enum": [ "4/5", "1/1", "4/3", "3/2" ], "default": "4/5" }
+	},
+	"providesContext": { "vitrine/hover-numbered": "numbered" },
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"color": { "text": true, "background": true },
+		"typography": { "fontSize": true },
+		"spacing": { "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}
