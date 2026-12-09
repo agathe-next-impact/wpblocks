@@ -19,6 +19,10 @@ globalThis.requestAnimationFrame = (f) => setTimeout(f, 0);
 
 const require = createRequire(import.meta.url);
 const blocks = require("@wordpress/blocks");
+// Attribut vxMotion du panneau « Animation » (assets/vitrine-editor.js), déclaré avant les blocs du cœur.
+require("@wordpress/hooks").addFilter("blocks.registerBlockType", "vitrine/motion-attribute", (settings) => ({
+  ...settings, attributes: { ...settings.attributes, vxMotion: { type: "object" } },
+}));
 require("@wordpress/block-library").registerCoreBlocks();
 // Styles de bloc : sans eux, is-style-* reste une classe libre (le balisage est identique).
 

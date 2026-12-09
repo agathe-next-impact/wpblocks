@@ -363,10 +363,11 @@
     el.setAttribute("data-vx-billing", "");
   }
   function aliases(root) {
-    all(".vx-stagger", root).forEach(function (g) {
+    all(".vx-stagger,[data-vx-stagger]", root).forEach(function (g) {
       if (!once(g, "stg")) return;
+      var kind = g.getAttribute("data-vx-stagger") || "";
       Array.prototype.slice.call(g.children).forEach(function (c, i) {
-        if (!c.hasAttribute("data-vx-reveal")) c.setAttribute("data-vx-reveal", revealOf(c) || "");
+        if (!c.hasAttribute("data-vx-reveal")) c.setAttribute("data-vx-reveal", revealOf(c) || kind);
         c.style.setProperty("--i", i);
       });
     });

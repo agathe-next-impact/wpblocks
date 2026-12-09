@@ -1,17 +1,18 @@
 # Animations
 
-Toutes les animations sont déclaratives : un attribut `data-vx-*` ou une classe suffit (dans WordPress, les classes `vx-reveal`, `vx-split`, `vx-count`, `vx-stagger`… sont converties en attributs au chargement), le runtime `window.Vitrine` (bundle.js, environ 16 ko non minifié, sans dépendance) branche les comportements. `Vitrine.init(racine)` est idempotent : rappelez-le après avoir injecté du contenu.
+Toutes les animations sont déclaratives : un attribut `data-vx-*` ou une classe suffit (dans WordPress, le panneau « Animation » de l'éditeur écrit ces attributs au rendu ; les anciennes classes `vx-reveal`, `vx-split`… restent converties au chargement), le runtime `window.Vitrine` (bundle.js, environ 16 ko non minifié, sans dépendance) branche les comportements. `Vitrine.init(racine)` est idempotent : rappelez-le après avoir injecté du contenu.
 
 ## Entrées au défilement
 
 | Attribut ou classe | Effet | Réglages |
 | --- | --- | --- |
-| `data-vx-reveal` | Fondu montant de 28px | `--i` : rang dans la cascade (90 ms par cran) |
+| `data-vx-reveal` | Fondu montant de 28px | `--i` : rang dans la cascade (90 ms par cran) ; `--vx-delay` : retard propre |
 | `data-vx-reveal="blur"` | Sortie de flou (14px) | |
 | `data-vx-reveal="scale"` | Zoom de 92 % à 100 % | |
 | `data-vx-reveal="left"` / `"right"` | Glissement latéral de 40px | |
 | `data-vx-reveal="mask"` | Masque vertical (images), par `mask-size` et non `clip-path`, pour rester détectable par IntersectionObserver | |
 | `data-vx-reveal="wipe"` | Balayage horizontal | |
+| `data-vx-stagger` | Sur un conteneur : chaque enfant reçoit `data-vx-reveal` (valeur de l'attribut) et son rang `--i` | |
 | `data-vx-split` | Titre découpé mot à mot, chaque mot monte de son masque | 55 ms par mot, `<em>` conservé |
 | `.vx-lines` | Lignes de titre montées une à une | `--i` sur chaque ligne |
 | `.vx-rule-draw` | Filet tracé de gauche à droite | |

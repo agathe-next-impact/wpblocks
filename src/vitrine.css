@@ -321,7 +321,7 @@
 @S(swiss) .vx-icon, @S(editorial) .vx-icon { background: transparent; color: var(--v-ink); width: auto; justify-content: start; }
 
 /* ---------- 5. Révélations au défilement ---------- */
-.vx-js [data-vx-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), filter var(--dur-long) var(--ease-out), -webkit-mask-size 1.1s var(--ease-out), mask-size 1.1s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
+.vx-js [data-vx-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), filter var(--dur-long) var(--ease-out), -webkit-mask-size 1.1s var(--ease-out), mask-size 1.1s var(--ease-out); transition-delay: calc(var(--vx-delay, 0ms) + var(--i, 0) * 90ms); }
 .vx-js [data-vx-reveal="blur"] { filter: blur(14px); transform: translate3d(0, 10px, 0); }
 .vx-js [data-vx-reveal="scale"] { transform: scale(.92); }
 .vx-js [data-vx-reveal="left"] { transform: translate3d(-40px, 0, 0); }
@@ -334,7 +334,7 @@
 .vx-js [data-vx-reveal].is-in { opacity: 1; transform: none; filter: none; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
 .vx-word { display: inline-block; overflow: hidden; vertical-align: top; padding: .12em .08em .1em; margin: -.12em -.08em -.1em; }
 .vx-word > span { display: inline-block; }
-.vx-js [data-vx-split] .vx-word > span { transform: translate3d(0, 110%, 0); transition: transform 1s var(--ease-out); transition-delay: calc(var(--i, 0) * 55ms); }
+.vx-js [data-vx-split] .vx-word > span { transform: translate3d(0, 110%, 0); transition: transform 1s var(--ease-out); transition-delay: calc(var(--vx-delay, 0ms) + var(--i, 0) * 55ms); }
 .vx-js [data-vx-split].is-in .vx-word > span { transform: none; }
 .vx-lines > span { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
 .vx-lines > span > span { display: block; }
@@ -972,5 +972,5 @@ p.vx-billing { display: flex; justify-content: center; align-items: center; gap:
 
 /* Animations déclarées par classe : masquées jusqu'à leur conversion par vitrine.js */
 @media (prefers-reduced-motion: no-preference) {
-  .vx-js :is(.vx-reveal, [class*="vx-reveal--"], .vx-stagger > *):not([data-vx-reveal]) { opacity: 0; }
+  .vx-js :is(.vx-reveal, [class*="vx-reveal--"], .vx-stagger > *, [data-vx-stagger] > *):not([data-vx-reveal]) { opacity: 0; }
 }

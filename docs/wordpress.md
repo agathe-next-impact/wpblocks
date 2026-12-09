@@ -117,26 +117,37 @@ Pour changer de style : sélectionner la section, panneau Styles, choisir « Vit
 | --- | --- |
 | Image | Sélectionner la Couverture › Remplacer › choisir une photo ou une vidéo ; le voile se règle dans le panneau Styles. |
 | Bouton | Panneau Styles du bouton : Remplissage, Contour, Tonal ou Flèche. Largeur 100 % dans le panneau Réglages. |
-| Chiffre animé | Paragraphe style « Chiffre » avec la classe `vx-count` : le premier nombre du texte compte jusqu'à sa valeur (« 1240 », « 4,9 », « 98 % »). Exposant via Format › Exposant. |
+| Chiffre animé | Paragraphe style « Chiffre », réglage Animation › Compteur : le premier nombre du texte compte jusqu'à sa valeur (« 1240 », « 4,9 », « 98 % »). Exposant via Format › Exposant. |
 | Tarifs | Le paragraphe « Mensuel \| Annuel \| 2 mois offerts » devient un interrupteur sur la page publiée. Chaque formule a deux paragraphes de prix, `vx-price-month` et `vx-price-year`, tous deux visibles dans l'éditeur. Formule mise en avant : style « Carte accent ». |
 | FAQ | Sélectionner l'Accordéon › bouton + pour ajouter une question. « Ouvert par défaut » dans les réglages de l'élément ; « Fermeture automatique » sur l'Accordéon. |
 | Formulaire | Dans la carte de la composition Contact, remplacer le paragraphe par le bloc de votre extension de formulaire : les champs prennent le style de la section. |
 | Carte verrouillée | Barre d'outils de la carte › « Modifier » pour déverrouiller la structure (ajouter un bloc, réordonner). |
 
-### Animer n'importe quel bloc
+### Animer n'importe quel bloc : panneau « Animation »
 
-Bloc sélectionné › Avancé › Classe(s) CSS additionnelle(s) :
+Bloc sélectionné › onglet Réglages › panneau **Animation**. Les réglages proposés dépendent du bloc :
 
-| Classe | Effet |
-| --- | --- |
-| `vx-reveal` | Fondu montant à l'apparition |
-| `vx-reveal--blur`, `--scale`, `--left`, `--right`, `--mask`, `--wipe` | Variantes d'apparition |
-| `vx-split` | Titre découpé mot à mot |
-| `vx-stagger` | Sur un bloc Colonnes ou Groupe : les enfants apparaissent en cascade |
-| `vx-count` | Compteur (voir plus haut) |
-| `vx-spotlight`, `vx-tilt`, `vx-magnetic` | Halo, inclinaison 3D, aimantation au survol |
+| Réglage | Blocs | Effet |
+| --- | --- | --- |
+| Apparition au défilement | tous | Fondu montant, Flou, Agrandissement, Depuis la gauche, Depuis la droite, Rideau vertical, Rideau horizontal |
+| Enfants en cascade | Groupe, Colonnes, Boutons, Liste, Galerie, Boucle de requête, Accordéon | Chaque enfant apparaît 90 ms après le précédent |
+| Découper mot à mot | Titre, Paragraphe, Titre de l'article, Titre du site | Chaque mot glisse depuis le bas |
+| Compteur | Titre, Paragraphe | Le premier nombre du texte compte jusqu'à sa valeur |
+| Au survol | Groupe, Colonne, Couverture, Image, Bouton, Média et texte | Halo qui suit le pointeur, inclinaison 3D, aimantation |
+| Retard | dès qu'une apparition est choisie | 0 à 1 200 ms |
 
-Les animations ne jouent que sur la page publiée. Dans l'éditeur, le texte reste fixe et entièrement visible.
+Le bouton **Prévisualiser** joue l'effet dans le canevas ; un contour pointillé repère les blocs animés au survol.
+
+Fonctionnement :
+
+1. L'éditeur enregistre un attribut de bloc, `vxMotion`, dans le commentaire du bloc : `<!-- wp:heading {"vxMotion":{"split":true}} -->`. La fonction `save` des blocs n'est pas modifiée, donc aucun bloc ne peut devenir invalide, et désactiver l'extension laisse un contenu propre.
+2. Au rendu, le filtre `render_block` (`inc/motion.php`) lit l'attribut et pose `data-vx-reveal`, `data-vx-split`, `data-vx-stagger`, `data-vx-spotlight`… sur la première balise du bloc avec `WP_HTML_Tag_Processor`. Le retard devient la variable `--vx-delay`.
+3. `vitrine.js` n'est chargé que si un bloc de la page en a besoin (attribut `vxMotion`, section HTML ou classe `vx-*`). Une page sans animation ne charge aucun script de l'extension.
+4. L'attribut est aussi déclaré côté serveur (`register_block_type_args`) pour les blocs dynamiques et l'API REST.
+
+Les animations ne jouent que sur la page publiée et sont neutralisées quand le visiteur a activé « réduire les animations ».
+
+Les anciennes classes restent reconnues pour les contenus existants (Avancé › Classe(s) CSS additionnelle(s)) : `vx-reveal`, `vx-reveal--blur`, `--scale`, `--left`, `--right`, `--mask`, `--wipe`, `vx-split`, `vx-stagger`, `vx-count`, `vx-spotlight`, `vx-tilt`, `vx-magnetic`.
 
 ## Validation du balisage
 
@@ -157,6 +168,5 @@ La composition Contact apporte le style (`.vx-form`, `.vx-field`, étiquettes fl
 - Les 29 compositions HTML restent modifiables dans le code seulement. Les sections sans équivalent en blocs de base (récit au défilement, carrousel, galerie filtrable, grille bento) n'ont pas de version native.
 - Les compositions natives n'ont pas de formulaire intégré : WordPress n'a pas de bloc formulaire stable en 6.9.
 - Les deux prix d'une formule (mensuel et annuel) sont visibles l'un sous l'autre dans l'éditeur ; seule la page publiée affiche la bascule.
-- Les animations des compositions natives passent encore par des classes CSS (`vx-reveal`, `vx-split`…).
 - Les polices sont limitées au sous-ensemble latin (français, anglais et langues d'Europe de l'Ouest).
 - Le paquet de démonstration (`dist/vitrine.bundle.css`, hors WordPress) charge toujours les polices depuis Google Fonts.

@@ -1,0 +1,3 @@
+/* Canevas de l'éditeur : repère discret des blocs animés (panneau « Animation »). */
+.vx-has-motion:is(:hover, .is-selected, .has-child-selected) { outline: 1px dashed color-mix(in oklab, var(--wp-admin-theme-color, #3858e9) 70%, transparent); outline-offset: 3px; }
+.vx-has-motion.is-selected { outline-style: dotted; }

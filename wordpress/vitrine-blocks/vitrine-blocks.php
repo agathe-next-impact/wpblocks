@@ -29,3 +29,4 @@ require __DIR__ . '/inc/presets.php';
 require __DIR__ . '/inc/styles.php';
 require __DIR__ . '/inc/assets.php';
 require __DIR__ . '/inc/patterns.php';
+require __DIR__ . '/inc/motion.php';

@@ -11,30 +11,32 @@
 //   (Carte, Carte accent, Sur-titre, Accroche, Chiffre, Coches, Témoignage, Contour, Flèche, Cadre) ;
 // - les cartes sont verrouillées en « contenu seul » : textes, liens et images modifiables,
 //   structure fixe ; la carte se duplique depuis la grille ;
-// - restent quelques classes d'animation (vx-reveal, vx-split, vx-stagger, vx-count, vx-spotlight)
-//   et la bascule de tarifs (vx-billing, vx-price-*), reprises par les étapes suivantes.
+// - les animations passent par l'attribut vxMotion (panneau « Animation » de l'éditeur), traduit
+//   en data-vx-* au rendu par inc/motion.php ; reste la bascule de tarifs (vx-billing, vx-price-*).
 
 export const B = (name, attrs = {}, ...inner) => ({ name, attrs, inner: inner.flat(Infinity).filter(Boolean) });
 const cls = (...c) => c.filter(Boolean).join(" ") || undefined;
+/** Animation déclarée (panneau « Animation ») : reveal, stagger, split, count, hover, delay. */
+const fx = (vxMotion) => ({ vxMotion });
 const sp = (n) => `var:preset|spacing|space-${n}`;
 
 /* ---------- Briques ---------- */
 const P = (content, attrs = {}) => B("core/paragraph", { content, ...attrs });
 const H = (content, level = 2, attrs = {}) => B("core/heading", { content, level, ...attrs });
-const eyebrow = (t, attrs = {}) => P(t, { ...attrs, className: cls("is-style-vx-eyebrow vx-reveal", attrs.className) });
-const lead = (t, attrs = {}) => P(t, { ...attrs, className: cls("is-style-vx-lead vx-reveal", attrs.className) });
+const eyebrow = (t, attrs = {}) => P(t, { ...fx({ reveal: "fade" }), ...attrs, className: cls("is-style-vx-eyebrow", attrs.className) });
+const lead = (t, attrs = {}) => P(t, { ...fx({ reveal: "fade", delay: 100 }), ...attrs, className: cls("is-style-vx-lead", attrs.className) });
 const btns = (list, attrs = {}) => B("core/buttons", attrs, list.map(([text, style, url = "#", extra = {}]) =>
   B("core/button", { text, url, ...(style ? { className: `is-style-vx-${style}` } : {}), ...extra })));
 /** Grille native : au plus `cols` colonnes, jamais plus étroites que `min` (passe seule à 2 puis 1 colonne). */
-const grid = (min, children, { className, cols = 3 } = {}) => B("core/group", {
-  align: "wide", className, style: { spacing: { blockGap: sp(6) } }, layout: { type: "grid", columnCount: cols, minimumColumnWidth: min },
+const grid = (min, children, { className, cols = 3, motion = { stagger: "fade" } } = {}) => B("core/group", {
+  align: "wide", className, ...fx(motion), style: { spacing: { blockGap: sp(6) } }, layout: { type: "grid", columnCount: cols, minimumColumnWidth: min },
 }, children);
-const stack = (children, gap = 4, { className, align, justify, style = {} } = {}) => B("core/group", {
-  className, align, style: { ...style, spacing: { ...(style.spacing || {}), blockGap: sp(gap) } },
+const stack = (children, gap = 4, { className, align, justify, style = {}, motion } = {}) => B("core/group", {
+  className, align, ...(motion ? fx(motion) : {}), style: { ...style, spacing: { ...(style.spacing || {}), blockGap: sp(gap) } },
   layout: { type: "flex", orientation: "vertical", ...(justify ? { justifyContent: justify } : {}) },
 }, children);
-const card = (children, { accent = false, className } = {}) => B("core/group", {
-  templateLock: "contentOnly",
+const card = (children, { accent = false, className, motion } = {}) => B("core/group", {
+  templateLock: "contentOnly", ...(motion ? fx(motion) : {}),
   className: cls(accent ? "is-style-vx-card-accent" : "is-style-vx-card", className),
   style: { spacing: { blockGap: sp(4) } },
   layout: { type: "flex", orientation: "vertical", justifyContent: "stretch" },
@@ -48,7 +50,7 @@ const section = (style, children, { className } = {}) => B("core/group", {
 }, children);
 const head = ({ eb, title, text, center = false }) => stack([
   eyebrow(eb),
-  H(title, 2, { fontSize: "headline", className: "vx-split", ...(center ? { textAlign: "center" } : {}) }),
+  H(title, 2, { fontSize: "headline", ...fx({ split: true }), ...(center ? { textAlign: "center" } : {}) }),
   text ? lead(text, center ? { align: "center" } : {}) : null,
 ], 4, { align: "wide", justify: center ? "center" : undefined });
 
@@ -58,14 +60,14 @@ const hero = () => section("minimal", [
     B("core/column", { width: "55%" },
       stack([
         eyebrow("Architecture &amp; intérieurs · Lyon"),
-        H("Des espaces calmes, pensés pour <em>durer</em>", 1, { fontSize: "display", className: "vx-split" }),
+        H("Des espaces calmes, pensés pour <em>durer</em>", 1, { fontSize: "display", ...fx({ split: true }) }),
         lead("Nous concevons des maisons, des bureaux et des lieux d'accueil sobres, lumineux et construits avec des matériaux qui vieillissent bien."),
-        btns([["Voir les projets", "arrow"], ["Nous contacter", "ghost"]], { className: "vx-reveal", style: { spacing: { margin: { top: sp(4) } } } }),
+        btns([["Voir les projets", "arrow"], ["Nous contacter", "ghost"]], { ...fx({ reveal: "fade", delay: 200 }), style: { spacing: { margin: { top: sp(4) } } } }),
       ], 6)),
     B("core/column", { width: "45%" },
       B("core/cover", {
         dimRatio: 0, minHeight: 520, isDark: false,
-        className: "is-style-vx-frame vx-reveal--mask",
+        className: "is-style-vx-frame", ...fx({ reveal: "mask" }),
         layout: { type: "constrained" },
       }, P("", { placeholder: "Ajoutez une photo : barre d'outils › Remplacer" })))),
 ]);
@@ -81,9 +83,9 @@ const heroCover = () => B("core/cover", {
 },
   stack([
     eyebrow("Studio de création · depuis 2009"),
-    H("Une image forte, <em>un message clair</em>", 1, { fontSize: "display-xl", className: "vx-split" }),
+    H("Une image forte, <em>un message clair</em>", 1, { fontSize: "display-xl", ...fx({ split: true }) }),
     lead("Le bloc Couverture accepte une photo ou une vidéo de fond, un voile réglable et une hauteur minimale. Remplacez simplement le média."),
-    btns([["Découvrir le studio", "arrow"], ["Voir les réalisations", "ghost"]], { className: "vx-reveal", style: { spacing: { margin: { top: sp(4) } } } }),
+    btns([["Découvrir le studio", "arrow"], ["Voir les réalisations", "ghost"]], { ...fx({ reveal: "fade", delay: 200 }), style: { spacing: { margin: { top: sp(4) } } } }),
   ], 6, { align: "wide" }));
 
 const services = () => section("minimal", [
@@ -96,7 +98,7 @@ const services = () => section("minimal", [
     P(`0${i + 1}`, { fontFamily: "mono", fontSize: "caption", className: "is-style-vx-muted" }),
     H(t, 3, { fontSize: "title" }),
     P(p, { className: "is-style-vx-muted" }),
-  ], { className: "vx-spotlight" })), { className: "vx-stagger" }),
+  ], { motion: { hover: "spotlight" } }))),
 ]);
 
 const stats = () => section("minimal", [
@@ -107,9 +109,9 @@ const stats = () => section("minimal", [
     ["98<sup>%</sup>", "recommandent nos services"],
     ["4,9<sup>/5</sup>", "note moyenne sur 312 avis"],
   ].map(([n, l]) => stack([
-    P(n, { className: "is-style-vx-figure vx-count" }),
+    P(n, { className: "is-style-vx-figure", ...fx({ count: true }) }),
     P(l, { className: "is-style-vx-muted" }),
-  ], 2, { style: { border: { top: { width: "1px", style: "solid", color: "var(--v-line, #e3e3e0)" } }, spacing: { padding: { top: sp(6) } } } })), { className: "vx-stagger", cols: 4 }),
+  ], 2, { style: { border: { top: { width: "1px", style: "solid", color: "var(--v-line, #e3e3e0)" } }, spacing: { padding: { top: sp(6) } } } })), { cols: 4 }),
 ]);
 
 const testimonials = () => section("minimal", [
@@ -118,12 +120,12 @@ const testimonials = () => section("minimal", [
     ["Ils ont compris notre métier en une réunion. Le site a doublé nos demandes de devis en trois mois.", "Sophie Lemaire, Menuiserie Lemaire"],
     ["Une équipe calme, précise, qui tient ses délais. Exactement ce qu'on cherchait pour notre réouverture.", "Thomas Nguyen, Bistrot Saïgon"],
     ["Nos patients trouvent enfin les horaires et la prise de rendez-vous sans nous appeler.", "Dr Anne Dubois, cabinet de kinésithérapie"],
-  ].map(([q, c]) => card([B("core/quote", { className: "is-style-vx-testimonial", citation: c }, P(q))])), { className: "vx-stagger" }),
+  ].map(([q, c]) => card([B("core/quote", { className: "is-style-vx-testimonial", citation: c }, P(q))]))),
 ]);
 
 const pricing = () => section("minimal", [
   head({ eb: "Tarifs", title: "Des formules <em>simples et sans engagement</em>", center: true }),
-  P("Mensuel | Annuel | 2 mois offerts", { className: "vx-billing vx-reveal", align: "center" }),
+  P("Mensuel | Annuel | 2 mois offerts", { className: "vx-billing", align: "center", ...fx({ reveal: "fade" }) }),
   grid("17rem", [
     ["Essentiel", "Pour démarrer avec un site clair.", "29 €", "24 €", ["5 pages", "Hébergement et sauvegardes", "Formulaire de contact"], false],
     ["Pro", "Pour être trouvé et convertir.", "59 €", "49 €", ["Pages illimitées", "Référencement local suivi", "Statistiques mensuelles", "Support prioritaire"], true],
@@ -136,7 +138,7 @@ const pricing = () => section("minimal", [
     P(`<strong>${py}</strong> / mois HT, facturé à l'année`, { className: "vx-price vx-price-year" }),
     B("core/list", { className: "is-style-vx-checks" }, items.map((t) => B("core/list-item", { content: t }))),
     btns([["Choisir", featured ? "" : "ghost", "#", { width: 100 }]], { className: "vx-plan-cta" }),
-  ], { accent: featured, className: "vx-plan" })), { className: "vx-stagger" }),
+  ], { accent: featured, className: "vx-plan" }))),
 ], { className: "vx-npricing" });
 
 const faqItems = [
@@ -145,7 +147,7 @@ const faqItems = [
   ["Le référencement est-il compris ?", "Les bases techniques le sont toujours : vitesse, balisage, plan du site. Le référencement local suivi est inclus dans la formule Pro."],
   ["Que se passe-t-il si je résilie ?", "Le site, les textes et les images vous appartiennent. Nous vous remettons une archive complète sous quinze jours."],
 ];
-const accordion = (items) => B("core/accordion", { autoclose: true, className: "vx-reveal" }, items.map(([q, a], i) =>
+const accordion = (items) => B("core/accordion", { autoclose: true, ...fx({ reveal: "fade" }) }, items.map(([q, a], i) =>
   B("core/accordion-item", { openByDefault: i === 0 },
     B("core/accordion-heading", { title: q, openByDefault: i === 0 }),
     B("core/accordion-panel", { openByDefault: i === 0 }, P(a, { className: "is-style-vx-muted" })))));
@@ -154,20 +156,20 @@ const faq = () => section("minimal", [
     B("core/column", { width: "40%" },
       stack([
         eyebrow("Questions fréquentes"),
-        H("Vous vous <em>demandez</em> peut-être", 2, { fontSize: "headline", className: "vx-split" }),
-        P("Une autre question ? Écrivez-nous, nous répondons sous 24 heures ouvrées.", { className: "is-style-vx-muted vx-reveal" }),
+        H("Vous vous <em>demandez</em> peut-être", 2, { fontSize: "headline", ...fx({ split: true }) }),
+        P("Une autre question ? Écrivez-nous, nous répondons sous 24 heures ouvrées.", { className: "is-style-vx-muted", ...fx({ reveal: "fade", delay: 150 }) }),
       ], 4)),
     B("core/column", { width: "60%" }, accordion(faqItems))),
 ]);
 
 const cta = () => section("minimal", [
   B("core/group", {
-    align: "wide", className: "is-style-vx-card-accent vx-reveal--scale",
+    align: "wide", className: "is-style-vx-card-accent", ...fx({ reveal: "scale" }),
     style: { spacing: { padding: { top: sp(16), bottom: sp(16), left: sp(8), right: sp(8) }, blockGap: sp(6) } },
     layout: { type: "flex", orientation: "vertical", justifyContent: "center" },
   },
     P("Prêt à commencer ?", { className: "is-style-vx-eyebrow", align: "center" }),
-    H("Un premier rendez-vous, <em>offert et sans engagement</em>", 2, { fontSize: "headline", textAlign: "center", className: "vx-split" }),
+    H("Un premier rendez-vous, <em>offert et sans engagement</em>", 2, { fontSize: "headline", textAlign: "center", ...fx({ split: true }) }),
     P("Trente minutes en visio ou autour d'un café pour parler de votre projet.", { className: "is-style-vx-lead", align: "center" }),
     btns([["Prendre rendez-vous", "arrow"], ["Appeler le 04 78 00 00 00", "ghost", "tel:+33478000000"]], { layout: { type: "flex", justifyContent: "center" } })),
 ]);
@@ -177,20 +179,20 @@ const contact = () => section("minimal", [
     B("core/column", { width: "45%" },
       stack([
         eyebrow("Contact"),
-        H("Parlons de <em>votre projet</em>", 2, { fontSize: "headline", className: "vx-split" }),
+        H("Parlons de <em>votre projet</em>", 2, { fontSize: "headline", ...fx({ split: true }) }),
         lead("Réponse sous 24 heures ouvrées. Pour une urgence, appelez directement."),
         stack([
           ["Téléphone", "04 78 00 00 00"],
           ["Adresse", "12 rue des Tanneurs, 69002 Lyon"],
           ["Horaires", "du lundi au vendredi, 9h à 18h"],
-        ].map(([k, v]) => stack([P(k, { className: "is-style-vx-eyebrow" }), P(v, { fontSize: "lead" })], 1)), 6, { className: "vx-reveal", style: { spacing: { margin: { top: sp(6) } } } }),
+        ].map(([k, v]) => stack([P(k, { className: "is-style-vx-eyebrow" }), P(v, { fontSize: "lead" })], 1)), 6, { motion: { reveal: "fade", delay: 200 }, style: { spacing: { margin: { top: sp(6) } } } }),
       ], 4)),
     B("core/column", { width: "55%" },
       card([
         H("Écrivez-nous", 3, { fontSize: "title" }),
         P("Remplacez ce paragraphe par le bloc de votre extension de formulaire (Contact Form 7, WPForms, Gravity Forms…). Les champs prennent automatiquement le style de la section.", { className: "is-style-vx-muted" }),
         btns([["Envoyer un courriel", "arrow", "mailto:bonjour@exemple.fr"], ["Itinéraire", "ghost"]]),
-      ], { className: "vx-reveal--right" }))),
+      ], { motion: { reveal: "right" } }))),
 ]);
 
 /* ---------- Catalogue ---------- */
