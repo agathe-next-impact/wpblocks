@@ -1,0 +1,378 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "paper",
+          "name": "paper",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "paper-2",
+          "name": "paper-2",
+          "color": "#f4f4f2"
+        },
+        {
+          "slug": "ink",
+          "name": "ink",
+          "color": "#111113"
+        },
+        {
+          "slug": "ink-muted",
+          "name": "ink-muted",
+          "color": "#5a5a62"
+        },
+        {
+          "slug": "line",
+          "name": "line",
+          "color": "#e3e3e0"
+        },
+        {
+          "slug": "swiss-paper",
+          "name": "swiss-paper",
+          "color": "#f1efe9"
+        },
+        {
+          "slug": "swiss-ink",
+          "name": "swiss-ink",
+          "color": "#0b0b0b"
+        },
+        {
+          "slug": "swiss-muted",
+          "name": "swiss-muted",
+          "color": "#4a4a48"
+        },
+        {
+          "slug": "swiss-red",
+          "name": "swiss-red",
+          "color": "#e30613"
+        },
+        {
+          "slug": "m3-surface",
+          "name": "m3-surface",
+          "color": "#f5fbf8"
+        },
+        {
+          "slug": "m3-surface-container",
+          "name": "m3-surface-container",
+          "color": "#e9efec"
+        },
+        {
+          "slug": "m3-outline",
+          "name": "m3-outline",
+          "color": "#6f7976"
+        },
+        {
+          "slug": "m3-outline-variant",
+          "name": "m3-outline-variant",
+          "color": "#bec9c5"
+        },
+        {
+          "slug": "m3-primary",
+          "name": "m3-primary",
+          "color": "#006b5f"
+        },
+        {
+          "slug": "m3-primary-container",
+          "name": "m3-primary-container",
+          "color": "#9ff2e2"
+        },
+        {
+          "slug": "bento-ground",
+          "name": "bento-ground",
+          "color": "#efede8"
+        },
+        {
+          "slug": "bento-tile",
+          "name": "bento-tile",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "bento-ink",
+          "name": "bento-ink",
+          "color": "#141414"
+        },
+        {
+          "slug": "bento-muted",
+          "name": "bento-muted",
+          "color": "#5c5b57"
+        },
+        {
+          "slug": "bento-lime",
+          "name": "bento-lime",
+          "color": "#c6f36b"
+        },
+        {
+          "slug": "bento-coral",
+          "name": "bento-coral",
+          "color": "#ff6b4a"
+        },
+        {
+          "slug": "bento-sky",
+          "name": "bento-sky",
+          "color": "#bcd9ff"
+        },
+        {
+          "slug": "ed-paper",
+          "name": "ed-paper",
+          "color": "#f6f1e7"
+        },
+        {
+          "slug": "ed-ink",
+          "name": "ed-ink",
+          "color": "#1c1a16"
+        },
+        {
+          "slug": "ed-muted",
+          "name": "ed-muted",
+          "color": "#5e584d"
+        },
+        {
+          "slug": "ed-accent",
+          "name": "ed-accent",
+          "color": "#a8321b"
+        },
+        {
+          "slug": "story-paper",
+          "name": "story-paper",
+          "color": "#fbf8f2"
+        },
+        {
+          "slug": "story-ink",
+          "name": "story-ink",
+          "color": "#16181b"
+        },
+        {
+          "slug": "story-muted",
+          "name": "story-muted",
+          "color": "#575a60"
+        },
+        {
+          "slug": "story-accent",
+          "name": "story-accent",
+          "color": "#c2410c"
+        },
+        {
+          "slug": "story-panel-1",
+          "name": "story-panel-1",
+          "color": "#f3dcc0"
+        },
+        {
+          "slug": "story-panel-2",
+          "name": "story-panel-2",
+          "color": "#cfe3d7"
+        },
+        {
+          "slug": "story-panel-3",
+          "name": "story-panel-3",
+          "color": "#d9dbe9"
+        },
+        {
+          "slug": "night-0",
+          "name": "night-0",
+          "color": "#09090b"
+        },
+        {
+          "slug": "night-1",
+          "name": "night-1",
+          "color": "#131316"
+        },
+        {
+          "slug": "night-2",
+          "name": "night-2",
+          "color": "#1d1d22"
+        },
+        {
+          "slug": "night-line",
+          "name": "night-line",
+          "color": "#2a2a31"
+        },
+        {
+          "slug": "night-ink",
+          "name": "night-ink",
+          "color": "#f4f4f5"
+        },
+        {
+          "slug": "night-muted",
+          "name": "night-muted",
+          "color": "#a1a1aa"
+        },
+        {
+          "slug": "night-acid",
+          "name": "night-acid",
+          "color": "#d4ff3a"
+        },
+        {
+          "slug": "aurora-night",
+          "name": "aurora-night",
+          "color": "#050a14"
+        },
+        {
+          "slug": "aurora-ink",
+          "name": "aurora-ink",
+          "color": "#eef5f3"
+        },
+        {
+          "slug": "aurora-muted",
+          "name": "aurora-muted",
+          "color": "#a9bcc0"
+        },
+        {
+          "slug": "aurora-green",
+          "name": "aurora-green",
+          "color": "#34e3a4"
+        },
+        {
+          "slug": "aurora-teal",
+          "name": "aurora-teal",
+          "color": "#14b8c8"
+        },
+        {
+          "slug": "aurora-rose",
+          "name": "aurora-rose",
+          "color": "#f472b6"
+        },
+        {
+          "slug": "aurora-glass",
+          "name": "aurora-glass",
+          "color": "rgba(255, 255, 255, 0.06)"
+        },
+        {
+          "slug": "aurora-line",
+          "name": "aurora-line",
+          "color": "rgba(255, 255, 255, 0.14)"
+        },
+        {
+          "slug": "mesh-base",
+          "name": "mesh-base",
+          "color": "#fff6ee"
+        },
+        {
+          "slug": "mesh-ink",
+          "name": "mesh-ink",
+          "color": "#1d1424"
+        },
+        {
+          "slug": "mesh-muted",
+          "name": "mesh-muted",
+          "color": "#4f4257"
+        },
+        {
+          "slug": "mesh-peach",
+          "name": "mesh-peach",
+          "color": "#ffc59e"
+        },
+        {
+          "slug": "mesh-butter",
+          "name": "mesh-butter",
+          "color": "#fff1a8"
+        },
+        {
+          "slug": "mesh-mint",
+          "name": "mesh-mint",
+          "color": "#bff3d4"
+        },
+        {
+          "slug": "mesh-rose",
+          "name": "mesh-rose",
+          "color": "#ffb3c1"
+        },
+        {
+          "slug": "mesh-card",
+          "name": "mesh-card",
+          "color": "rgba(255, 255, 255, 0.62)"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "sans",
+          "name": "sans",
+          "fontFamily": "\"Inter Tight\", \"Helvetica Neue\", Arial, sans-serif"
+        },
+        {
+          "slug": "display-serif",
+          "name": "display-serif",
+          "fontFamily": "Fraunces, \"Times New Roman\", serif"
+        },
+        {
+          "slug": "text-serif",
+          "name": "text-serif",
+          "fontFamily": "Newsreader, Georgia, serif"
+        },
+        {
+          "slug": "material",
+          "name": "material",
+          "fontFamily": "\"Roboto Flex\", Roboto, system-ui, sans-serif"
+        },
+        {
+          "slug": "grotesque",
+          "name": "grotesque",
+          "fontFamily": "\"Bricolage Grotesque\", \"Inter Tight\", sans-serif"
+        },
+        {
+          "slug": "mono",
+          "name": "mono",
+          "fontFamily": "\"JetBrains Mono\", ui-monospace, monospace"
+        }
+      ]
+    },
+    "spacing": {
+      "spacingSizes": [
+        {
+          "slug": "space-1",
+          "name": "space-1",
+          "size": "4px"
+        },
+        {
+          "slug": "space-2",
+          "name": "space-2",
+          "size": "8px"
+        },
+        {
+          "slug": "space-3",
+          "name": "space-3",
+          "size": "12px"
+        },
+        {
+          "slug": "space-4",
+          "name": "space-4",
+          "size": "16px"
+        },
+        {
+          "slug": "space-6",
+          "name": "space-6",
+          "size": "24px"
+        },
+        {
+          "slug": "space-8",
+          "name": "space-8",
+          "size": "32px"
+        },
+        {
+          "slug": "space-12",
+          "name": "space-12",
+          "size": "48px"
+        },
+        {
+          "slug": "space-16",
+          "name": "space-16",
+          "size": "64px"
+        },
+        {
+          "slug": "space-24",
+          "name": "space-24",
+          "size": "96px"
+        },
+        {
+          "slug": "space-32",
+          "name": "space-32",
+          "size": "128px"
+        }
+      ]
+    }
+  }
+}

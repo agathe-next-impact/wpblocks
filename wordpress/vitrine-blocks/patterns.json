@@ -1,0 +1,350 @@
+[
+  {
+    "slug": "vitrine/hero-minimal",
+    "file": "hero-minimal.html",
+    "title": "HeroMinimal · Minimal · architecte, cabinet, studio",
+    "description": "Héros minimaliste : beaucoup de blanc, un titre découpé mot à mot, un lien souligné et une grande image révélée par un masque.",
+    "categories": [
+      "vitrine",
+      "vitrine-heros"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/hero-swiss",
+    "file": "hero-swiss.html",
+    "title": "HeroSwiss · Swiss · agence de design, école, institution",
+    "description": "Héros typographique suisse : grille 12 colonnes, titre géant ferré à gauche, carré rouge, index numéroté.",
+    "categories": [
+      "vitrine",
+      "vitrine-heros"
+    ],
+    "style": "swiss",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/hero-material",
+    "file": "hero-material.html",
+    "title": "HeroMaterial · Material · application, SaaS, service en ligne",
+    "description": "Héros Material 3 : chips, boutons plein et tonal avec ondulation, carte d'appareil élevée, FAB étendu et snackbar.",
+    "categories": [
+      "vitrine",
+      "vitrine-heros"
+    ],
+    "style": "material",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/hero-bento",
+    "file": "hero-bento.html",
+    "title": "HeroBento · Bento · studio produit, startup, portfolio",
+    "description": "Héros en grille bento : tuile titre 2×2, compteur, image inclinable, avis, compétences et tuile d'appel.",
+    "categories": [
+      "vitrine",
+      "vitrine-heros"
+    ],
+    "style": "bento",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/hero-editorial",
+    "file": "hero-editorial.html",
+    "title": "HeroEditorial · Éditorial · restaurant, magazine, maison d'édition",
+    "description": "Héros de magazine : bandeau de titre, rubrique, grand titre serif avec italique d'accent, chapô, lettrine et colonnes.",
+    "categories": [
+      "vitrine",
+      "vitrine-heros"
+    ],
+    "style": "editorial",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/hero-story",
+    "file": "hero-story.html",
+    "title": "HeroStory · Scroll storytelling · artisan, domaine, marque engagée",
+    "description": "Héros narratif piloté par le défilement : le titre recule et s'efface, un soleil se lève, puis trois chapitres se succèdent.",
+    "categories": [
+      "vitrine",
+      "vitrine-heros"
+    ],
+    "style": "story",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/hero-dark",
+    "file": "hero-dark.html",
+    "title": "HeroDark · Dark mode · agence tech, logiciel, studio dev",
+    "description": "Héros sombre : grille en fondu, halo qui suit le curseur, titre en dégradé d'encre, terminal dont les lignes s'écrivent.",
+    "categories": [
+      "vitrine",
+      "vitrine-heros"
+    ],
+    "style": "dark",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/hero-aurora",
+    "file": "hero-aurora.html",
+    "title": "HeroAurora · Aurora · bien-être, santé, finance douce",
+    "description": "Héros aurore boréale : rubans lumineux flous qui dérivent lentement, carte en verre dépoli avec anneau et histogramme animés.",
+    "categories": [
+      "vitrine",
+      "vitrine-heros"
+    ],
+    "style": "aurora",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/hero-mesh",
+    "file": "hero-mesh.html",
+    "title": "HeroMesh · Mesh gradient · festival, événement, marque créative",
+    "description": "Héros à dégradé maillé animé : quatre nœuds de couleur qui glissent, titre géant, pastille tournante, dates et compte à rebours.",
+    "categories": [
+      "vitrine",
+      "vitrine-heros"
+    ],
+    "style": "mesh",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/navbar",
+    "file": "navbar.html",
+    "title": "Navbar · Navigation · liens soulignés, menu mobile animé",
+    "description": "Barre de navigation : bandeau d'annonce, logo, liens soulignés au survol, appel à l'action, et version mobile avec burger qui se transforme en croix.",
+    "categories": [
+      "vitrine",
+      "vitrine-sections"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/logo-marquee",
+    "file": "logo-marquee.html",
+    "title": "LogoMarquee · Preuve sociale · bandeau de logos défilant",
+    "description": "Bandeau de logos clients qui défile en continu, s'arrête au survol et s'estompe sur les bords.",
+    "categories": [
+      "vitrine",
+      "vitrine-sections"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/features",
+    "file": "features.html",
+    "title": "Features · Services · trois cartes avec icône",
+    "description": "Grille de trois services : icône, titre, texte et lien, avec projecteur au curseur et élévation au survol.",
+    "categories": [
+      "vitrine",
+      "vitrine-sections"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/stats",
+    "file": "stats.html",
+    "title": "Stats · Chiffres clés · compteurs animés",
+    "description": "Quatre chiffres clés qui comptent jusqu'à leur valeur quand la section entre à l'écran.",
+    "categories": [
+      "vitrine",
+      "vitrine-sections"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/process",
+    "file": "process.html",
+    "title": "Process · Méthode · étapes avec ligne de progression",
+    "description": "Méthode en quatre étapes reliées par une ligne qui se remplit, chaque pastille s'allumant à son tour.",
+    "categories": [
+      "vitrine",
+      "vitrine-sections"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/testimonials",
+    "file": "testimonials.html",
+    "title": "Testimonials · Témoignages · carrousel automatique",
+    "description": "Carrousel de citations clients : défilement automatique, points de progression, flèches, pause au survol et au focus.",
+    "categories": [
+      "vitrine",
+      "vitrine-sections"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/pricing",
+    "file": "pricing.html",
+    "title": "Pricing · Tarifs · bascule mensuel / annuel",
+    "description": "Trois formules avec bascule mensuel ou annuel : les prix s'envolent et reviennent, la formule conseillée est mise en avant.",
+    "categories": [
+      "vitrine",
+      "vitrine-sections"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/gallery",
+    "file": "gallery.html",
+    "title": "Gallery · Réalisations · portfolio filtrable",
+    "description": "Portfolio filtrable par catégorie : vignettes au format alterné, zoom lent et étiquette « Voir » au survol.",
+    "categories": [
+      "vitrine",
+      "vitrine-sections"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/team",
+    "file": "team.html",
+    "title": "Team · Équipe · portraits avec liens qui surgissent",
+    "description": "Grille de quatre membres : portrait, nom, rôle et liens sociaux qui surgissent au survol ou au focus.",
+    "categories": [
+      "vitrine",
+      "vitrine-sections"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/faq",
+    "file": "faq.html",
+    "title": "FAQ · Questions fréquentes · accordéon natif",
+    "description": "Accordéon de questions fréquentes en éléments `details` natifs : accessible sans JavaScript, animé en hauteur.",
+    "categories": [
+      "vitrine",
+      "vitrine-sections"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/cta",
+    "file": "cta.html",
+    "title": "CTA · Appel à l'action · bannière avec bandeau défilant",
+    "description": "Bannière d'appel à l'action pleine largeur : titre, chapô, deux boutons (dont un aimanté) et un bandeau de mots qui défile en fond.",
+    "categories": [
+      "vitrine",
+      "vitrine-sections"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/contact",
+    "file": "contact.html",
+    "title": "Contact · Contact · formulaire à étiquettes flottantes",
+    "description": "Coordonnées et formulaire : étiquettes flottantes, validation au moment voulu (`:user-invalid`), confirmation avec coche dessinée.",
+    "categories": [
+      "vitrine",
+      "vitrine-sections"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/footer",
+    "file": "footer.html",
+    "title": "Footer · Pied de page · lettrage géant interactif",
+    "description": "Pied de page : lettre d'information, trois colonnes de liens, nom de marque géant dont chaque lettre bondit au survol, retour en haut.",
+    "categories": [
+      "vitrine",
+      "vitrine-sections"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/bento-grid",
+    "file": "bento-grid.html",
+    "title": "BentoGrid · Bento · avantages en tuiles de tailles variées",
+    "description": "Grille bento d'avantages : une grande tuile, des tuiles moyennes et petites, chiffres, médias et liste, adaptée aux 9 styles.",
+    "categories": [
+      "vitrine",
+      "vitrine-signature"
+    ],
+    "style": "bento",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/scroll-story",
+    "file": "scroll-story.html",
+    "title": "ScrollStory · Scroll storytelling · média collant et étapes",
+    "description": "Récit au défilement : à gauche un média collant qui change de scène, à droite des étapes qui s'allument à mesure qu'on défile.",
+    "categories": [
+      "vitrine",
+      "vitrine-signature"
+    ],
+    "style": "story",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/editorial-feature",
+    "file": "editorial-feature.html",
+    "title": "EditorialFeature · Éditorial · article long avec citation et notes",
+    "description": "Mise en page d'article : colonne d'informations collante, corps serif, intertitre, citation détachée et notes de marge, surlignage animé.",
+    "categories": [
+      "vitrine",
+      "vitrine-signature"
+    ],
+    "style": "editorial",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/swiss-index",
+    "file": "swiss-index.html",
+    "title": "SwissIndex · Swiss · index de services à survol plein",
+    "description": "Index de services en lignes numérotées : au survol, un aplat monte depuis le bas, le titre glisse et la flèche pivote.",
+    "categories": [
+      "vitrine",
+      "vitrine-signature"
+    ],
+    "style": "swiss",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/buttons",
+    "file": "buttons.html",
+    "title": "Buttons · Boutons · six comportements",
+    "description": "Six comportements de bouton : flèche qui avance, reflet, ondulation, aimant, remplissage depuis le bas et contour dessiné.",
+    "categories": [
+      "vitrine",
+      "vitrine-micro"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/reveals",
+    "file": "reveals.html",
+    "title": "Reveals · Révélations au défilement · six variantes",
+    "description": "Les six variantes de `data-vx-reveal` et la découpe mot à mot, avec un bouton pour rejouer.",
+    "categories": [
+      "vitrine",
+      "vitrine-micro"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/cards",
+    "file": "cards.html",
+    "title": "Cards · Cartes · inclinaison, bordure tournante, retournement",
+    "description": "Trois cartes interactives : inclinaison 3D avec reflet, bordure en dégradé qui tourne, retournement recto verso.",
+    "categories": [
+      "vitrine",
+      "vitrine-micro"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  }
+]
