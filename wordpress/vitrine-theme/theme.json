@@ -480,13 +480,13 @@
           }
         },
         {
-          "slug": "h3",
-          "name": "Titre 3",
+          "slug": "title",
+          "name": "Titre de carte",
           "size": "22px"
         },
         {
-          "slug": "h2",
-          "name": "Titre 2",
+          "slug": "headline",
+          "name": "Titre de section",
           "size": "56px",
           "fluid": {
             "min": "32px",
@@ -671,7 +671,7 @@
       },
       "h3": {
         "typography": {
-          "fontSize": "var:preset|font-size|h3",
+          "fontSize": "var:preset|font-size|title",
           "lineHeight": "1.25",
           "letterSpacing": "-0.01em",
           "textTransform": "none"
@@ -713,7 +713,7 @@
       },
       "h2": {
         "typography": {
-          "fontSize": "var:preset|font-size|h2",
+          "fontSize": "var:preset|font-size|headline",
           "lineHeight": "1.02"
         }
       }

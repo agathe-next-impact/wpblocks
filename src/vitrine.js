@@ -230,7 +230,7 @@
   /* ---------- Tarifs mensuel / annuel ---------- */
   function billing(el) {
     if (!once(el, "bl")) return;
-    var root = el.closest(".vx") || D;
+    var root = el.closest(".vx, .vx-npricing") || D;
     var sw = el.querySelector("[role=switch]");
     if (!sw) return;
     sw.addEventListener("click", function () {

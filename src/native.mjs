@@ -1,188 +1,220 @@
-// Compositions « natives » : uniquement des blocs Gutenberg de base (Groupe, Titre, Paragraphe,
-// Boutons, Colonnes, Détails, Citation, Liste). Chaque texte se modifie directement dans l'éditeur.
-// Les animations passent par des classes (vx-reveal, vx-split, vx-count, vx-stagger, vx-billing)
-// converties en attributs par vitrine.js au chargement de la page publique.
+// Compositions natives : arbres de blocs WordPress, sans HTML écrit à la main.
+//
+// Chaque bloc est décrit par B(nom, attributs, ...enfants). L'outil tools/serialize-native.mjs
+// passe ces arbres à createBlock() et serialize() de WordPress 6.9 : le balisage enregistré dans
+// src/native/*.html est exactement celui que l'éditeur produirait, donc valide par construction.
+//
+// Principes :
+// - aucune classe de mise en page : grilles, colonnes, alignements, tailles et espacements passent
+//   par les réglages natifs (layout grid, flex, constrained ; préréglages theme.json) ;
+// - l'apparence vient des styles de section (is-style-vx-<style>) et des styles de bloc
+//   (Carte, Carte accent, Sur-titre, Accroche, Chiffre, Coches, Témoignage, Contour, Flèche, Cadre) ;
+// - les cartes sont verrouillées en « contenu seul » : textes, liens et images modifiables,
+//   structure fixe ; la carte se duplique depuis la grille ;
+// - restent quelques classes d'animation (vx-reveal, vx-split, vx-stagger, vx-count, vx-spotlight)
+//   et la bascule de tarifs (vx-billing, vx-price-*), reprises par les étapes suivantes.
 
-const J = (o) => JSON.stringify(o);
-const cls = (...c) => c.filter(Boolean).join(" ");
+export const B = (name, attrs = {}, ...inner) => ({ name, attrs, inner: inner.flat(Infinity).filter(Boolean) });
+const cls = (...c) => c.filter(Boolean).join(" ") || undefined;
+const sp = (n) => `var:preset|spacing|space-${n}`;
 
-function group(inner, { className = "", tag = "div", full = false, extra = {} } = {}) {
-  const a = { ...(tag !== "div" ? { tagName: tag } : {}), ...(full ? { align: "full" } : {}), ...(className ? { className } : {}), ...extra, layout: { type: "default" } };
-  return `<!-- wp:group ${J(a)} -->\n<${tag} class="${cls("wp-block-group", full && "alignfull", className)}">${inner}</${tag}>\n<!-- /wp:group -->`;
-}
-function heading(text, level = 2, className = "") {
-  const a = { ...(level !== 2 ? { level } : {}), ...(className ? { className } : {}) };
-  return `<!-- wp:heading ${J(a)} -->\n<h${level} class="${cls("wp-block-heading", className)}">${text}</h${level}>\n<!-- /wp:heading -->`;
-}
-function para(text, className = "") {
-  return className
-    ? `<!-- wp:paragraph ${J({ className })} -->\n<p class="${className}">${text}</p>\n<!-- /wp:paragraph -->`
-    : `<!-- wp:paragraph -->\n<p>${text}</p>\n<!-- /wp:paragraph -->`;
-}
-function buttons(list, className = "") {
-  const inner = list.map(([label, variant, href = "#"]) => {
-    const c = cls("vx-btn", `vx-btn--${variant}`, variant === "primary" && "vx-btn--arrow");
-    return `<!-- wp:button ${J({ className: c })} -->\n<div class="wp-block-button ${c}"><a class="wp-block-button__link wp-element-button" href="${href}">${label}</a></div>\n<!-- /wp:button -->`;
-  }).join("\n\n");
-  const a = className ? { className } : {};
-  return `<!-- wp:buttons ${J(a)} -->\n<div class="${cls("wp-block-buttons", className)}">${inner}</div>\n<!-- /wp:buttons -->`;
-}
-function columns(cols, className = "") {
-  const inner = cols.map(([content, cc = ""]) =>
-    `<!-- wp:column ${J(cc ? { className: cc } : {})} -->\n<div class="${cls("wp-block-column", cc)}">${content}</div>\n<!-- /wp:column -->`).join("\n\n");
-  return `<!-- wp:columns ${J({ className: cls("vx-cols", className) })} -->\n<div class="${cls("wp-block-columns", "vx-cols", className)}">${inner}</div>\n<!-- /wp:columns -->`;
-}
-function details(summary, text, open = false) {
-  return `<!-- wp:details ${J(open ? { showContent: true } : {})} -->\n<details class="wp-block-details"${open ? " open" : ""}><summary>${summary}</summary>${para(text)}</details>\n<!-- /wp:details -->`;
-}
-function quote(text, cite, className = "") {
-  return `<!-- wp:quote ${J({ className: cls("vx-quote", className) })} -->\n<blockquote class="${cls("wp-block-quote", "vx-quote", className)}">${para(text)}<cite>${cite}</cite></blockquote>\n<!-- /wp:quote -->`;
-}
-function list(items, className = "") {
-  const inner = items.map((t) => `<!-- wp:list-item -->\n<li>${t}</li>\n<!-- /wp:list-item -->`).join("\n");
-  return `<!-- wp:list ${J({ className })} -->\n<ul class="${cls("wp-block-list", className)}">${inner}</ul>\n<!-- /wp:list -->`;
-}
-const media = (variant = "", extra = "") => group("", { className: cls("vx-media", variant && `vx-media--${variant}`, extra) });
-const section = (style, className, inner) =>
-  group(group(inner, { className: "vx-wrap" }), { tag: "section", full: true, className: cls("vx", className, `is-style-vx-${style}`) });
-const head = (eyebrow, title, lead, center = false) =>
-  group([
-    para(eyebrow, "vx-eyebrow vx-reveal"),
-    heading(title, 2, "vx-h2 vx-split"),
-    lead ? para(lead, "vx-lead vx-reveal") : "",
-  ].join("\n\n"), { className: cls("vx-head", center && "vx-head--center") });
+/* ---------- Briques ---------- */
+const P = (content, attrs = {}) => B("core/paragraph", { content, ...attrs });
+const H = (content, level = 2, attrs = {}) => B("core/heading", { content, level, ...attrs });
+const eyebrow = (t, attrs = {}) => P(t, { ...attrs, className: cls("is-style-vx-eyebrow vx-reveal", attrs.className) });
+const lead = (t, attrs = {}) => P(t, { ...attrs, className: cls("is-style-vx-lead vx-reveal", attrs.className) });
+const btns = (list, attrs = {}) => B("core/buttons", attrs, list.map(([text, style, url = "#", extra = {}]) =>
+  B("core/button", { text, url, ...(style ? { className: `is-style-vx-${style}` } : {}), ...extra })));
+/** Grille native : au plus `cols` colonnes, jamais plus étroites que `min` (passe seule à 2 puis 1 colonne). */
+const grid = (min, children, { className, cols = 3 } = {}) => B("core/group", {
+  align: "wide", className, style: { spacing: { blockGap: sp(6) } }, layout: { type: "grid", columnCount: cols, minimumColumnWidth: min },
+}, children);
+const stack = (children, gap = 4, { className, align, justify, style = {} } = {}) => B("core/group", {
+  className, align, style: { ...style, spacing: { ...(style.spacing || {}), blockGap: sp(gap) } },
+  layout: { type: "flex", orientation: "vertical", ...(justify ? { justifyContent: justify } : {}) },
+}, children);
+const card = (children, { accent = false, className } = {}) => B("core/group", {
+  templateLock: "contentOnly",
+  className: cls(accent ? "is-style-vx-card-accent" : "is-style-vx-card", className),
+  style: { spacing: { blockGap: sp(4) } },
+  layout: { type: "flex", orientation: "vertical", justifyContent: "stretch" },
+}, children);
+/** Section pleine largeur. Mise en page « contrainte » : les textes prennent la largeur de contenu
+ *  (760 px), les enfants alignés « large » la largeur large (1180 px). */
+const section = (style, children, { className } = {}) => B("core/group", {
+  tagName: "section", align: "full", className: cls(`is-style-vx-${style}`, className),
+  style: { spacing: { padding: { top: sp(24), bottom: sp(24) }, blockGap: sp(12) } },
+  layout: { type: "constrained" },
+}, children);
+const head = ({ eb, title, text, center = false }) => stack([
+  eyebrow(eb),
+  H(title, 2, { fontSize: "headline", className: "vx-split", ...(center ? { textAlign: "center" } : {}) }),
+  text ? lead(text, center ? { align: "center" } : {}) : null,
+], 4, { align: "wide", justify: center ? "center" : undefined });
 
+/* ---------- Sections ---------- */
+const hero = () => section("minimal", [
+  B("core/columns", { align: "wide", verticalAlignment: "center", style: { spacing: { blockGap: { left: sp(16) } } } },
+    B("core/column", { width: "55%" },
+      stack([
+        eyebrow("Architecture &amp; intérieurs · Lyon"),
+        H("Des espaces calmes, pensés pour <em>durer</em>", 1, { fontSize: "display", className: "vx-split" }),
+        lead("Nous concevons des maisons, des bureaux et des lieux d'accueil sobres, lumineux et construits avec des matériaux qui vieillissent bien."),
+        btns([["Voir les projets", "arrow"], ["Nous contacter", "ghost"]], { className: "vx-reveal", style: { spacing: { margin: { top: sp(4) } } } }),
+      ], 6)),
+    B("core/column", { width: "45%" },
+      B("core/cover", {
+        dimRatio: 0, minHeight: 520, isDark: false,
+        className: "is-style-vx-frame vx-reveal--mask",
+        layout: { type: "constrained" },
+      }, P("", { placeholder: "Ajoutez une photo : barre d'outils › Remplacer" })))),
+]);
+
+const heroCover = () => B("core/cover", {
+  align: "full", dimRatio: 70, minHeight: 88, minHeightUnit: "vh", contentPosition: "bottom left", isDark: true,
+  isUserOverlayColor: true,
+  customGradient: "linear-gradient(180deg, rgba(10,10,12,.15) 0%, rgba(10,10,12,.85) 100%)",
+  className: "is-style-vx-dark",
+  // Position « bas gauche » : le contenu suit sa largeur ; la marge latérale l'aligne sur la largeur large.
+  style: { spacing: { padding: { top: sp(24), bottom: sp(16), left: "max(var(--wp--style--root--padding-left, 32px), calc((100vw - var(--wp--style--global--wide-size, 1180px)) / 2))", right: "var(--wp--style--root--padding-right, 32px)" } } },
+  layout: { type: "constrained" },
+},
+  stack([
+    eyebrow("Studio de création · depuis 2009"),
+    H("Une image forte, <em>un message clair</em>", 1, { fontSize: "display-xl", className: "vx-split" }),
+    lead("Le bloc Couverture accepte une photo ou une vidéo de fond, un voile réglable et une hauteur minimale. Remplacez simplement le média."),
+    btns([["Découvrir le studio", "arrow"], ["Voir les réalisations", "ghost"]], { className: "vx-reveal", style: { spacing: { margin: { top: sp(4) } } } }),
+  ], 6, { align: "wide" }));
+
+const services = () => section("minimal", [
+  head({ eb: "Ce que nous faisons", title: "Trois métiers, <em>une seule équipe</em>", text: "Du premier croquis à la mise en ligne, un seul interlocuteur suit votre projet." }),
+  grid("18rem", [
+    ["Stratégie &amp; conseil", "Ateliers, positionnement, plan d'action sur six mois. On commence par écouter."],
+    ["Identité &amp; design", "Logo, charte, supports imprimés et numériques, pensés comme un tout cohérent."],
+    ["Site &amp; référencement", "Un site rapide, facile à modifier, et visible sur les recherches locales."],
+  ].map(([t, p], i) => card([
+    P(`0${i + 1}`, { fontFamily: "mono", fontSize: "caption", className: "is-style-vx-muted" }),
+    H(t, 3, { fontSize: "title" }),
+    P(p, { className: "is-style-vx-muted" }),
+  ], { className: "vx-spotlight" })), { className: "vx-stagger" }),
+]);
+
+const stats = () => section("minimal", [
+  head({ eb: "En chiffres", title: "Quinze ans de projets <em>bien faits</em>" }),
+  grid("11rem", [
+    ["15<sup>ans</sup>", "d'expérience dans la région"],
+    ["1240", "clients accompagnés"],
+    ["98<sup>%</sup>", "recommandent nos services"],
+    ["4,9<sup>/5</sup>", "note moyenne sur 312 avis"],
+  ].map(([n, l]) => stack([
+    P(n, { className: "is-style-vx-figure vx-count" }),
+    P(l, { className: "is-style-vx-muted" }),
+  ], 2, { style: { border: { top: { width: "1px", style: "solid", color: "var(--v-line, #e3e3e0)" } }, spacing: { padding: { top: sp(6) } } } })), { className: "vx-stagger", cols: 4 }),
+]);
+
+const testimonials = () => section("minimal", [
+  head({ eb: "Ce qu'ils en disent", title: "Des clients qui <em>reviennent</em>" }),
+  grid("18rem", [
+    ["Ils ont compris notre métier en une réunion. Le site a doublé nos demandes de devis en trois mois.", "Sophie Lemaire, Menuiserie Lemaire"],
+    ["Une équipe calme, précise, qui tient ses délais. Exactement ce qu'on cherchait pour notre réouverture.", "Thomas Nguyen, Bistrot Saïgon"],
+    ["Nos patients trouvent enfin les horaires et la prise de rendez-vous sans nous appeler.", "Dr Anne Dubois, cabinet de kinésithérapie"],
+  ].map(([q, c]) => card([B("core/quote", { className: "is-style-vx-testimonial", citation: c }, P(q))])), { className: "vx-stagger" }),
+]);
+
+const pricing = () => section("minimal", [
+  head({ eb: "Tarifs", title: "Des formules <em>simples et sans engagement</em>", center: true }),
+  P("Mensuel | Annuel | 2 mois offerts", { className: "vx-billing vx-reveal", align: "center" }),
+  grid("17rem", [
+    ["Essentiel", "Pour démarrer avec un site clair.", "29 €", "24 €", ["5 pages", "Hébergement et sauvegardes", "Formulaire de contact"], false],
+    ["Pro", "Pour être trouvé et convertir.", "59 €", "49 €", ["Pages illimitées", "Référencement local suivi", "Statistiques mensuelles", "Support prioritaire"], true],
+    ["Sur mesure", "Pour les projets plus ambitieux.", "Sur devis", "Sur devis", ["Fonctionnalités spécifiques", "Multilingue", "Accompagnement dédié"], false],
+  ].map(([name, desc, pm, py, items, featured]) => card([
+    featured ? P("Le plus choisi", { className: "is-style-vx-eyebrow" }) : null,
+    H(name, 3, { fontSize: "title" }),
+    P(desc, { className: "is-style-vx-muted" }),
+    P(`<strong>${pm}</strong> / mois HT`, { className: "vx-price vx-price-month" }),
+    P(`<strong>${py}</strong> / mois HT, facturé à l'année`, { className: "vx-price vx-price-year" }),
+    B("core/list", { className: "is-style-vx-checks" }, items.map((t) => B("core/list-item", { content: t }))),
+    btns([["Choisir", featured ? "" : "ghost", "#", { width: 100 }]], { className: "vx-plan-cta" }),
+  ], { accent: featured, className: "vx-plan" })), { className: "vx-stagger" }),
+], { className: "vx-npricing" });
+
+const faqItems = [
+  ["Combien de temps pour créer un site vitrine ?", "Comptez quatre à six semaines entre le premier rendez-vous et la mise en ligne, selon le nombre de pages et la disponibilité des contenus."],
+  ["Pourrai-je modifier le site moi-même ?", "Oui. Le site est construit sous WordPress avec des blocs prêts à l'emploi. Une formation d'une heure est incluse."],
+  ["Le référencement est-il compris ?", "Les bases techniques le sont toujours : vitesse, balisage, plan du site. Le référencement local suivi est inclus dans la formule Pro."],
+  ["Que se passe-t-il si je résilie ?", "Le site, les textes et les images vous appartiennent. Nous vous remettons une archive complète sous quinze jours."],
+];
+const accordion = (items) => B("core/accordion", { autoclose: true, className: "vx-reveal" }, items.map(([q, a], i) =>
+  B("core/accordion-item", { openByDefault: i === 0 },
+    B("core/accordion-heading", { title: q, openByDefault: i === 0 }),
+    B("core/accordion-panel", { openByDefault: i === 0 }, P(a, { className: "is-style-vx-muted" })))));
+const faq = () => section("minimal", [
+  B("core/columns", { align: "wide", style: { spacing: { blockGap: { left: sp(16) } } } },
+    B("core/column", { width: "40%" },
+      stack([
+        eyebrow("Questions fréquentes"),
+        H("Vous vous <em>demandez</em> peut-être", 2, { fontSize: "headline", className: "vx-split" }),
+        P("Une autre question ? Écrivez-nous, nous répondons sous 24 heures ouvrées.", { className: "is-style-vx-muted vx-reveal" }),
+      ], 4)),
+    B("core/column", { width: "60%" }, accordion(faqItems))),
+]);
+
+const cta = () => section("minimal", [
+  B("core/group", {
+    align: "wide", className: "is-style-vx-card-accent vx-reveal--scale",
+    style: { spacing: { padding: { top: sp(16), bottom: sp(16), left: sp(8), right: sp(8) }, blockGap: sp(6) } },
+    layout: { type: "flex", orientation: "vertical", justifyContent: "center" },
+  },
+    P("Prêt à commencer ?", { className: "is-style-vx-eyebrow", align: "center" }),
+    H("Un premier rendez-vous, <em>offert et sans engagement</em>", 2, { fontSize: "headline", textAlign: "center", className: "vx-split" }),
+    P("Trente minutes en visio ou autour d'un café pour parler de votre projet.", { className: "is-style-vx-lead", align: "center" }),
+    btns([["Prendre rendez-vous", "arrow"], ["Appeler le 04 78 00 00 00", "ghost", "tel:+33478000000"]], { layout: { type: "flex", justifyContent: "center" } })),
+]);
+
+const contact = () => section("minimal", [
+  B("core/columns", { align: "wide", style: { spacing: { blockGap: { left: sp(16) } } } },
+    B("core/column", { width: "45%" },
+      stack([
+        eyebrow("Contact"),
+        H("Parlons de <em>votre projet</em>", 2, { fontSize: "headline", className: "vx-split" }),
+        lead("Réponse sous 24 heures ouvrées. Pour une urgence, appelez directement."),
+        stack([
+          ["Téléphone", "04 78 00 00 00"],
+          ["Adresse", "12 rue des Tanneurs, 69002 Lyon"],
+          ["Horaires", "du lundi au vendredi, 9h à 18h"],
+        ].map(([k, v]) => stack([P(k, { className: "is-style-vx-eyebrow" }), P(v, { fontSize: "lead" })], 1)), 6, { className: "vx-reveal", style: { spacing: { margin: { top: sp(6) } } } }),
+      ], 4)),
+    B("core/column", { width: "55%" },
+      card([
+        H("Écrivez-nous", 3, { fontSize: "title" }),
+        P("Remplacez ce paragraphe par le bloc de votre extension de formulaire (Contact Form 7, WPForms, Gravity Forms…). Les champs prennent automatiquement le style de la section.", { className: "is-style-vx-muted" }),
+        btns([["Envoyer un courriel", "arrow", "mailto:bonjour@exemple.fr"], ["Itinéraire", "ghost"]]),
+      ], { className: "vx-reveal--right" }))),
+]);
+
+/* ---------- Catalogue ---------- */
+const S = (slug, title, description, tree) => ({ slug, title, description, style: "minimal", tree });
 export const nativePatterns = [
-  {
-    slug: "native-hero",
-    title: "Héros éditable",
-    description: "Sur-titre, grand titre découpé en mots, accroche, deux boutons et un emplacement d'image. Tout se modifie dans l'éditeur.",
-    style: "minimal",
-    content: section("minimal", "vx-hero vx-nhero", [
-      para("Architecture &amp; intérieurs · Lyon", "vx-eyebrow vx-reveal"),
-      heading("Des espaces calmes, pensés pour <em>durer</em>", 1, "vx-h1 vx-h1--xl vx-split"),
-      para("Nous concevons des maisons, des bureaux et des lieux d'accueil sobres, lumineux et construits avec des matériaux qui vieillissent bien.", "vx-lead vx-reveal"),
-      buttons([["Voir les projets", "primary"], ["Nous contacter", "ghost"]], "vx-reveal"),
-      media("b", "vx-reveal--mask vx-nhero__media"),
-    ].join("\n\n")),
-  },
-  {
-    slug: "native-services",
-    title: "Services éditables",
-    description: "En-tête puis trois cartes de service qui apparaissent l'une après l'autre, avec halo au survol.",
-    style: "minimal",
-    content: section("minimal", "vx-feat", [
-      head("Ce que nous faisons", "Trois métiers, <em>une seule équipe</em>", "Du premier croquis à la mise en ligne, un seul interlocuteur suit votre projet."),
-      columns([
-        ["Stratégie &amp; conseil", "Ateliers, positionnement, plan d'action sur six mois. On commence par écouter."],
-        ["Identité &amp; design", "Logo, charte, supports imprimés et numériques, pensés comme un tout cohérent."],
-        ["Site &amp; référencement", "Un site rapide, facile à modifier, et visible sur les recherches locales."],
-      ].map(([t, p], i) => [[para(`0${i + 1}`, "vx-num"), heading(t, 3, "vx-h3"), para(p, "vx-p")].join("\n\n"), "vx-card vx-card--hover vx-spotlight"]), "vx-cols--3 vx-stagger"),
-    ].join("\n\n")),
-  },
-  {
-    slug: "native-stats",
-    title: "Chiffres clés éditables",
-    description: "Quatre chiffres qui comptent jusqu'à leur valeur. Le nombre est lu dans le texte : écrivez « 1240 » ou « 4,9/5 ».",
-    style: "minimal",
-    content: section("minimal", "vx-stats", [
-      head("En chiffres", "Quinze ans de projets <em>bien faits</em>"),
-      columns([
-        ["15<sup>ans</sup>", "d'expérience dans la région"],
-        ["1240", "clients accompagnés"],
-        ["98<sup>%</sup>", "recommandent nos services"],
-        ["4,9<sup>/5</sup>", "note moyenne sur 312 avis"],
-      ].map(([n, l]) => [[para(n, "vx-stat__n vx-count"), para(l, "vx-stat__l")].join("\n\n"), "vx-stat"]), "vx-cols--4 vx-stats__grid vx-stagger"),
-    ].join("\n\n")),
-  },
-  {
-    slug: "native-testimonials",
-    title: "Témoignages éditables",
-    description: "Trois citations clients en colonnes, révélées en cascade.",
-    style: "minimal",
-    content: section("minimal", "vx-ntesti", [
-      head("Ce qu'ils en disent", "Des clients qui <em>reviennent</em>"),
-      columns([
-        ["Ils ont compris notre métier en une réunion. Le site a doublé nos demandes de devis en trois mois.", "Sophie Lemaire, Menuiserie Lemaire"],
-        ["Une équipe calme, précise, qui tient ses délais. Exactement ce qu'on cherchait pour notre réouverture.", "Thomas Nguyen, Bistrot Saïgon"],
-        ["Nos patients trouvent enfin les horaires et la prise de rendez-vous sans nous appeler.", "Dr Anne Dubois, cabinet de kinésithérapie"],
-      ].map(([q, c]) => [quote(q, c), "vx-card"]), "vx-cols--3 vx-stagger"),
-    ].join("\n\n")),
-  },
-  {
-    slug: "native-pricing",
-    title: "Tarifs éditables",
-    description: "Trois formules avec bascule mensuel ou annuel. Chaque formule a un prix mensuel et un prix annuel, tous deux visibles et modifiables dans l'éditeur.",
-    style: "minimal",
-    content: section("minimal", "vx-npricing", [
-      group([
-        para("Tarifs", "vx-eyebrow vx-reveal"),
-        heading("Des formules <em>simples et sans engagement</em>", 2, "vx-h2 vx-split"),
-        para("Mensuel | Annuel | 2 mois offerts", "vx-billing vx-reveal"),
-      ].join("\n\n"), { className: "vx-head vx-head--center" }),
-      columns([
-        ["Essentiel", "Pour démarrer avec un site clair.", "29 €", "24 €", ["5 pages", "Hébergement et sauvegardes", "Formulaire de contact"], "ghost", ""],
-        ["Pro", "Pour être trouvé et convertir.", "59 €", "49 €", ["Pages illimitées", "Référencement local suivi", "Statistiques mensuelles", "Support prioritaire"], "primary", "vx-plan--featured"],
-        ["Sur mesure", "Pour les projets plus ambitieux.", "Sur devis", "Sur devis", ["Fonctionnalités spécifiques", "Multilingue", "Accompagnement dédié"], "ghost", ""],
-      ].map(([name, desc, pm, py, items, v, f]) => [[
-        f ? para("Le plus choisi", "vx-plan__tag") : "",
-        heading(name, 3, "vx-h3"),
-        para(desc, "vx-p"),
-        para(`<strong>${pm}</strong> / mois HT`, "vx-price vx-price-month"),
-        para(`<strong>${py}</strong> / mois HT, facturé à l'année`, "vx-price vx-price-year"),
-        list(items, "vx-checks"),
-        buttons([["Choisir", v]]),
-      ].filter(Boolean).join("\n\n"), cls("vx-card vx-card--hover vx-plan", f)]), "vx-cols--3 vx-plans vx-stagger"),
-    ].join("\n\n")),
-  },
-  {
-    slug: "native-faq",
-    title: "FAQ éditable",
-    description: "Questions en accordéon (bloc Détails) avec ouverture animée. Ajoutez une question en dupliquant un bloc Détails.",
-    style: "minimal",
-    content: section("minimal", "vx-nfaq", columns([
-      [[
-        para("Questions fréquentes", "vx-eyebrow vx-reveal"),
-        heading("Vous vous <em>demandez</em> peut-être", 2, "vx-h2 vx-split"),
-        para("Une autre question ? Écrivez-nous, nous répondons sous 24 heures ouvrées.", "vx-p vx-reveal"),
-      ].join("\n\n"), "vx-head"],
-      [group([
-        details("Combien de temps pour créer un site vitrine ?", "Comptez quatre à six semaines entre le premier rendez-vous et la mise en ligne, selon le nombre de pages et la disponibilité des contenus.", true),
-        details("Pourrai-je modifier le site moi-même ?", "Oui. Le site est construit sous WordPress avec des blocs prêts à l'emploi. Une formation d'une heure est incluse."),
-        details("Le référencement est-il compris ?", "Les bases techniques le sont toujours : vitesse, balisage, plan du site. Le référencement local suivi est inclus dans la formule Pro."),
-        details("Que se passe-t-il si je résilie ?", "Le site, les textes et les images vous appartiennent. Nous vous remettons une archive complète sous quinze jours."),
-      ].join("\n\n"), { className: "vx-acc vx-reveal" })],
-    ], "vx-faq__wrap")),
-  },
-  {
-    slug: "native-cta",
-    title: "Appel à l'action éditable",
-    description: "Encadré contrasté qui s'agrandit à l'apparition, titre découpé en mots et deux boutons.",
-    style: "minimal",
-    content: section("minimal", "vx-ncta", group([
-      para("Prêt à commencer ?", "vx-eyebrow"),
-      heading("Un premier rendez-vous, <em>offert et sans engagement</em>", 2, "vx-h2 vx-split"),
-      para("Trente minutes en visio ou autour d'un café pour parler de votre projet.", "vx-lead"),
-      buttons([["Prendre rendez-vous", "primary"], ["Appeler le 04 78 00 00 00", "ghost", "tel:+33478000000"]]),
-    ].join("\n\n"), { className: "vx-cta__box vx-reveal--scale" })),
-  },
-  {
-    slug: "native-contact",
-    title: "Contact éditable",
-    description: "Coordonnées en liste et encadré d'action. Placez votre formulaire (bloc d'une extension de formulaire) dans l'encadré de droite.",
-    style: "minimal",
-    content: section("minimal", "vx-ncontact", columns([
-      [[
-        para("Contact", "vx-eyebrow vx-reveal"),
-        heading("Parlons de <em>votre projet</em>", 2, "vx-h2 vx-split"),
-        para("Réponse sous 24 heures ouvrées. Pour une urgence, appelez directement.", "vx-lead vx-reveal"),
-        list(["<strong>Téléphone</strong> 04 78 00 00 00", "<strong>Adresse</strong> 12 rue des Tanneurs, 69002 Lyon", "<strong>Horaires</strong> du lundi au vendredi, 9h à 18h"], "vx-infos vx-reveal"),
-      ].join("\n\n"), "vx-contact__info"],
-      [[
-        heading("Écrivez-nous", 3, "vx-h3"),
-        para("Remplacez ce paragraphe par le bloc de votre extension de formulaire (Contact Form 7, WPForms, Gravity Forms…). Les champs prennent automatiquement le style de la section.", "vx-p"),
-        buttons([["Envoyer un courriel", "primary", "mailto:bonjour@exemple.fr"], ["Itinéraire", "ghost"]]),
-      ].join("\n\n"), "vx-card vx-reveal--right vx-ncontact__box"],
-    ], "vx-contact__wrap")),
-  },
+  S("native-hero", "Héros éditable", "Deux colonnes : sur-titre, grand titre découpé en mots, accroche, boutons Flèche et Contour, et un bloc Couverture prêt à recevoir une photo.", hero()),
+  S("native-hero-cover", "Héros plein écran (Couverture)", "Bloc Couverture pleine largeur, 88 % de la hauteur d'écran, voile dégradé réglable : déposez une photo ou une vidéo de fond.", heroCover()),
+  S("native-services", "Services éditables", "En-tête puis cartes de service dans une grille native qui passe de 3 à 1 colonne selon la largeur. Cartes verrouillées en contenu seul.", services()),
+  S("native-stats", "Chiffres clés éditables", "Quatre chiffres qui comptent jusqu'à leur valeur (style de paragraphe « Chiffre »). Le nombre est lu dans le texte : « 1240 », « 4,9/5 ».", stats()),
+  S("native-testimonials", "Témoignages éditables", "Citations clients (style « Témoignage ») dans des cartes, en grille native.", testimonials()),
+  S("native-pricing", "Tarifs éditables", "Trois formules avec bascule mensuel ou annuel. La formule mise en avant utilise le style « Carte accent ».", pricing()),
+  S("native-faq", "FAQ éditable", "Bloc Accordéon de WordPress 6.9 : une question ouverte à la fois, clavier et ARIA gérés par WordPress.", faq()),
+  S("native-cta", "Appel à l'action éditable", "Encadré « Carte accent » centré qui s'agrandit à l'apparition, titre découpé en mots et deux boutons.", cta()),
+  S("native-contact", "Contact éditable", "Coordonnées et carte d'action. Placez le bloc de votre extension de formulaire dans la carte.", contact()),
+];
+
+/* ---------- Compositions de page : proposées à la création d'une page ---------- */
+const page = (slug, title, description, trees) => ({
+  slug, title, description, style: "minimal", tree: trees,
+  blockTypes: ["core/post-content"], postTypes: ["page"], categories: ["vitrine-pages"],
+});
+export const pagePatterns = [
+  page("page-accueil", "Page d'accueil", "Héros, services, chiffres, témoignages et appel à l'action.", [hero(), services(), stats(), testimonials(), cta()]),
+  page("page-accueil-image", "Page d'accueil avec photo", "Héros plein écran en Couverture, services, témoignages, FAQ et appel à l'action.", [heroCover(), services(), testimonials(), faq(), cta()]),
+  page("page-tarifs", "Page tarifs", "Formules avec bascule mensuel ou annuel, questions fréquentes et appel à l'action.", [pricing(), faq(), cta()]),
+  page("page-contact", "Page contact", "Coordonnées, carte d'action et questions fréquentes.", [contact(), faq()]),
 ];

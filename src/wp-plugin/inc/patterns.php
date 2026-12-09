@@ -6,6 +6,7 @@ defined( 'ABSPATH' ) || exit;
 add_action( 'init', function () {
 	$categories = array(
 		'vitrine'           => 'Vitrine',
+		'vitrine-pages'     => 'Vitrine · Pages complètes',
 		'vitrine-natifs'    => 'Vitrine · Blocs natifs (éditables)',
 		'vitrine-heros'     => 'Vitrine · Héros (HTML)',
 		'vitrine-sections'  => 'Vitrine · Sections (HTML)',
@@ -30,7 +31,10 @@ add_action( 'init', function () {
 			'keywords'      => array( 'vitrine', $p['style'] ),
 		);
 		if ( ! empty( $p['blockTypes'] ) ) {
-			$args['blockTypes'] = $p['blockTypes'];
+			$args['blockTypes'] = $p['blockTypes']; // core/post-content : proposée à la création d'une page
+		}
+		if ( ! empty( $p['postTypes'] ) ) {
+			$args['postTypes'] = $p['postTypes'];
 		}
 		register_block_pattern( $p['slug'], $args );
 	}

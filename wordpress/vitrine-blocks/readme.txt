@@ -1,5 +1,5 @@
 === Vitrine Blocks ===
-Requires at least: 6.6
+Requires at least: 6.9
 Tested up to: 6.9
 Stable tag: 2.0.0
 License: GPLv2 or later
@@ -14,7 +14,7 @@ Sections de site vitrine animées en 9 styles, construites sur les fonctions nat
   Styles > Blocs > Groupe.
 * Styles de bloc : Bouton (Contour, Tonal, Flèche), Groupe et Colonne (Carte), Paragraphe (Sur-titre, Accroche,
   Atténué), Liste (Coches), Citation (Témoignage). Ils s'adaptent au style de la section qui les contient.
-* 8 compositions en blocs natifs (catégorie « Vitrine · Blocs natifs ») et 29 compositions HTML.
+* 9 compositions en blocs natifs (catégorie « Vitrine · Blocs natifs »), 4 pages complètes proposées à la création d'une page, et 29 compositions HTML.
 
 == Thème compagnon ==
 Le thème bloc « Vitrine » (dossier vitrine-theme) redéclare les mêmes préréglages pour les rendre modifiables,

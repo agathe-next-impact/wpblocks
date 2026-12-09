@@ -1,47 +1,71 @@
-<!-- wp:group {"tagName":"section","align":"full","className":"vx vx-nfaq is-style-vx-minimal","layout":{"type":"default"}} -->
-<section class="wp-block-group alignfull vx vx-nfaq is-style-vx-minimal"><!-- wp:group {"className":"vx-wrap","layout":{"type":"default"}} -->
-<div class="wp-block-group vx-wrap"><!-- wp:columns {"className":"vx-cols vx-faq__wrap"} -->
-<div class="wp-block-columns vx-cols vx-faq__wrap"><!-- wp:column {"className":"vx-head"} -->
-<div class="wp-block-column vx-head"><!-- wp:paragraph {"className":"vx-eyebrow vx-reveal"} -->
-<p class="vx-eyebrow vx-reveal">Questions fréquentes</p>
+<!-- wp:group {"tagName":"section","align":"full","className":"is-style-vx-minimal","style":{"spacing":{"padding":{"top":"var:preset|spacing|space-24","bottom":"var:preset|spacing|space-24"},"blockGap":"var:preset|spacing|space-12"}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull is-style-vx-minimal" style="padding-top:var(--wp--preset--spacing--space-24);padding-bottom:var(--wp--preset--spacing--space-24)"><!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|space-16"}}}} -->
+<div class="wp-block-columns alignwide"><!-- wp:column {"width":"40%"} -->
+<div class="wp-block-column" style="flex-basis:40%"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|space-4"}},"layout":{"type":"flex","orientation":"vertical"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-vx-eyebrow vx-reveal"} -->
+<p class="is-style-vx-eyebrow vx-reveal">Questions fréquentes</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"className":"vx-h2 vx-split"} -->
-<h2 class="wp-block-heading vx-h2 vx-split">Vous vous <em>demandez</em> peut-être</h2>
+<!-- wp:heading {"className":"vx-split","fontSize":"headline"} -->
+<h2 class="wp-block-heading vx-split has-headline-font-size">Vous vous <em>demandez</em> peut-être</h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"className":"vx-p vx-reveal"} -->
-<p class="vx-p vx-reveal">Une autre question ? Écrivez-nous, nous répondons sous 24 heures ouvrées.</p>
+<!-- wp:paragraph {"className":"is-style-vx-muted vx-reveal"} -->
+<p class="is-style-vx-muted vx-reveal">Une autre question ? Écrivez-nous, nous répondons sous 24 heures ouvrées.</p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {} -->
-<div class="wp-block-column"><!-- wp:group {"className":"vx-acc vx-reveal","layout":{"type":"default"}} -->
-<div class="wp-block-group vx-acc vx-reveal"><!-- wp:details {"showContent":true} -->
-<details class="wp-block-details" open><summary>Combien de temps pour créer un site vitrine ?</summary><!-- wp:paragraph -->
-<p>Comptez quatre à six semaines entre le premier rendez-vous et la mise en ligne, selon le nombre de pages et la disponibilité des contenus.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
+<!-- wp:column {"width":"60%"} -->
+<div class="wp-block-column" style="flex-basis:60%"><!-- wp:accordion {"autoclose":true,"className":"vx-reveal"} -->
+<div role="group" class="wp-block-accordion vx-reveal"><!-- wp:accordion-item {"openByDefault":true} -->
+<div class="wp-block-accordion-item is-open"><!-- wp:accordion-heading {"openByDefault":true} -->
+<h3 class="wp-block-accordion-heading"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">Combien de temps pour créer un site vitrine ?</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
+<!-- /wp:accordion-heading -->
 
-<!-- wp:details {} -->
-<details class="wp-block-details"><summary>Pourrai-je modifier le site moi-même ?</summary><!-- wp:paragraph -->
-<p>Oui. Le site est construit sous WordPress avec des blocs prêts à l'emploi. Une formation d'une heure est incluse.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
+<!-- wp:accordion-panel {"openByDefault":true} -->
+<div role="region" class="wp-block-accordion-panel"><!-- wp:paragraph {"className":"is-style-vx-muted"} -->
+<p class="is-style-vx-muted">Comptez quatre à six semaines entre le premier rendez-vous et la mise en ligne, selon le nombre de pages et la disponibilité des contenus.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:accordion-panel --></div>
+<!-- /wp:accordion-item -->
 
-<!-- wp:details {} -->
-<details class="wp-block-details"><summary>Le référencement est-il compris ?</summary><!-- wp:paragraph -->
-<p>Les bases techniques le sont toujours : vitesse, balisage, plan du site. Le référencement local suivi est inclus dans la formule Pro.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
+<!-- wp:accordion-item -->
+<div class="wp-block-accordion-item"><!-- wp:accordion-heading -->
+<h3 class="wp-block-accordion-heading"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">Pourrai-je modifier le site moi-même ?</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
+<!-- /wp:accordion-heading -->
 
-<!-- wp:details {} -->
-<details class="wp-block-details"><summary>Que se passe-t-il si je résilie ?</summary><!-- wp:paragraph -->
-<p>Le site, les textes et les images vous appartiennent. Nous vous remettons une archive complète sous quinze jours.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
-<!-- /wp:group --></div>
+<!-- wp:accordion-panel -->
+<div role="region" class="wp-block-accordion-panel"><!-- wp:paragraph {"className":"is-style-vx-muted"} -->
+<p class="is-style-vx-muted">Oui. Le site est construit sous WordPress avec des blocs prêts à l'emploi. Une formation d'une heure est incluse.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:accordion-panel --></div>
+<!-- /wp:accordion-item -->
+
+<!-- wp:accordion-item -->
+<div class="wp-block-accordion-item"><!-- wp:accordion-heading -->
+<h3 class="wp-block-accordion-heading"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">Le référencement est-il compris ?</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
+<!-- /wp:accordion-heading -->
+
+<!-- wp:accordion-panel -->
+<div role="region" class="wp-block-accordion-panel"><!-- wp:paragraph {"className":"is-style-vx-muted"} -->
+<p class="is-style-vx-muted">Les bases techniques le sont toujours : vitesse, balisage, plan du site. Le référencement local suivi est inclus dans la formule Pro.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:accordion-panel --></div>
+<!-- /wp:accordion-item -->
+
+<!-- wp:accordion-item -->
+<div class="wp-block-accordion-item"><!-- wp:accordion-heading -->
+<h3 class="wp-block-accordion-heading"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">Que se passe-t-il si je résilie ?</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
+<!-- /wp:accordion-heading -->
+
+<!-- wp:accordion-panel -->
+<div role="region" class="wp-block-accordion-panel"><!-- wp:paragraph {"className":"is-style-vx-muted"} -->
+<p class="is-style-vx-muted">Le site, les textes et les images vous appartiennent. Nous vous remettons une archive complète sous quinze jours.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:accordion-panel --></div>
+<!-- /wp:accordion-item --></div>
+<!-- /wp:accordion --></div>
 <!-- /wp:column --></div>
-<!-- /wp:columns --></div>
-<!-- /wp:group --></section>
+<!-- /wp:columns --></section>
 <!-- /wp:group -->

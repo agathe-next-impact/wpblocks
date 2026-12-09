@@ -351,7 +351,19 @@
     "slug": "vitrine/native-hero",
     "file": "native-hero.html",
     "title": "Héros éditable",
-    "description": "Sur-titre, grand titre découpé en mots, accroche, deux boutons et un emplacement d'image. Tout se modifie dans l'éditeur.",
+    "description": "Deux colonnes : sur-titre, grand titre découpé en mots, accroche, boutons Flèche et Contour, et un bloc Couverture prêt à recevoir une photo.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/native-hero-cover",
+    "file": "native-hero-cover.html",
+    "title": "Héros plein écran (Couverture)",
+    "description": "Bloc Couverture pleine largeur, 88 % de la hauteur d'écran, voile dégradé réglable : déposez une photo ou une vidéo de fond.",
     "categories": [
       "vitrine",
       "vitrine-natifs"
@@ -363,7 +375,7 @@
     "slug": "vitrine/native-services",
     "file": "native-services.html",
     "title": "Services éditables",
-    "description": "En-tête puis trois cartes de service qui apparaissent l'une après l'autre, avec halo au survol.",
+    "description": "En-tête puis cartes de service dans une grille native qui passe de 3 à 1 colonne selon la largeur. Cartes verrouillées en contenu seul.",
     "categories": [
       "vitrine",
       "vitrine-natifs"
@@ -375,7 +387,7 @@
     "slug": "vitrine/native-stats",
     "file": "native-stats.html",
     "title": "Chiffres clés éditables",
-    "description": "Quatre chiffres qui comptent jusqu'à leur valeur. Le nombre est lu dans le texte : écrivez « 1240 » ou « 4,9/5 ».",
+    "description": "Quatre chiffres qui comptent jusqu'à leur valeur (style de paragraphe « Chiffre »). Le nombre est lu dans le texte : « 1240 », « 4,9/5 ».",
     "categories": [
       "vitrine",
       "vitrine-natifs"
@@ -387,7 +399,7 @@
     "slug": "vitrine/native-testimonials",
     "file": "native-testimonials.html",
     "title": "Témoignages éditables",
-    "description": "Trois citations clients en colonnes, révélées en cascade.",
+    "description": "Citations clients (style « Témoignage ») dans des cartes, en grille native.",
     "categories": [
       "vitrine",
       "vitrine-natifs"
@@ -399,7 +411,7 @@
     "slug": "vitrine/native-pricing",
     "file": "native-pricing.html",
     "title": "Tarifs éditables",
-    "description": "Trois formules avec bascule mensuel ou annuel. Chaque formule a un prix mensuel et un prix annuel, tous deux visibles et modifiables dans l'éditeur.",
+    "description": "Trois formules avec bascule mensuel ou annuel. La formule mise en avant utilise le style « Carte accent ».",
     "categories": [
       "vitrine",
       "vitrine-natifs"
@@ -411,7 +423,7 @@
     "slug": "vitrine/native-faq",
     "file": "native-faq.html",
     "title": "FAQ éditable",
-    "description": "Questions en accordéon (bloc Détails) avec ouverture animée. Ajoutez une question en dupliquant un bloc Détails.",
+    "description": "Bloc Accordéon de WordPress 6.9 : une question ouverte à la fois, clavier et ARIA gérés par WordPress.",
     "categories": [
       "vitrine",
       "vitrine-natifs"
@@ -423,7 +435,7 @@
     "slug": "vitrine/native-cta",
     "file": "native-cta.html",
     "title": "Appel à l'action éditable",
-    "description": "Encadré contrasté qui s'agrandit à l'apparition, titre découpé en mots et deux boutons.",
+    "description": "Encadré « Carte accent » centré qui s'agrandit à l'apparition, titre découpé en mots et deux boutons.",
     "categories": [
       "vitrine",
       "vitrine-natifs"
@@ -435,12 +447,84 @@
     "slug": "vitrine/native-contact",
     "file": "native-contact.html",
     "title": "Contact éditable",
-    "description": "Coordonnées en liste et encadré d'action. Placez votre formulaire (bloc d'une extension de formulaire) dans l'encadré de droite.",
+    "description": "Coordonnées et carte d'action. Placez le bloc de votre extension de formulaire dans la carte.",
     "categories": [
       "vitrine",
       "vitrine-natifs"
     ],
     "style": "minimal",
     "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/page-accueil",
+    "file": "page-accueil.html",
+    "title": "Page d'accueil",
+    "description": "Héros, services, chiffres, témoignages et appel à l'action.",
+    "categories": [
+      "vitrine",
+      "vitrine-pages"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280,
+    "blockTypes": [
+      "core/post-content"
+    ],
+    "postTypes": [
+      "page"
+    ]
+  },
+  {
+    "slug": "vitrine/page-accueil-image",
+    "file": "page-accueil-image.html",
+    "title": "Page d'accueil avec photo",
+    "description": "Héros plein écran en Couverture, services, témoignages, FAQ et appel à l'action.",
+    "categories": [
+      "vitrine",
+      "vitrine-pages"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280,
+    "blockTypes": [
+      "core/post-content"
+    ],
+    "postTypes": [
+      "page"
+    ]
+  },
+  {
+    "slug": "vitrine/page-tarifs",
+    "file": "page-tarifs.html",
+    "title": "Page tarifs",
+    "description": "Formules avec bascule mensuel ou annuel, questions fréquentes et appel à l'action.",
+    "categories": [
+      "vitrine",
+      "vitrine-pages"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280,
+    "blockTypes": [
+      "core/post-content"
+    ],
+    "postTypes": [
+      "page"
+    ]
+  },
+  {
+    "slug": "vitrine/page-contact",
+    "file": "page-contact.html",
+    "title": "Page contact",
+    "description": "Coordonnées, carte d'action et questions fréquentes.",
+    "categories": [
+      "vitrine",
+      "vitrine-pages"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280,
+    "blockTypes": [
+      "core/post-content"
+    ],
+    "postTypes": [
+      "page"
+    ]
   }
 ]

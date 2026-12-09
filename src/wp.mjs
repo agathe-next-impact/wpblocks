@@ -40,8 +40,8 @@ export function presets(tokens, fonts, { fontSrc } = {}) {
     { slug: "caption", name: "Légende", size: px(14) },
     { slug: "body", name: "Texte", size: px(16) },
     { slug: "lead", name: "Accroche", size: px(20), fluid: { min: px(17), max: px(20) } },
-    { slug: "h3", name: "Titre 3", size: px(22) },
-    { slug: "h2", name: "Titre 2", size: px(56), fluid: { min: px(32), max: px(56) } },
+    { slug: "title", name: "Titre de carte", size: px(22) },
+    { slug: "headline", name: "Titre de section", size: px(56), fluid: { min: px(32), max: px(56) } },
     { slug: "display", name: "Héros", size: px(88), fluid: { min: px(44), max: px(88) } },
     { slug: "display-xl", name: "Héros XL", size: px(112), fluid: { min: px(52), max: px(112) } },
   ];
@@ -146,6 +146,28 @@ export function blockStyles() {
       spacing: { padding: { top: "var(--v-card-pt, var(--v-card-pad, 32px))", right: "var(--v-card-px, var(--v-card-pad, 32px))", bottom: "var(--v-card-pb, var(--v-card-pad, 32px))", left: "var(--v-card-px, var(--v-card-pad, 32px))" } },
       shadow: "var(--v-shadow, none)",
     } },
+    { blockTypes: ["core/group", "core/column"], name: "vx-card-accent", label: "Carte accent", style_data: {
+      color: { background: "var(--v-accent, #111113)", text: "var(--v-on-accent, #ffffff)" },
+      border: { radius: "var(--v-card-r, var(--v-r-lg, 12px))", width: "0", style: "none" },
+      spacing: { padding: { top: "var(--v-card-pad, 32px)", right: "var(--v-card-pad, 32px)", bottom: "var(--v-card-pad, 32px)", left: "var(--v-card-pad, 32px)" } },
+      shadow: "var(--v-shadow, none)",
+      elements: {
+        link: { color: { text: "inherit" } },
+        heading: { color: { text: "inherit" } },
+        button: { color: { background: "var(--v-on-accent, #ffffff)", text: "var(--v-accent, #111113)" }, border: { color: "var(--v-on-accent, #ffffff)" } },
+      },
+      // Les réglages contextuels (textes atténués, coches, bouton Contour) sont dans vitrine.css :
+      // WordPress découpe le css des variations à chaque virgule de sélecteur.
+    } },
+    { blockTypes: ["core/cover", "core/image", "core/group"], name: "vx-frame", label: "Cadre", style_data: {
+      border: { radius: "var(--v-r-lg, 12px)" },
+      css: "&{overflow:hidden}& img{border-radius:inherit}",
+    } },
+    { blockTypes: ["core/paragraph"], name: "vx-figure", label: "Chiffre", style_data: {
+      typography: { fontFamily: "var(--v-fd, inherit)", fontWeight: "var(--v-fw, 600)", letterSpacing: "var(--v-track, -0.03em)", fontSize: "var:preset|font-size|headline", lineHeight: "1" },
+      color: { text: "var(--v-ink, inherit)" },
+      css: "&{font-variant-numeric:tabular-nums}& sup{font-size:.4em;vertical-align:super;margin-left:.1em;letter-spacing:0;color:var(--v-muted,inherit)}",
+    } },
     { blockTypes: ["core/paragraph"], name: "vx-eyebrow", label: "Sur-titre", style_data: {
       color: { text: "var(--v-muted, inherit)" },
       typography: { fontFamily: "var:preset|font-family|mono", fontSize: "var:preset|font-size|eyebrow", letterSpacing: "0.12em", textTransform: "uppercase", lineHeight: "1.4" },
@@ -189,8 +211,8 @@ export function themeJson(settings, sections, rootCss) {
       elements: {
         ...minimal.elements,
         h1: { typography: { fontSize: "var:preset|font-size|display", lineHeight: "0.98" } },
-        h2: { typography: { fontSize: "var:preset|font-size|h2", lineHeight: "1.02" } },
-        h3: { typography: { fontSize: "var:preset|font-size|h3", lineHeight: "1.25", letterSpacing: "-0.01em", textTransform: "none" } },
+        h2: { typography: { fontSize: "var:preset|font-size|headline", lineHeight: "1.02" } },
+        h3: { typography: { fontSize: "var:preset|font-size|title", lineHeight: "1.25", letterSpacing: "-0.01em", textTransform: "none" } },
       },
       blocks: minimal.blocks,
       css: rootCss,

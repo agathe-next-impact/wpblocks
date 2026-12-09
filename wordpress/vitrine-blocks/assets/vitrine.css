@@ -927,96 +927,49 @@
 .vx-host > .vx { margin: 0; }
 
 /* =====================================================================
-   14. Compositions natives : blocs Gutenberg de base (Groupe, Titre,
-   Paragraphe, Boutons, Colonnes, Détails, Citation, Liste)
-   La section porte à la fois .vx et .is-style-vx-<style>.
+   14. Compositions natives : blocs de base, mise en page native
+   Seul complément au theme.json : ce que ni les styles de section ni les
+   styles de bloc ne savent exprimer.
    ===================================================================== */
-.vx.wp-block-group { margin-block: 0; padding-inline: 0; max-width: none; }
-.vx.wp-block-group :is(.is-layout-flow, .is-layout-constrained, .wp-block-column, .wp-block-group) > *,
-.vx.wp-block-group.is-layout-flow > * { margin-block: 0; max-width: none; }
-.vx.wp-block-group .vx-wrap { display: grid; gap: var(--space-6); }
-.vx.wp-block-group .vx-head { margin-bottom: var(--space-6); }
-.vx.wp-block-group .wp-block-buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
-.vx.wp-block-group .wp-block-button__link:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px; }
-.vx.wp-block-group .vx-head--center .wp-block-buttons, .vx.wp-block-group .vx-cta__box .wp-block-buttons { justify-content: center; }
+/* Mot en relief dans un titre (<em>) : couleur, famille et style du style courant */
+:is(.is-style-vx-minimal, .is-style-vx-swiss, .is-style-vx-material, .is-style-vx-bento, .is-style-vx-editorial, .is-style-vx-story, .is-style-vx-dark, .is-style-vx-aurora, .is-style-vx-mesh):not(.vx-host) :is(h1, h2, h3) em { font-style: var(--v-em-style); color: var(--v-em-color); font-family: var(--v-em-family); font-weight: inherit; }
+.is-style-vx-card.vx-spotlight { position: relative; overflow: hidden; }
 
-/* Colonnes : grille régulière, indépendante des réglages de colonnes du thème */
-.vx .wp-block-columns.vx-cols { display: grid; gap: var(--space-6); margin: 0; align-items: stretch; flex-wrap: nowrap; }
-.vx .wp-block-columns.vx-cols > .wp-block-column { flex-basis: auto !important; min-width: 0; width: auto; }
-.vx .vx-cols--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.vx .vx-cols--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.vx .wp-block-column.vx-card { display: grid; gap: var(--space-4); align-content: start; }
-.vx-num { font: 500 13px var(--v-fl); color: var(--v-muted); letter-spacing: .08em; margin: 0; }
+/* Carte accent : les éléments secondaires prennent la couleur du texte de la carte */
+.is-style-vx-card-accent :is(.is-style-vx-muted, .is-style-vx-eyebrow, .is-style-vx-lead, cite) { color: inherit; opacity: .78; }
+.is-style-vx-card-accent :is(.is-style-vx-eyebrow, .is-style-vx-checks li)::before { background: currentColor; }
+.is-style-vx-card-accent .is-style-vx-ghost .wp-block-button__link { background: transparent; color: inherit; border-color: currentColor; }
+.is-style-vx-card-accent { --v-em-color: currentColor; }
+.is-style-vx-card-accent :is(h1, h2, h3) em { opacity: .7; }
 
-/* Héros */
-.vx-nhero .vx-wrap { justify-items: start; }
-.vx-nhero .vx-h1 { max-width: 16ch; }
-.vx-nhero .vx-nhero__media { width: 100%; --ar: 21 / 8; margin-top: var(--space-6); }
-.vx-media > figure, .vx-media > .wp-block-image { position: absolute; inset: 0; margin: 0; }
-.vx-media > figure img, .vx-media > .wp-block-image img { width: 100%; height: 100%; object-fit: cover; }
+/* Cadre sans média : fond doux aux couleurs du style, remplacé par la photo dès qu'elle est ajoutée */
+.wp-block-cover.is-style-vx-frame:not(:has(> .wp-block-cover__image-background, > .wp-block-cover__video-background)) { background: radial-gradient(120% 90% at 20% 10%, var(--v-soft) 0%, transparent 60%), linear-gradient(160deg, var(--v-surface), var(--v-line)); }
 
-/* Chiffres : la colonne prend la mise en forme .vx-stat */
-.vx-stats__grid.vx-cols { gap: 0; }
-.vx p.vx-stat__n { margin: 0; }
-
-/* Témoignages */
-.vx .wp-block-quote.vx-quote { margin: 0; padding: 0; border: 0; display: grid; gap: var(--space-6); font-style: normal; }
-.vx .wp-block-quote.vx-quote p { margin: 0; font-family: var(--v-fd); font-weight: var(--v-fw); font-size: clamp(20px, 1.8vw, 24px); line-height: 1.3; letter-spacing: -0.015em; color: var(--v-ink); }
-.vx .wp-block-quote.vx-quote p::before { content: "“"; display: block; font-family: var(--font-display-serif); font-size: 72px; line-height: 1; height: .45em; color: var(--v-accent); }
-.vx .wp-block-quote.vx-quote cite { font-style: normal; font-size: 14px; color: var(--v-muted); }
-
-/* Tarifs */
-.vx-plans.vx-cols { margin-top: var(--space-6); }
-.vx .wp-block-column.vx-plan { display: flex; flex-direction: column; gap: var(--space-5, 20px); }
-.vx .vx-plan .wp-block-buttons { margin-top: auto; }
-.vx .vx-plan .wp-block-button, .vx .vx-plan .wp-block-button__link { width: 100%; }
-.vx p.vx-price { margin: 0; color: var(--v-muted); }
-.vx p.vx-price strong { font-family: var(--v-fd); font-weight: var(--v-fw); font-size: 52px; letter-spacing: var(--v-track); line-height: 1; color: var(--v-ink); margin-right: 4px; font-variant-numeric: tabular-nums; }
-.vx-plan--featured p.vx-price strong { color: inherit; }
-.vx-plan--featured p.vx-price { color: inherit; }
-p.vx-plan__tag { position: absolute; margin: 0; }
+/* Tarifs : bouton calé en bas de carte, prix en grand, bascule mensuel ou annuel */
+.vx-plan > .vx-plan-cta { margin-top: auto !important; padding-top: var(--space-4); }
+p.vx-price { margin: 0; opacity: .85; }
+p.vx-price strong { white-space: nowrap; font-family: var(--v-fd); font-weight: var(--v-fw); font-size: clamp(40px, 4vw, 52px); letter-spacing: var(--v-track); line-height: 1; margin-right: 4px; font-variant-numeric: tabular-nums; }
 .vx-js .vx-price-year { display: none; }
-.vx-js .vx.is-yearly .vx-price-year { display: block; animation: vx-pricein .35s var(--ease-out); }
-.vx-js .vx.is-yearly .vx-price-month { display: none; }
+.vx-js :is(.vx, .vx-npricing).is-yearly .vx-price-year { display: block; animation: vx-pricein .35s var(--ease-out); }
+.vx-js :is(.vx, .vx-npricing).is-yearly .vx-price-month { display: none; }
 @keyframes vx-pricein { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
-p.vx-billing { margin: 0; }
-.vx-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15px; }
-.vx-checks li { position: relative; padding-left: 28px; }
-.vx-checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; background: var(--v-accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5l3 3 7-7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5l3 3 7-7'/%3E%3C/svg%3E") center / contain no-repeat; }
-.vx-plan--featured .vx-checks li::before { background: currentColor; }
+p.vx-billing { display: flex; justify-content: center; align-items: center; gap: 12px; }
 
-/* FAQ : bloc Détails */
-.vx-faq__wrap.vx-cols { grid-template-columns: .8fr 1.2fr; gap: var(--space-16); align-items: start; }
-.vx .vx-acc .wp-block-details { margin: 0; }
-.vx .vx-acc .wp-block-details summary { position: relative; padding-right: 48px; }
-.vx .vx-acc .wp-block-details summary::after { content: "+"; position: absolute; right: 0; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; border: 1px solid var(--v-line); display: grid; place-items: center; font: 400 18px/1 var(--v-fb); transition: transform var(--dur-medium) var(--ease-spring), background-color var(--dur-short); }
-.vx .vx-acc .wp-block-details[open] summary::after { transform: rotate(135deg); background: var(--v-soft); }
-.vx .vx-acc .wp-block-details > :not(summary) { padding: 0 var(--space-12) 24px 0; margin: 0; color: var(--v-muted); }
-:is(.vx[data-vx="swiss"], .vx-host.is-style-vx-swiss .vx, .is-style-vx-swiss:not(.vx-host)) .vx-acc .wp-block-details summary::after, :is(.vx[data-vx="editorial"], .vx-host.is-style-vx-editorial .vx, .is-style-vx-editorial:not(.vx-host)) .vx-acc .wp-block-details summary::after { border-radius: 0; }
+/* Accordéon (WordPress 6.9) : filets, icône qui tourne, typographie du style */
+:is(.is-style-vx-minimal, .is-style-vx-swiss, .is-style-vx-material, .is-style-vx-bento, .is-style-vx-editorial, .is-style-vx-story, .is-style-vx-dark, .is-style-vx-aurora, .is-style-vx-mesh):not(.vx-host) .wp-block-accordion-item { border-bottom: 1px solid var(--v-line); }
+:is(.is-style-vx-minimal, .is-style-vx-swiss, .is-style-vx-material, .is-style-vx-bento, .is-style-vx-editorial, .is-style-vx-story, .is-style-vx-dark, .is-style-vx-aurora, .is-style-vx-mesh):not(.vx-host) .wp-block-accordion-item:first-child { border-top: 1px solid var(--v-line); }
+:is(.is-style-vx-minimal, .is-style-vx-swiss, .is-style-vx-material, .is-style-vx-bento, .is-style-vx-editorial, .is-style-vx-story, .is-style-vx-dark, .is-style-vx-aurora, .is-style-vx-mesh):not(.vx-host) .wp-block-accordion-heading { margin: 0; font-family: var(--v-fd); font-weight: var(--v-fw); letter-spacing: var(--v-track); text-transform: none; font-size: var(--wp--preset--font-size--title, 20px); }
+:is(.is-style-vx-minimal, .is-style-vx-swiss, .is-style-vx-material, .is-style-vx-bento, .is-style-vx-editorial, .is-style-vx-story, .is-style-vx-dark, .is-style-vx-aurora, .is-style-vx-mesh):not(.vx-host) .wp-block-accordion-heading__toggle { padding: 22px 0; gap: var(--space-6); color: inherit; }
+:is(.is-style-vx-minimal, .is-style-vx-swiss, .is-style-vx-material, .is-style-vx-bento, .is-style-vx-editorial, .is-style-vx-story, .is-style-vx-dark, .is-style-vx-aurora, .is-style-vx-mesh):not(.vx-host) .wp-block-accordion-heading__toggle-icon { width: 30px; height: 30px; flex: none; border-radius: 50%; border: 1px solid var(--v-line); display: grid; place-items: center; font: 400 18px/1 var(--v-fb); transition: transform var(--dur-medium) var(--ease-spring), background-color var(--dur-short); }
+:is(.is-style-vx-minimal, .is-style-vx-swiss, .is-style-vx-material, .is-style-vx-bento, .is-style-vx-editorial, .is-style-vx-story, .is-style-vx-dark, .is-style-vx-aurora, .is-style-vx-mesh):not(.vx-host) .wp-block-accordion-item.is-open .wp-block-accordion-heading__toggle-icon { transform: rotate(135deg); background: var(--v-soft); }
+:is(.is-style-vx-minimal, .is-style-vx-swiss, .is-style-vx-material, .is-style-vx-bento, .is-style-vx-editorial, .is-style-vx-story, .is-style-vx-dark, .is-style-vx-aurora, .is-style-vx-mesh):not(.vx-host) .wp-block-accordion-panel { padding: 0 var(--space-12) var(--space-6) 0; }
+:is(:is(.vx[data-vx="swiss"], .vx-host.is-style-vx-swiss .vx, .is-style-vx-swiss:not(.vx-host)), :is(.vx[data-vx="editorial"], .vx-host.is-style-vx-editorial .vx, .is-style-vx-editorial:not(.vx-host))) .wp-block-accordion-heading__toggle-icon { border-radius: 0; }
 
-/* Appel à l'action */
-.vx-cta__box .vx-eyebrow { color: inherit; }
-.vx-cta__box .vx-eyebrow::before { background: currentColor; }
-.vx.wp-block-group .vx-cta__box { padding-bottom: var(--space-16); }
-
-/* Contact */
-.vx-contact__wrap.vx-cols { grid-template-columns: .9fr 1.1fr; gap: var(--space-16); }
-.vx-infos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); font-size: 18px; }
-.vx-infos strong { display: block; font: 500 12px var(--v-fl); text-transform: uppercase; letter-spacing: .1em; color: var(--v-muted); margin-bottom: 4px; }
-.vx-ncontact__box { align-self: start; }
-.vx-ncontact__box :is(input, textarea, select) { width: 100%; font: inherit; color: var(--v-ink); background: transparent; border: 0; border-bottom: 1px solid color-mix(in oklab, var(--v-muted) 75%, transparent); padding: 12px 0; border-radius: 0; }
-.vx-ncontact__box :is(input, textarea, select):focus { outline: none; border-bottom-color: var(--v-accent); }
-.vx-ncontact__box :is(input[type="submit"], button[type="submit"]) { width: auto; border: 1px solid var(--v-accent); background: var(--v-accent); color: var(--v-on-accent); border-radius: var(--v-btn-r); padding: 14px 22px; font-weight: 600; cursor: pointer; }
+/* Formulaire d'une extension placé dans une carte : champs au style de la section */
+:is(.is-style-vx-card, .is-style-vx-card-accent) :is(input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, select) { width: 100%; font: inherit; color: inherit; background: transparent; border: 0; border-bottom: 1px solid color-mix(in oklab, currentColor 35%, transparent); padding: 12px 0; border-radius: 0; }
+:is(.is-style-vx-card, .is-style-vx-card-accent) :is(input, textarea, select):focus-visible { outline: none; border-bottom-color: var(--v-accent); }
 
 /* Animations déclarées par classe : masquées jusqu'à leur conversion par vitrine.js */
 @media (prefers-reduced-motion: no-preference) {
   .vx-js :is(.vx-reveal, [class*="vx-reveal--"], .vx-stagger > *):not([data-vx-reveal]) { opacity: 0; }
-}
-
-@media (max-width: 900px) {
-  .vx .vx-cols--3, .vx .vx-cols--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vx-faq__wrap.vx-cols, .vx-contact__wrap.vx-cols { grid-template-columns: 1fr; gap: var(--space-8); }
-}
-@media (max-width: 560px) {
-  .vx .vx-cols--3, .vx .vx-cols--4 { grid-template-columns: 1fr; }
 }

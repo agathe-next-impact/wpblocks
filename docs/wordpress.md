@@ -11,7 +11,7 @@ Séparer les deux garde le contenu indépendant du thème : changer de thème co
 
 ## Installation
 
-1. Compresser `wordpress/vitrine-blocks` en `.zip`, puis Extensions › Ajouter › Téléverser et activer « Vitrine Blocks ». WordPress 6.6 ou plus récent, PHP 7.4 ou plus.
+1. Compresser `wordpress/vitrine-blocks` en `.zip`, puis Extensions › Ajouter › Téléverser et activer « Vitrine Blocks ». WordPress 6.9 ou plus récent (bloc Accordéon), PHP 7.4 ou plus.
 2. Facultatif : compresser `wordpress/vitrine-theme`, puis Apparence › Thèmes › Ajouter › Téléverser et activer « Vitrine ». Le thème affiche un avis si l'extension manque.
 3. Dans l'éditeur : bouton + › Compositions › catégories « Vitrine · Héros », « Vitrine · Sections », « Vitrine · Mises en page signature », « Vitrine · Micro-animations », et « Vitrine · Blocs natifs (éditables) ».
 
@@ -23,7 +23,7 @@ L'extension ajoute ses préréglages à la couche « défaut » de WordPress (fi
 | --- | --- | --- |
 | Couleurs | Toutes les couleurs des 9 styles, valeurs claires (`swiss-red`, `m3-primary`, `aurora-night`…) | `has-swiss-red-color`, `--wp--preset--color--swiss-red` |
 | Familles | Inter Tight, Fraunces, Newsreader, Roboto Flex, Bricolage Grotesque, JetBrains Mono | `--wp--preset--font-family--sans` |
-| Tailles | `eyebrow` 12, `caption` 14, `body` 16, `lead` 17 à 20, `h3` 22, `h2` 32 à 56, `display` 44 à 88, `display-xl` 52 à 112 (tailles fluides) | `has-h-2-font-size` |
+| Tailles | `eyebrow` 12, `caption` 14, `body` 16, `lead` 17 à 20, `title` 22, `headline` 32 à 56, `display` 44 à 88, `display-xl` 52 à 112 (tailles fluides) | `has-headline-font-size` |
 | Espacements | `space-1` à `space-32` (4 à 128 px) | `var:preset\|spacing\|space-8` |
 | Ombres | `soft`, `m1`, `m3`, `glow` | `--wp--preset--shadow--m3` |
 | Personnalisé | durées, courbes, rayons | `--wp--custom--duration--short` |
@@ -54,6 +54,9 @@ Deux sections pleine largeur qui se suivent sont posées bord à bord (pas d'esp
 | Groupe, Colonne | Carte | Fond, bordure, rayon, ombre et marge interne de la section parente. En Swiss et Éditorial : filet supérieur seul, sans fond ni marge latérale. |
 | Paragraphe | Sur-titre, Accroche, Atténué | Mono capitales avec pastille d'accent ; grand corps limité à 56 caractères ; couleur secondaire. |
 | Liste | Coches | Puces en coche à la couleur d'accent. |
+| Groupe, Colonne | Carte accent | Fond à la couleur d'accent, texte contrasté ; boutons, coches, sur-titres et mot en relief s'inversent. |
+| Couverture, Image, Groupe | Cadre | Rayon du style ; sans média, fond doux aux couleurs de la section. |
+| Paragraphe | Chiffre | Famille et graisse des titres, taille `headline`, chiffres tabulaires, exposant atténué. |
 | Citation | Témoignage | Guillemet d'accent, corps agrandi, citation en légende. |
 
 Ces styles lisent les variables `--v-*` de la section qui les contient : un même Bouton « Contour » change d'aspect en passant d'une section Minimal à une section Swiss.
@@ -67,7 +70,7 @@ Ces styles lisent les variables `--v-*` de la section qui les contient : un mêm
 | Parties | `header` (titre du site, navigation, bouton Flèche), `footer` (grille, slogan, navigation) |
 | Variations globales | Apparence › Éditeur › Styles : 8 variations (Swiss, Material, Bento, Éditorial, Story, Sombre, Aurora, Mesh) qui appliquent le style à tout le site, plus « Minimal nuit » (palette sombre) |
 
-## Structure d'une composition
+## Structure d'une composition HTML
 
 ```html
 <!-- wp:group {"align":"full","className":"is-style-vx-swiss","layout":{"type":"default"}} -->
@@ -83,26 +86,42 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 
 **Compositions HTML (29)** : le contenu est un bloc « HTML personnalisé » ; textes, liens et images se modifient dans le code du bloc. Pour une photo, remplacez `<div class="vx-media" …></div>` par `<div class="vx-media"><img src="…" alt="…"></div>`.
 
-**Compositions natives (8)** : uniquement des blocs de base (Groupe, Titre, Paragraphe, Boutons, Colonnes, Détails, Citation, Liste). Tout se modifie dans l'éditeur visuel. Structure :
+**Compositions natives (9)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
+
+| Besoin | Outil WordPress utilisé |
+| --- | --- |
+| Largeurs | Mise en page « contrainte » de la section : textes à 760 px, grilles et colonnes alignées « large » à 1180 px |
+| Grilles de cartes | Groupe en mise en page **Grille** : nombre maximal de colonnes et largeur minimale ; passe seule à 2 puis 1 colonne |
+| Héros | Colonnes + bloc **Couverture** (style Cadre) prêt à recevoir une photo ; variante plein écran en Couverture 88 vh avec voile dégradé |
+| FAQ | Bloc **Accordéon** de WordPress 6.9 : une question ouverte à la fois, clavier et ARIA gérés par WordPress |
+| Espacements, tailles | Préréglages `space-*` et tailles `display`, `headline`, `title`, `lead` |
+| Apparence | Styles de section et styles de bloc (tableaux ci-dessus) |
+| Protection de la mise en page | Cartes verrouillées en **contenu seul** (`templateLock: contentOnly`) : textes, liens et médias modifiables ; structure fixe. Dupliquer une carte depuis la grille pour en ajouter une. |
+
+Structure d'une section native :
 
 ```html
-<!-- wp:group {"tagName":"section","align":"full","className":"vx vx-feat is-style-vx-minimal",…} -->
-<section class="wp-block-group alignfull vx vx-feat is-style-vx-minimal">
-  <!-- wp:group {"className":"vx-wrap"} --> titres, paragraphes, colonnes… <!-- /wp:group -->
-</section>
+<!-- wp:group {"tagName":"section","align":"full","className":"is-style-vx-minimal","layout":{"type":"constrained"}} -->
+  en-tête (Groupe flex vertical : Sur-titre, Titre « headline », Accroche)
+  <!-- wp:group {"align":"wide","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"18rem"}} -->
+    <!-- wp:group {"templateLock":"contentOnly","className":"is-style-vx-card"} --> carte <!-- /wp:group -->
+  <!-- /wp:group -->
 <!-- /wp:group -->
 ```
 
-La section porte à la fois `vx` et le style : le panneau Styles du Groupe change donc directement le style de la section.
+Pour changer de style : sélectionner la section, panneau Styles, choisir « Vitrine · Swiss », « Vitrine · Sombre »… Cartes, boutons, chiffres et accordéon suivent.
+
+**Pages complètes (4)** : « Page d'accueil », « Page d'accueil avec photo », « Page tarifs », « Page contact ». Elles s'affichent dans la fenêtre « Choisir une composition » à la création d'une page (`blockTypes: core/post-content`, `postTypes: page`) et dans la catégorie « Vitrine · Pages complètes ». À utiliser avec le gabarit « Page vitrine ».
 
 | Élément | Comment le modifier |
 | --- | --- |
-| Image | Les emplacements sont des Groupes `vx-media` : insérez-y un bloc Image, il remplit le cadre (`object-fit: cover`). |
-| Bouton | Bloc Bouton avec la classe `vx-btn vx-btn--primary`, `vx-btn--ghost` ou `vx-btn--tonal` ; `vx-btn--arrow` ajoute la flèche animée. |
-| Chiffre animé | Paragraphe `vx-count` : le premier nombre du texte compte jusqu'à sa valeur (« 1240 », « 4,9 », « 98 % »). Exposant via Format › Exposant. |
-| Tarifs | Le paragraphe « Mensuel \| Annuel \| 2 mois offerts » devient un interrupteur sur la page publiée. Chaque formule a deux paragraphes de prix, `vx-price-month` et `vx-price-year`, tous deux visibles dans l'éditeur. |
-| FAQ | Dupliquez un bloc Détails pour ajouter une question ; réglage « Ouvert par défaut » du bloc. |
-| Formulaire | Dans la composition Contact, remplacez le paragraphe de l'encadré par le bloc de votre extension de formulaire : champs et bouton d'envoi prennent le style de la section. |
+| Image | Sélectionner la Couverture › Remplacer › choisir une photo ou une vidéo ; le voile se règle dans le panneau Styles. |
+| Bouton | Panneau Styles du bouton : Remplissage, Contour, Tonal ou Flèche. Largeur 100 % dans le panneau Réglages. |
+| Chiffre animé | Paragraphe style « Chiffre » avec la classe `vx-count` : le premier nombre du texte compte jusqu'à sa valeur (« 1240 », « 4,9 », « 98 % »). Exposant via Format › Exposant. |
+| Tarifs | Le paragraphe « Mensuel \| Annuel \| 2 mois offerts » devient un interrupteur sur la page publiée. Chaque formule a deux paragraphes de prix, `vx-price-month` et `vx-price-year`, tous deux visibles dans l'éditeur. Formule mise en avant : style « Carte accent ». |
+| FAQ | Sélectionner l'Accordéon › bouton + pour ajouter une question. « Ouvert par défaut » dans les réglages de l'élément ; « Fermeture automatique » sur l'Accordéon. |
+| Formulaire | Dans la carte de la composition Contact, remplacer le paragraphe par le bloc de votre extension de formulaire : les champs prennent le style de la section. |
+| Carte verrouillée | Barre d'outils de la carte › « Modifier » pour déverrouiller la structure (ajouter un bloc, réordonner). |
 
 ### Animer n'importe quel bloc
 
@@ -121,7 +140,13 @@ Les animations ne jouent que sur la page publiée. Dans l'éditeur, le texte res
 
 ## Validation du balisage
 
-Les 37 compositions (204 blocs), les 5 gabarits et les 2 parties du thème sont validés hors WordPress avec le code de bloc de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library`, étiquette npm `wp-6.9`) : `parse` puis `validateBlock` sur chaque bloc. Aucun bloc ne déclenche « Ce bloc contient du contenu inattendu ».
+Les compositions natives ne contiennent aucun HTML écrit à la main. `src/native.mjs` décrit des arbres de blocs ; `tools/serialize-native.mjs` les passe à `createBlock()` puis `serialize()` de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library` à l'étiquette npm `wp-6.9`) et écrit `src/native/*.html`. Le balisage est donc celui que l'éditeur produirait lui-même.
+
+Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 9 compositions natives, 4 pages, 5 gabarits et 2 parties, soit 62 fichiers et 972 blocs, aucun invalide. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
+
+```bash
+cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd .. && node build.mjs
+```
 
 ## Formulaire de contact
 
@@ -131,6 +156,7 @@ La composition Contact apporte le style (`.vx-form`, `.vx-field`, étiquettes fl
 
 - Les 29 compositions HTML restent modifiables dans le code seulement. Les sections sans équivalent en blocs de base (récit au défilement, carrousel, galerie filtrable, grille bento) n'ont pas de version native.
 - Les compositions natives n'ont pas de formulaire intégré : WordPress n'a pas de bloc formulaire stable en 6.9.
-- L'ouverture animée de la FAQ repose sur `::details-content` (Chrome 131 et plus) ; ailleurs l'accordéon s'ouvre sans transition.
+- Les deux prix d'une formule (mensuel et annuel) sont visibles l'un sous l'autre dans l'éditeur ; seule la page publiée affiche la bascule.
+- Les animations des compositions natives passent encore par des classes CSS (`vx-reveal`, `vx-split`…).
 - Les polices sont limitées au sous-ensemble latin (français, anglais et langues d'Europe de l'Ouest).
 - Le paquet de démonstration (`dist/vitrine.bundle.css`, hors WordPress) charge toujours les polices depuis Google Fonts.

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { components, STYLES } from "./src/components.mjs";
-import { nativePatterns } from "./src/native.mjs";
+import { nativePatterns, pagePatterns } from "./src/native.mjs";
 import { readEngine, presets, sectionStyles, blockStyles, engineRootCss, themeJson, themeVariations, darkPaletteVariation } from "./src/wp.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -59,7 +59,7 @@ if (/<\/style/i.test(css)) throw new Error("bundle.css contient </style");
 
 /* ---------- 3. WordPress : extension + thème ---------- */
 const VERSION = "2.0.0";
-const REQUIRES = "6.6";
+const REQUIRES = "6.9";
 const engine = readEngine(cssSrc);
 const sections = sectionStyles(tokens, engine);
 const blockStyleList = [...sections.map(({ style, ...rest }) => rest), ...blockStyles()];
@@ -92,9 +92,12 @@ for (const c of components) {
   write(path.join(WP, "patterns", `${slug}.html`), body);
   patterns.push({ slug: `vitrine/${slug}`, file: `${slug}.html`, title: `${c.name} · ${c.subtitle}`, description: c.summary, categories: ["vitrine", catOf(c.group)], style: st, viewportWidth: 1280 });
 }
-for (const n of nativePatterns) {
-  write(path.join(WP, "patterns", `${n.slug}.html`), n.content + "\n");
-  patterns.push({ slug: `vitrine/${n.slug}`, file: `${n.slug}.html`, title: n.title, description: n.description, categories: ["vitrine", "vitrine-natifs"], style: n.style, viewportWidth: 1280, ...(n.blockTypes ? { blockTypes: n.blockTypes } : {}) });
+// Compositions natives : balisage produit par tools/serialize-native.mjs (createBlock + serialize de WordPress)
+for (const n of [...nativePatterns, ...pagePatterns]) {
+  const file = path.join(SRC, "native", `${n.slug}.html`);
+  if (!fs.existsSync(file)) throw new Error(`${n.slug} : lancer d'abord « node tools/serialize-native.mjs »`);
+  write(path.join(WP, "patterns", `${n.slug}.html`), fs.readFileSync(file, "utf8"));
+  patterns.push({ slug: `vitrine/${n.slug}`, file: `${n.slug}.html`, title: n.title, description: n.description, categories: ["vitrine", ...(n.categories || ["vitrine-natifs"])], style: n.style, viewportWidth: 1280, ...(n.blockTypes ? { blockTypes: n.blockTypes } : {}), ...(n.postTypes ? { postTypes: n.postTypes } : {}) });
 }
 const json = (o) => JSON.stringify(o, null, 2) + "\n";
 write(path.join(WP, "data", "patterns.json"), json(patterns));
@@ -115,7 +118,7 @@ write(path.join(THEME, "styles", "minimal-nuit.json"), json(darkPaletteVariation
 for (const f of fonts) { fs.mkdirSync(path.join(THEME, "assets", "fonts"), { recursive: true }); fs.copyFileSync(path.join(SRC, "fonts", f.file), path.join(THEME, "assets", "fonts", f.file)); }
 
 write(path.join(WP, "readme.txt"), fill(fs.readFileSync(path.join(SRC, "wp-readme.txt"), "utf8"))
-  .replace("{{COUNT_HTML}}", String(components.length)).replace("{{COUNT_NATIVE}}", String(nativePatterns.length)));
+  .replace("{{COUNT_HTML}}", String(components.length)).replace("{{COUNT_NATIVE}}", String(nativePatterns.length)).replace("{{COUNT_PAGES}}", String(pagePatterns.length)));
 
 /* ---------- 4. Page démo ---------- */
 const switchBar = '<div class="vx-sw" data-vx-switcher></div>';
