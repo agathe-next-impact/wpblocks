@@ -59,6 +59,7 @@ Deux sections pleine largeur qui se suivent sont posées bord à bord (pas d'esp
 | Paragraphe | Chiffre | Famille et graisse des titres, taille `headline`, chiffres tabulaires, exposant atténué. |
 | Citation | Témoignage | Guillemet d'accent, corps agrandi, citation en légende. |
 | Groupe (Ligne) | Pointillés | Ligne de tarif : premier bloc à gauche, dernier bloc à droite (prix en gras, chiffres tabulaires, jamais coupé), pointillés de liaison entre les deux, alignés sur la ligne de base. Fonctionne sur tout groupe en mise en page Ligne : insérer un Groupe › Ligne, y mettre deux paragraphes, choisir le style. |
+| Groupe (Pile) | Badge | Label ou certification : sceau à la couleur d'accent à gauche, premier bloc en gras, les suivants plus petits et atténués (numéro de certificat, organisme, année de validité). Bordure à la couleur de ligne. Insérer un Groupe › Pile, deux paragraphes, choisir le style. |
 
 Ces styles lisent les variables `--v-*` de la section qui les contient : un même Bouton « Contour » change d'aspect en passant d'une section Minimal à une section Swiss.
 
@@ -87,7 +88,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 
 **Compositions HTML (29)** : le contenu est un bloc « HTML personnalisé » ; textes, liens et images se modifient dans le code du bloc. Pour une photo, remplacez `<div class="vx-media" …></div>` par `<div class="vx-media"><img src="…" alt="…"></div>`.
 
-**Compositions natives (23)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
+**Compositions natives (24)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
 
 | Besoin | Outil WordPress utilisé |
 | --- | --- |
@@ -100,6 +101,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 | Frise chronologique | Bloc **Frise chronologique** : cinq étapes (groupes : année en sur-titre, titre, texte, Couverture facultative) alternées de part et d'autre de la ligne |
 | Bandeau d'annonce | Bloc **Bandeau d'annonce** pleine largeur : message (gras possible), lien, fermeture mémorisée ; dates de début et de fin dans le panneau « Programmation » |
 | Compte à rebours | Bloc **Compte à rebours** centré entre l'en-tête et le bouton : date et heure de l'événement, message de fin tapé dans le bloc, comportement à l'échéance dans le panneau « Échéance » |
+| Bandeau de confiance | Bloc **Note moyenne** : note, nombre d'avis, source, lien et date du relevé dans les réglages. Labels : deux groupes « Badge » (nom, puis numéro ou organisme). Garanties : liste « Coches » |
 | Carte des prestations | Grille de cartes par catégorie ; chaque prestation : une ligne « nom, pointillés, prix » (style de groupe **Pointillés**) et son détail en dessous |
 | Prestations en onglets | En-tête puis bloc **Onglets** en largeur « large » : dans chaque onglet, colonnes avec titre, texte, liste cochée, bouton et Couverture pour la photo |
 | Simulateur de devis | En-tête puis bloc **Simulateur de devis** en largeur « large » : questions à gauche, estimation collante à droite (barre de prix collée en bas de l'écran sur mobile) |
@@ -142,7 +144,7 @@ Pour changer de style : sélectionner la section, panneau Styles, choisir « Vit
 
 ### Structure verrouillée
 
-Chaque composition livrée (23 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
+Chaque composition livrée (24 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
 
 | Possible | Impossible |
 | --- | --- |
@@ -188,7 +190,7 @@ Les anciennes classes restent reconnues pour les contenus existants (Avancé ›
 
 ## Blocs Vitrine (API Interactivity)
 
-Seize besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
+Dix-sept besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
 
 | Bloc | Réglages | Côté visiteur |
 | --- | --- | --- |
@@ -203,6 +205,7 @@ Seize besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrai
 | **Frise chronologique** `vitrine/timeline` | Disposition alternée ou ligne à gauche, « Ligne qui se remplit au défilement ». Chaque étape est un Groupe libre : année, titre, texte, photo, bouton | Ligne de fond et ligne d'accent qui se remplit jusqu'à 60 % de la hauteur de l'écran ; la pastille de chaque étape atteinte se remplit. Une colonne sous 640 px de large du bloc. Sans JavaScript ou si le visiteur demande moins d'animations : ligne pleine, pastilles pleines. Le défilement n'est écouté que lorsque la frise est proche de l'écran. |
 | **Bandeau d'annonce** `vitrine/announcement` | Message et texte du lien tapés dans le bandeau, adresse du lien, début et fin (date et heure du site), ton (accent, encre, doux), « Le visiteur peut le fermer », « Reste en haut au défilement » | S'affiche seul entre les deux dates, sans republier la page. Fermé, il reste masqué pour ce visiteur jusqu'à ce que le message ou les dates changent. Voir « Bandeau d'annonce » plus bas. |
 | **Compte à rebours** `vitrine/countdown` | Date et heure (heure du site), « Une fois la date passée » (message de fin, masquer le bloc, laisser à zéro), présentation Cartes ou Sobre, jours, secondes, date en toutes lettres, alignement, taille du texte | Jours, heures, minutes, secondes recalculés chaque seconde depuis l'échéance absolue : une page en cache reste exacte. Sans les jours, les heures comptent le total. Libellés au singulier ou au pluriel. Voir « Compte à rebours » plus bas. |
+| **Note moyenne** `vitrine/rating` | Note sur 5 (une décimale), nombre d'avis, source (Google, Trustpilot…), lien vers les avis, date du relevé, taille du texte | Note en grand, cinq étoiles remplies au prorata (4,8 : 96 %), « 127 avis Google » souligné quand un lien est saisi, « Relevé : décembre 2026 ». Rien n'est affiché sans note. Aucune donnée structurée. Voir « Bandeau de confiance » plus bas. |
 | **Onglets** `vitrine/tabs` et **Onglet** `vitrine/tab` | Voir « Onglets » ci-dessous | Barre d'onglets accessible, accordéon sous la largeur choisie, ouverture par lien |
 | **Simulateur de devis** `vitrine/estimate` et **Question du simulateur** `vitrine/estimate-question` | Voir « Simulateur de devis » ci-dessous | Fourchette recalculée à chaque choix, détail transmis au formulaire de contact |
 | **Carte (chargée au clic)** `vitrine/map` | Adresse (vide : celle des Coordonnées Vitrine), latitude et longitude, zoom 10 à 19, format 16:9, 3:2, 4:3 ou 1:1 (carré sur mobile), texte du bouton, « Se souvenir du choix » | Voir « Carte chargée au clic » ci-dessous |
@@ -262,7 +265,7 @@ Vérifié dans WordPress 6.9.4 avec un visiteur sur le fuseau de New York et le 
 
 Les compositions natives ne contiennent aucun HTML écrit à la main. `src/native.mjs` décrit des arbres de blocs ; `tools/serialize-native.mjs` les passe à `createBlock()` puis `serialize()` de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library` à l'étiquette npm `wp-6.9`) et écrit `src/native/*.html`. Le balisage est donc celui que l'éditeur produirait lui-même.
 
-Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 23 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 94 fichiers et 2 200 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
+Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 24 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 96 fichiers et 2 228 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
 
 ```bash
 cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd .. && node build.mjs
@@ -306,6 +309,18 @@ Fonctionnement :
 3. Accessibilité : le compteur porte `role="timer"` (non annoncé à chaque seconde par les lecteurs d'écran) et un libellé « Temps restant avant le… » ; le message de fin est annoncé (`role="status"`). Rien n'est animé.
 
 Dans l'éditeur, l'aperçu tourne en direct, l'état de l'échéance est rappelé en tête des réglages et le message de fin reste modifiable dans un cadre pointillé, même avant l'échéance.
+
+## Bandeau de confiance
+
+Rassure en une ligne, sous le héros ou avant le formulaire : note moyenne, labels, garanties. Tout est saisi par l'entreprise et doit pouvoir être vérifié par le visiteur ; la bibliothèque ne fournit aucun avis ni aucune note.
+
+| Élément | Saisie | Règle |
+|---|---|---|
+| Note moyenne | Bloc **Note moyenne** : note, nombre d'avis, source, lien, date du relevé | Recopier la note telle qu'affichée sur la source, sans arrondir vers le haut, et la mettre à jour (la date du relevé le rappelle au visiteur). Le lien mène à la page publique des avis. |
+| Labels et certifications | Groupes de style **Badge** : nom, puis numéro de certificat, organisme ou année de validité | Afficher seulement un label en cours de validité. Les logos officiels (RGE, Qualibat, Artisan d'art, Maître restaurateur) ont des règles d'usage propres à chaque organisme : à vérifier avant d'ajouter une image. |
+| Garanties | Liste **Coches** | Garantie décennale : l'assureur et la zone couverte figurent aussi dans les mentions légales et sur les devis. |
+
+Pas de balisage `AggregateRating` : Google n'affiche pas d'étoiles pour les avis qu'une entreprise publie sur son propre site (avis « autodéclarés »), et un balisage injustifié peut entraîner une action manuelle. Les étoiles du bloc sont donc purement visuelles, avec un libellé « Note moyenne : 4,8 sur 5 » pour les lecteurs d'écran ; en mode de contraste forcé, elles prennent la couleur du texte.
 
 ## Onglets
 

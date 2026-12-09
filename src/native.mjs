@@ -302,6 +302,22 @@ const countdown = () => section("minimal", [
   btns([["Préparer ma visite", "arrow", "#contact"]], { layout: { type: "flex", justifyContent: "center" } }),
 ]);
 
+/* Bandeau de confiance : note réelle, labels vérifiables, garanties. Tout est saisi par l'entreprise. */
+const badge = (name, detail) => B("core/group", { className: "is-style-vx-badge", style: { spacing: { blockGap: "2px" } }, layout: { type: "flex", orientation: "vertical" } }, [P(name), P(detail)]);
+const trust = () => B("core/group", {
+  tagName: "section", align: "full", className: "is-style-vx-minimal",
+  style: { spacing: { padding: { top: sp(12), bottom: sp(12) }, blockGap: sp(6) } }, layout: { type: "constrained" },
+}, [
+  B("core/group", { align: "wide", ...fx({ stagger: "fade" }), style: { spacing: { blockGap: sp(8) } }, layout: { type: "flex", flexWrap: "wrap", justifyContent: "space-between", verticalAlignment: "center" } }, [
+    B("vitrine/rating", { value: 4.8, count: 127, source: "Google", url: "#", asOf: "décembre 2026" }),
+    B("core/group", { style: { spacing: { blockGap: sp(3) } }, layout: { type: "flex", flexWrap: "wrap" } }, [
+      badge("Qualibat RGE", "Certificat n° 00 00 0000, valide jusqu'en 2027"),
+      badge("Artisan d'art", "Chambre de métiers et de l'artisanat"),
+    ]),
+    B("core/list", { className: "is-style-vx-checks", style: { spacing: { blockGap: sp(2) } } }, ["Garantie décennale", "Devis gratuit sous 48 heures", "Paiement à la réception"].map((t) => B("core/list-item", { content: t }))),
+  ]),
+]);
+
 /* Liste à aperçu : services en grandes lignes, photo qui suit le curseur au survol */
 const hoverItem = (title, meta) => B("vitrine/hover-item", { title, meta, url: "#" });
 const hoverList = () => section("minimal", [
@@ -470,6 +486,7 @@ export const nativePatterns = [
   S("native-story", "Récit au défilement", "Colonne gauche collante (position sticky native) et étapes qui apparaissent une à une à droite.", story()),
   S("native-announcement", "Bandeau d'annonce", "Bloc « Bandeau d'annonce » pleine largeur : message, lien, bouton de fermeture mémorisé. Dates de début et de fin dans les réglages ; à placer en haut de page ou dans l'en-tête du site.", announcement()),
   S("native-countdown", "Compte à rebours", "Bloc « Compte à rebours » centré sous un en-tête et au-dessus d'un bouton : jours, heures, minutes, secondes jusqu'à la date choisie, puis message de fin, bloc masqué ou compteur à zéro.", countdown()),
+  S("native-trust", "Bandeau de confiance", "Note moyenne réelle (bloc « Note moyenne » : note, étoiles, nombre d'avis, lien vers la source, date du relevé), labels et certifications en style « Badge » avec numéro vérifiable, garanties en liste à coches.", trust()),
   S("native-hover-list", "Services en liste à aperçu", "Bloc « Liste à aperçu » : cinq métiers en grandes lignes numérotées ; au survol, la photo du métier suit le curseur, sur mobile elle s'affiche en miniature. Photos à choisir dans chaque ligne.", hoverList()),
   S("native-timeline", "Frise chronologique", "Bloc « Frise chronologique » : cinq étapes alternées de part et d'autre d'une ligne qui se remplit au défilement ; année, titre, texte et photo facultative dans chaque étape.", timeline()),
   S("native-price-list", "Carte des prestations", "Prestations par catégorie en cartes : nom, détail ou durée, pointillés de liaison et prix (style de groupe « Pointillés »). Le style s'applique aussi à tout groupe « Ligne » inséré librement.", priceList()),

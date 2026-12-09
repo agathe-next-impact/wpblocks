@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/rating",
+	"title": "Note moyenne",
+	"category": "vitrine",
+	"icon": "star-half",
+	"description": "Note moyenne réelle de l'entreprise recopiée depuis sa source (fiche Google, Trustpilot…) : note, étoiles, nombre d'avis, lien vers la source et date du relevé. Rien n'est affiché sans note.",
+	"keywords": [ "avis", "note", "étoiles", "confiance", "Google", "réputation" ],
+	"textdomain": "vitrine-blocks",
+	"attributes": {
+		"value": { "type": "number", "default": 0 },
+		"count": { "type": "integer", "default": 0 },
+		"source": { "type": "string", "default": "" },
+		"url": { "type": "string", "default": "" },
+		"asOf": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"spacing": { "margin": [ "top", "bottom" ] },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

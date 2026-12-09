@@ -1,0 +1,13 @@
+/* Note moyenne */
+.wp-block-vitrine-rating { --vx-star: #e8a200; display: inline-flex; flex-direction: column; gap: .35em; }
+.wp-block-vitrine-rating__main { display: inline-flex; align-items: center; gap: .7em; color: inherit; text-decoration: none; }
+.wp-block-vitrine-rating__value { font-family: var(--v-fd, inherit); font-weight: var(--v-fw, 600); font-size: 2.6em; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.wp-block-vitrine-rating__body { display: flex; flex-direction: column; gap: .3em; }
+/* Cinq étoiles en masque, remplies au prorata de la note (4,8 sur 5 : 96 %). */
+.wp-block-vitrine-rating__stars { --s: 1.1em; display: block; width: calc(var(--s) * 5); height: var(--s); background: linear-gradient(90deg, var(--vx-star) var(--vx-rate, 0%), color-mix(in srgb, currentColor 18%, transparent) 0); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z'/%3E%3C/svg%3E") left center / var(--s) var(--s) repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z'/%3E%3C/svg%3E") left center / var(--s) var(--s) repeat-x; }
+.wp-block-vitrine-rating__meta { font-size: .9em; line-height: 1.3; }
+a.wp-block-vitrine-rating__main .wp-block-vitrine-rating__meta { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: .2em; }
+a.wp-block-vitrine-rating__main:hover .wp-block-vitrine-rating__meta { text-decoration-color: currentColor; }
+a.wp-block-vitrine-rating__main:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+.wp-block-vitrine-rating__asof { font-size: .78em; color: var(--v-muted, inherit); opacity: .9; }
+@media (forced-colors: active) { .wp-block-vitrine-rating__stars { background: CanvasText; } }

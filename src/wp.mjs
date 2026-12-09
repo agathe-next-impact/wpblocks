@@ -129,6 +129,8 @@ export function sectionStyles(tokens, engine) {
 /* ---------- Styles de bloc (indépendants de la section, lisent les variables --v-*) ---------- */
 const ARROW = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E\")";
 const CHECK = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5l3 3 7-7'/%3E%3C/svg%3E\")";
+/* Sceau (bouclier et coche) du style de groupe « Badge ». */
+const SEAL = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 1.8l6.5 2.6v4.9c0 4.2-2.8 7.6-6.5 8.9-3.7-1.3-6.5-4.7-6.5-8.9V4.4z'/%3E%3Cpath d='M7 10l2.2 2.2L13.3 8'/%3E%3C/svg%3E\")";
 export function blockStyles() {
   return [
     { blockTypes: ["core/button"], name: "vx-ghost", label: "Contour", style_data: { color: { background: "transparent", text: "var(--v-ink, currentColor)" }, border: { color: "var(--v-line, currentColor)" } } },
@@ -187,6 +189,10 @@ export function blockStyles() {
        Le pseudo-élément est un élément flexible placé entre les enfants (order). */
     { blockTypes: ["core/group"], name: "vx-leader", label: "Pointillés", style_data: {
       css: "&{align-items:baseline;flex-wrap:nowrap;align-self:stretch}& > *{margin:0}& > :first-child{order:0;min-width:0}&::after{content:\"\";order:1;flex:1 1 1.5rem;min-width:1.5rem;align-self:baseline;border-bottom:2px dotted currentColor;opacity:.3;transform:translateY(-.3em)}& > :last-child{order:2;flex:none;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}",
+    } },
+    /* Label ou certification : nom en gras, détail vérifiable (numéro, organisme, année) atténué. */
+    { blockTypes: ["core/group"], name: "vx-badge", label: "Badge", style_data: {
+      css: `&{position:relative;padding:10px 16px 10px 46px;border:1px solid var(--v-line,rgba(0,0,0,.14));border-radius:var(--v-r,10px)}& > *{margin:0}& > :first-child{font-weight:600;line-height:1.25}& > :not(:first-child){font-size:13px;line-height:1.35;color:var(--v-muted,inherit)}&::before{content:"";position:absolute;left:14px;top:50%;width:21px;height:21px;transform:translateY(-50%);background:var(--v-accent,currentColor);-webkit-mask:${SEAL} center/contain no-repeat;mask:${SEAL} center/contain no-repeat}`,
     } },
     { blockTypes: ["core/quote"], name: "vx-testimonial", label: "Témoignage", style_data: {
       border: { width: "0", style: "none" },
