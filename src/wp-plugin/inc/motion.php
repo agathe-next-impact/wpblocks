@@ -12,14 +12,14 @@
  *   split:   true                                                titre découpé mot à mot
  *   stagger: fade | blur | scale | left | right                  enfants en cascade
  *   count:   true                                                le premier nombre compte
- *   hover:   spotlight | tilt | magnetic                          effet au survol
+ *   hover:   spotlight | tilt | magnetic | zoom                   effet au survol
  * }
  */
 
 defined( 'ABSPATH' ) || exit;
 
 const VITRINE_REVEALS = array( 'fade', 'blur', 'scale', 'left', 'right', 'mask', 'wipe' );
-const VITRINE_HOVERS  = array( 'spotlight', 'tilt', 'magnetic' );
+const VITRINE_HOVERS  = array( 'spotlight', 'tilt', 'magnetic', 'zoom' );
 
 /** Déclare l'attribut côté serveur : rendu dynamique, API REST et validation des attributs. */
 add_filter( 'register_block_type_args', function ( $args, $name ) {

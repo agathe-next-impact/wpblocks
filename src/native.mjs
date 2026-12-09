@@ -13,7 +13,7 @@
 //   structure fixe ; la carte se duplique depuis la grille ;
 // - les animations passent par l'attribut vxMotion (panneau « Animation » de l'éditeur), traduit
 //   en data-vx-* au rendu par inc/motion.php ;
-// - compteurs, tarifs, défilement et carrousel sont des blocs Vitrine (src/wp-plugin/blocks).
+// - compteurs, tarifs, défilement, carrousel et galerie filtrable sont des blocs Vitrine (src/wp-plugin/blocks).
 
 export const B = (name, attrs = {}, ...inner) => ({ name, attrs, inner: inner.flat(Infinity).filter(Boolean) });
 const cls = (...c) => c.filter(Boolean).join(" ") || undefined;
@@ -173,6 +173,20 @@ const projects = () => section("minimal", [
       ], { motion: { hover: "tilt" } }))),
 ]);
 
+/* Galerie filtrable : bloc « Galerie filtrable » (grille native) et un « Élément de galerie » par
+   projet ; les boutons de filtre sont déduits des catégories saisies sur chaque élément. */
+const gallery = () => section("minimal", [
+  head({ eb: "Réalisations", title: "Quelques projets <em>récents</em>", text: "Filtrez par type de lieu : les boutons se créent à partir des catégories de chaque projet." }),
+  B("vitrine/gallery", { align: "wide", label: "Filtrer les réalisations", allLabel: "Tout", style: { spacing: { blockGap: sp(6) } }, layout: { type: "grid", minimumColumnWidth: "18rem" } },
+    [["Maison Sablière", "Maison · 2026", "Maisons", 320], ["Boulangerie Fournil", "Commerce · 2025", "Commerces", 240], ["Plateau Kerpen", "Bureaux · 2025", "Bureaux", 280],
+     ["Longère du Clos", "Maison · 2024", "Maisons", 240], ["Halle Saint-Roch", "Commerce et bureaux · 2024", "Commerces, Bureaux", 320], ["Atelier Norde", "Bureaux · 2023", "Bureaux", 260]]
+      .map(([t, m, tags, h]) => B("vitrine/gallery-item", { tags }, card([
+        B("core/cover", { dimRatio: 0, minHeight: h, className: "is-style-vx-frame", layout: { type: "constrained" } }, P("", { placeholder: "Photo du projet" })),
+        H(t, 3, { fontSize: "title" }),
+        P(m, { className: "is-style-vx-muted" }),
+      ], { motion: { hover: "zoom" } })))),
+]);
+
 /* Bento : grille native, chaque tuile règle sa largeur et sa hauteur (columnSpan / rowSpan) */
 const tile = (children, span = [1, 1], { accent = false, motion } = {}) => B("core/group", {
   className: accent ? "is-style-vx-card-accent" : "is-style-vx-card", ...(motion ? fx(motion) : {}),
@@ -318,6 +332,7 @@ export const nativePatterns = [
   S("native-cta", "Appel à l'action éditable", "Encadré « Carte accent » centré qui s'agrandit à l'apparition, titre découpé en mots et deux boutons.", cta()),
   S("native-logos", "Logos en défilement continu", "Bloc « Défilement continu » : bande de noms ou de logos qui défile sans fin, pause accessible, arrêt au survol.", logos()),
   S("native-projects", "Réalisations en carrousel", "Bloc « Carrousel » : une carte par diapositive, défilement aimanté natif, boutons et position annoncée.", projects()),
+  S("native-gallery", "Galerie filtrable", "Bloc « Galerie filtrable » : grille native, catégories saisies sur chaque élément, boutons de filtre créés automatiquement, zoom lent des photos au survol.", gallery()),
   S("native-bento", "Grille bento", "Grille native à tuiles de tailles différentes (réglages Largeur et Hauteur de chaque tuile), compteurs et carte accent.", bento()),
   S("native-story", "Récit au défilement", "Colonne gauche collante (position sticky native) et étapes qui apparaissent une à une à droite.", story()),
   S("native-contact", "Contact éditable", "Coordonnées et carte d'action. Placez le bloc de votre extension de formulaire dans la carte.", contact()),
@@ -332,5 +347,6 @@ export const pagePatterns = [
   page("page-accueil", "Page d'accueil", "Héros, logos, services, chiffres, réalisations, témoignages et appel à l'action.", [hero(), logos(), services(), stats(), projects(), testimonials(), cta()]),
   page("page-accueil-image", "Page d'accueil avec photo", "Héros plein écran en Couverture, grille bento, méthode en récit au défilement, témoignages, FAQ et appel à l'action.", [heroCover(), bento(), story(), testimonials(), faq(), cta()]),
   page("page-tarifs", "Page tarifs", "Formules avec bascule mensuel ou annuel, questions fréquentes et appel à l'action.", [pricing(), faq(), cta()]),
+  page("page-realisations", "Page réalisations", "Galerie filtrable des projets, témoignages et appel à l'action.", [gallery(), testimonials(), cta()]),
   page("page-contact", "Page contact", "Coordonnées, carte d'action et questions fréquentes.", [contact(), faq()]),
 ];

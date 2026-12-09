@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/gallery-item",
+	"title": "Élément de galerie",
+	"category": "vitrine",
+	"icon": "format-image",
+	"description": "Un élément de la galerie filtrable : n'importe quels blocs (carte, image, couverture) et une ou plusieurs catégories.",
+	"textdomain": "vitrine-blocks",
+	"parent": [ "vitrine/gallery" ],
+	"attributes": {
+		"tags": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"interactivity": true,
+		"layout": { "allowSwitching": false, "allowEditing": false, "default": { "type": "default" } },
+		"spacing": { "padding": true },
+		"color": { "text": true, "background": true }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

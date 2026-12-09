@@ -42,6 +42,7 @@
 		{ value: 'spotlight', label: __( 'Halo qui suit le pointeur', 'vitrine-blocks' ) },
 		{ value: 'tilt', label: __( 'Inclinaison 3D', 'vitrine-blocks' ) },
 		{ value: 'magnetic', label: __( 'Aimantation', 'vitrine-blocks' ) },
+		{ value: 'zoom', label: __( 'Zoom lent de l’image', 'vitrine-blocks' ) },
 	];
 
 	var supports = function ( name ) { return SKIP.indexOf( name ) === -1; };

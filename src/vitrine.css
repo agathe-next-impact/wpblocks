@@ -295,6 +295,12 @@
 [data-vx-spotlight]:hover::after { opacity: 1; }
 [data-vx-spotlight] > * { position: relative; z-index: 1; }
 /* inclinaison 3D */
+/* Zoom lent de l'image au survol (panneau Animation › Au survol › Zoom lent) : Couverture, Image */
+[data-vx-zoom] .wp-block-image { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-vx-zoom] :is(.wp-block-cover__image-background, .wp-block-cover__video-background, .wp-block-image img) { transition: transform 1.2s var(--ease-out); }
+  [data-vx-zoom]:is(:hover, :focus-within) :is(.wp-block-cover__image-background, .wp-block-cover__video-background, .wp-block-image img) { transform: scale(1.06); }
+}
 [data-vx-tilt] { --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform var(--dur-medium) var(--ease-out); transform-style: preserve-3d; will-change: transform; }
 [data-vx-tilt]:hover { transition-duration: 80ms; }
 .vx-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, .35), transparent 50%); mix-blend-mode: soft-light; opacity: 0; transition: opacity var(--dur-short); }

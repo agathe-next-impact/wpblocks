@@ -1,0 +1,20 @@
+.wp-block-vitrine-gallery { align-items: stretch; }
+.wp-block-vitrine-gallery__filters { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--wp--preset--spacing--space-4, 16px); }
+.wp-block-vitrine-gallery__filters[hidden] { display: none; }
+.wp-block-vitrine-gallery__chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--v-btn-r, 999px); border: 1px solid var(--v-line, currentColor); background: transparent; color: inherit; font: 500 14px/1 var(--wp--preset--font-family--body, inherit); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, transform .2s cubic-bezier(.34,1.56,.64,1); }
+.wp-block-vitrine-gallery__chip:hover { transform: translateY(-1px); border-color: currentColor; }
+.wp-block-vitrine-gallery__chip[aria-pressed="true"] { background: var(--v-ink, currentColor); border-color: var(--v-ink, currentColor); color: var(--v-bg, #fff); }
+.wp-block-vitrine-gallery__chip:focus-visible { outline: 2px solid var(--v-accent, currentColor); outline-offset: 3px; }
+.wp-block-vitrine-gallery__count { font: 500 11px/1 var(--wp--preset--font-family--mono, monospace); opacity: .6; font-variant-numeric: tabular-nums; }
+.wp-block-vitrine-gallery-item { display: grid; min-width: 0; }
+.wp-block-vitrine-gallery-item > * { margin: 0 !important; }
+.wp-block-vitrine-gallery-item[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-vitrine-gallery.is-filtered > .wp-block-vitrine-gallery-item:not([hidden]) { animation: vx-gallery-in .5s cubic-bezier(.2,.8,.2,1) both; }
+}
+@keyframes vx-gallery-in { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+
+/* Éditeur : catégories affichées sur chaque élément, éléments hors filtre atténués (jamais masqués). */
+.wp-block-vitrine-gallery-item.block-editor-block-list__block { position: relative; }
+.wp-block-vitrine-gallery-item.block-editor-block-list__block[data-vx-label]::before { content: attr(data-vx-label); position: absolute; z-index: 3; top: 10px; left: 10px; padding: 4px 8px; border-radius: 4px; background: rgba(17,17,17,.82); color: #fff; font: 500 11px/1.2 system-ui, sans-serif; pointer-events: none; }
+.wp-block-vitrine-gallery-item.block-editor-block-list__block { transition: opacity .2s; }
