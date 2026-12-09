@@ -133,7 +133,7 @@ Chaque composition livrée (14 natives, 5 pages, 2 synchronisées, 29 HTML) a un
 | Possible | Impossible |
 | --- | --- |
 | Modifier textes, liens, images, vidéos de fond | Ajouter un bloc dans la composition |
-| Changer les réglages d'apparence (style de section, couleurs, typographie, panneau Animation, réglages des blocs Vitrine) | Déplacer, dupliquer ou supprimer un bloc interne |
+| Changer **tous les réglages** de chaque bloc : onglet Réglages (disposition, largeurs, réglages des blocs Vitrine comme le nombre de diapositives ou les catégories de la galerie, panneau Animation) et onglet Styles (style de section ou de carte, couleurs, typographie, espacements, bordures) | Déplacer, dupliquer ou supprimer un bloc interne |
 | Déplacer ou supprimer la composition entière dans la page | Dissocier la composition (« Dissocier ») ou la transformer |
 
 Mécanisme :
