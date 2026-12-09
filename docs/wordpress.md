@@ -99,15 +99,15 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 | FAQ | Bloc **Accordéon** de WordPress 6.9 : une question ouverte à la fois, clavier et ARIA gérés par WordPress |
 | Espacements, tailles | Préréglages `space-*` et tailles `display`, `headline`, `title`, `lead` |
 | Apparence | Styles de section et styles de bloc (tableaux ci-dessus) |
-| Protection de la mise en page | Cartes verrouillées en **contenu seul** (`templateLock: contentOnly`) : textes, liens et médias modifiables ; structure fixe. Dupliquer une carte depuis la grille pour en ajouter une. |
+| Protection de la mise en page | **Structure verrouillée** sur chaque composition (`templateLock: all` sur le bloc racine, hérité par tous les blocs internes). Voir « Structure verrouillée » ci-dessous. |
 
 Structure d'une section native :
 
 ```html
-<!-- wp:group {"tagName":"section","align":"full","className":"is-style-vx-minimal","layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"section","align":"full","className":"is-style-vx-minimal","templateLock":"all","metadata":{"vxLocked":true},"layout":{"type":"constrained"}} -->
   en-tête (Groupe flex vertical : Sur-titre, Titre « headline », Accroche)
   <!-- wp:group {"align":"wide","layout":{"type":"grid","minimumColumnWidth":"18rem"}} -->
-    <!-- wp:group {"templateLock":"contentOnly","className":"is-style-vx-card"} --> carte <!-- /wp:group -->
+    <!-- wp:group {"className":"is-style-vx-card"} --> carte (verrou hérité) <!-- /wp:group -->
   <!-- /wp:group -->
 <!-- /wp:group -->
 ```
@@ -122,10 +122,29 @@ Pour changer de style : sélectionner la section, panneau Styles, choisir « Vit
 | Bouton | Panneau Styles du bouton : Remplissage, Contour, Tonal ou Flèche. Largeur 100 % dans le panneau Réglages. |
 | Chiffre animé | Bloc « Compteur animé » (réglages ci-dessous) ; sur un titre ou un paragraphe libre, réglage Animation › Compteur : le premier nombre du texte compte jusqu'à sa valeur (« 1240 », « 4,9 », « 98 % »). Exposant via Format › Exposant. |
 | Tarifs | Bloc « Tarifs mensuel ou annuel » : libellés dans ses réglages ; montants dans chaque bloc « Prix ». Formule mise en avant : style « Carte accent ». |
-| Galerie filtrable | Sélectionner un élément › réglages › **Catégories**, séparées par des virgules (« Maisons, Rénovation »). Ajouter un projet : dupliquer un élément ou bouton + de la galerie. Dans l'éditeur, chaque élément affiche ses catégories en pastille et cliquer un filtre atténue les autres éléments. |
-| FAQ | Sélectionner l'Accordéon › bouton + pour ajouter une question. « Ouvert par défaut » dans les réglages de l'élément ; « Fermeture automatique » sur l'Accordéon. |
+| Galerie filtrable | Sélectionner un élément › réglages › **Catégories**, séparées par des virgules (« Maisons, Rénovation »). Le nombre de projets d'une composition est fixe ; pour une galerie dont on choisit le nombre d'éléments, insérer le bloc « Galerie filtrable » seul (outil d'insertion › Vitrine). Dans l'éditeur, chaque élément affiche ses catégories en pastille et cliquer un filtre atténue les autres éléments. |
+| FAQ | Questions et réponses modifiables ; leur nombre est fixé par la composition. « Ouvert par défaut » dans les réglages de l'élément ; « Fermeture automatique » sur l'Accordéon. |
 | Formulaire | Dans la carte de la composition Contact, remplacer le paragraphe par le bloc de votre extension de formulaire : les champs prennent le style de la section. |
-| Carte verrouillée | Barre d'outils de la carte › « Modifier » pour déverrouiller la structure (ajouter un bloc, réordonner). |
+
+### Structure verrouillée
+
+Chaque composition livrée (14 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
+
+| Possible | Impossible |
+| --- | --- |
+| Modifier textes, liens, images, vidéos de fond | Ajouter un bloc dans la composition |
+| Changer les réglages d'apparence (style de section, couleurs, typographie, panneau Animation, réglages des blocs Vitrine) | Déplacer, dupliquer ou supprimer un bloc interne |
+| Déplacer ou supprimer la composition entière dans la page | Dissocier la composition (« Dissocier ») ou la transformer |
+
+Mécanisme :
+
+1. **Verrou natif** : `templateLock: "all"` sur le bloc racine. WordPress l'applique à tous les blocs internes, y compris ceux des blocs Vitrine (carrousel, galerie, tarifs). Aucun bouton de l'interface ne le lève, contrairement au mode « contenu seul » (`contentOnly`), dont le menu « Modifier » déverrouille la structure sans contrôle de droits : il n'est donc plus utilisé.
+2. **Garde dans l'éditeur** (`assets/vitrine-editor.js`) : la racine porte la marque `metadata.vxLocked`. WordPress 6.9 laisse trois contournements, annulés dès qu'ils se produisent, avec un message :
+   - le cadenas d'un bloc interne (menu ⋮ › Verrouiller) l'emporte sur le verrou de la composition : il est remis à zéro ;
+   - l'option « Appliquer à tous les blocs à l'intérieur » décochée sur la racine retire le verrou : il est rétabli ;
+   - « Dissocier » ou une transformation laisse les blocs internes dans la page : la composition est reconstruite à sa place, dans son dernier état, y compris après Ctrl+Z.
+
+Seul l'éditeur de code (Options › Éditeur de code) permet de retirer la marque et le verrou : c'est l'accès réservé à qui sait modifier le balisage.
 
 ### Animer n'importe quel bloc : panneau « Animation »
 
@@ -161,7 +180,7 @@ Six besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais 
 | --- | --- | --- |
 | **Compteur animé** `vitrine/counter` | Valeur, départ, décimales, préfixe, suffixe, durée ; légende modifiable dans le canevas ; couleurs, typographie, bordure | Compte de « départ » à la valeur quand le bloc entre à l'écran. Le serveur imprime la valeur finale (lisible par les moteurs) ; un compteur déjà visible au chargement ne repart pas de zéro. |
 | **Tarifs mensuel ou annuel** `vitrine/pricing` | Libellés de l'interrupteur, pastille d'avantage, annuel par défaut (sert aussi d'aperçu dans l'éditeur) | Interrupteur accessible (`role="switch"`, `aria-checked`) ; l'état est partagé avec les blocs Prix grâce au contexte imbriqué. |
-| **Prix** `vitrine/price` | Montant et mention mensuels, montant et mention annuels, modifiables dans le canevas (y compris dans une carte verrouillée) | Une seule ligne visible selon l'interrupteur, avec une transition courte. Uniquement dans un bloc Tarifs. |
+| **Prix** `vitrine/price` | Montant et mention mensuels, montant et mention annuels, modifiables dans le canevas (y compris dans une composition verrouillée) | Une seule ligne visible selon l'interrupteur, avec une transition courte. Uniquement dans un bloc Tarifs. |
 | **Défilement continu** `vitrine/marquee` | Durée d'un tour, sens, pause au survol, fondu des bords, libellé du bouton pause | Défilement CSS sans fin, copie masquée aux lecteurs d'écran (`aria-hidden`, `inert`), bouton pause (WCAG 2.2.2), arrêt si « réduire les animations ». |
 | **Galerie filtrable** `vitrine/gallery` et **Élément de galerie** `vitrine/gallery-item` | Grille native (largeur minimale des colonnes, espacement) ; libellé du bouton « tout », nom accessible des filtres, nombre d'éléments par filtre ; catégories sur chaque élément ; l'élément accepte n'importe quels blocs | Boutons de filtre créés depuis les catégories, dans l'ordre d'apparition (`aria-pressed`, groupe nommé). Les éléments hors filtre reçoivent l'attribut `hidden`, les autres réapparaissent avec un fondu court. Nombre de résultats annoncé (`aria-live`). Sans JavaScript, tout reste visible et les boutons sont masqués. L'état initial est calculé aussi par le serveur (état dérivé PHP de l'API Interactivity). |
 | **Carrousel** `vitrine/carousel` | Diapositives visibles (1 à 4), aperçu de la suivante, nom accessible | Défilement natif aimanté (doigt, molette, clavier), boutons précédent et suivant désactivés aux extrémités, position « 2 / 5 » annoncée (`aria-live`). |

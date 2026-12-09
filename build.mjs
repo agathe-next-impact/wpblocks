@@ -88,7 +88,7 @@ const patterns = [];
 for (const c of components) {
   const slug = kebab(c.name);
   const st = styleOf(c);
-  const body = `<!-- wp:group {"align":"full","className":"vx-host is-style-vx-${st}","layout":{"type":"default"}} -->\n<div class="wp-block-group alignfull vx-host is-style-vx-${st}"><!-- wp:html -->\n${stripForWp(c.html)}\n<!-- /wp:html --></div>\n<!-- /wp:group -->\n`;
+  const body = `<!-- wp:group {"align":"full","className":"vx-host is-style-vx-${st}","templateLock":"all","metadata":{"vxLocked":true},"layout":{"type":"default"}} -->\n<div class="wp-block-group alignfull vx-host is-style-vx-${st}"><!-- wp:html -->\n${stripForWp(c.html)}\n<!-- /wp:html --></div>\n<!-- /wp:group -->\n`;
   write(path.join(WP, "patterns", `${slug}.html`), body);
   patterns.push({ slug: `vitrine/${slug}`, file: `${slug}.html`, title: `${c.name} · ${c.subtitle}`, description: c.summary, categories: ["vitrine", catOf(c.group)], style: st, viewportWidth: 1280 });
 }

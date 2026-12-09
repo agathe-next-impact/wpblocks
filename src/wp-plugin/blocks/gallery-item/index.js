@@ -12,7 +12,7 @@
 			var tags = String( props.attributes.tags || '' ).split( ',' ).map( function ( s ) { return s.trim(); } ).filter( Boolean );
 			var keys = tags.map( slug );
 			var blockProps = be.useBlockProps( { 'data-vx-label': tags.length ? tags.join( ' · ' ) : __( 'Sans catégorie', 'vitrine-blocks' ), 'data-vx-tags': keys.join( ' ' ) } );
-			var inner = be.useInnerBlocksProps( blockProps, { templateLock: false, template: [ [ 'core/image', {} ] ] } );
+			var inner = be.useInnerBlocksProps( blockProps, { template: [ [ 'core/image', {} ] ] } );
 			return el( wp.element.Fragment, null,
 				el( be.InspectorControls, null,
 					el( C.PanelBody, { title: __( 'Catégories', 'vitrine-blocks' ) },

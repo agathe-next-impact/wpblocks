@@ -18,6 +18,7 @@ Sections de site vitrine animées en 9 styles, construites sur les fonctions nat
 * 7 blocs interactifs (API Interactivity) : Compteur animé, Tarifs mensuel ou annuel, Prix, Défilement continu, Carrousel, Galerie filtrable, Élément de galerie.
 * Coordonnées saisies une fois (Réglages › Général) et liées aux blocs par l'API Block Bindings.
 * 2 compositions synchronisées avec champs remplaçables par page.
+* Structure de chaque composition verrouillée (templateLock « all ») : contenus et apparence modifiables, blocs ni ajoutés, ni déplacés, ni supprimés.
 
 == Thème compagnon ==
 Le thème bloc « Vitrine » (dossier vitrine-theme) redéclare les mêmes préréglages pour les rendre modifiables,

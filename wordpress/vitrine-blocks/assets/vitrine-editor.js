@@ -205,4 +205,88 @@
 			},
 		} );
 	}
+
+	/* 5. Verrou de structure des compositions Vitrine.
+	   Chaque composition porte templateLock « all » sur son bloc racine et la marque metadata.vxLocked.
+	   WordPress laisse trois contournements, annulés ici dès qu'ils se produisent :
+	   - cadenas d'un bloc interne (lock.move ou lock.remove à false) : il l'emporte sur le verrou parent ;
+	   - option « Appliquer à tous les blocs à l'intérieur » décochée sur la racine : templateLock retiré ;
+	   - « Dissocier » ou transformation de la racine : les blocs internes restent dans la page ;
+	     la composition est alors reconstruite à sa place, dans son dernier état.
+	   Supprimer une composition entière reste possible. */
+	( function () {
+		var beStore = wp.blockEditor.store;
+		var known = {}; // racine marquée -> { block, parent, ids } au dernier passage
+		var alias = {}; // copie reconstruite -> identifiants des blocs d'origine (cas d'un Ctrl+Z)
+		var lastTree = null;
+		var busy = false;
+		var isMarked = function ( b ) { return !! ( b.attributes.metadata && b.attributes.metadata.vxLocked ); };
+		var warn = function () {
+			wp.data.dispatch( 'core/notices' ).createWarningNotice(
+				__( 'La structure des compositions Vitrine est verrouillée : textes, liens, images et styles restent modifiables, mais les blocs ne peuvent être ni ajoutés, ni déplacés, ni supprimés.', 'vitrine-blocks' ),
+				{ id: 'vitrine-structure-lock', type: 'snackbar' } );
+		};
+		wp.data.subscribe( function () {
+			if ( busy ) return;
+			var sel = wp.data.select( beStore );
+			var tree = sel.getBlocks();
+			if ( tree === lastTree ) return;
+			lastTree = tree;
+			var fixes = [], roots = {}, present = {};
+			var collect = function ( list, ids ) { list.forEach( function ( b ) { ids.push( b.clientId ); collect( b.innerBlocks, ids ); } ); };
+			var walk = function ( list, parent ) {
+				list.forEach( function ( b ) {
+					present[ b.clientId ] = true;
+					if ( isMarked( b ) ) {
+						if ( b.attributes.templateLock !== 'all' ) fixes.push( [ b.clientId, { templateLock: 'all' } ] );
+						var ids = [];
+						collect( b.innerBlocks, ids );
+						roots[ b.clientId ] = { block: b, parent: parent, ids: ids.concat( alias[ b.clientId ] || [] ) };
+						ids.forEach( function ( id ) {
+							var l = sel.getBlockAttributes( id );
+							l = l && l.lock;
+							if ( l && ( l.move === false || l.remove === false ) ) fixes.push( [ id, { lock: undefined } ] );
+						} );
+					}
+					walk( b.innerBlocks, b.clientId );
+				} );
+			};
+			walk( tree, '' );
+			// Racine disparue alors que ses blocs internes sont toujours là (« Dissocier », transformation) :
+			// les blocs qui les contiennent, au niveau où se trouvait la racine, sont remplacés par la
+			// composition telle qu'elle était au passage précédent.
+			var restore = [];
+			Object.keys( known ).forEach( function ( id ) {
+				if ( roots[ id ] ) return;
+				var k = known[ id ], tops = [];
+				k.ids.forEach( function ( c ) {
+					if ( ! present[ c ] ) return;
+					var top = c, up = sel.getBlockRootClientId( top ) || '', guard = 0;
+					while ( up !== k.parent && up && guard++ < 50 ) { top = up; up = sel.getBlockRootClientId( top ) || ''; }
+					if ( up === k.parent && tops.indexOf( top ) === -1 ) tops.push( top );
+				} );
+				if ( tops.length ) restore.push( { tops: tops, block: k.block, ids: k.ids } );
+			} );
+			known = roots;
+			if ( ! fixes.length && ! restore.length ) return;
+			busy = true;
+			try {
+				var act = wp.data.dispatch( beStore );
+				restore.forEach( function ( r ) {
+					var order = r.tops.slice().sort( function ( x, y ) { return sel.getBlockIndex( x ) - sel.getBlockIndex( y ); } );
+					var copy = wp.blocks.cloneBlock( r.block );
+					alias[ copy.clientId ] = r.ids;
+					act.replaceBlocks( order, copy );
+				} );
+				fixes.forEach( function ( f ) {
+					if ( act.__unstableMarkNextChangeAsNotPersistent ) act.__unstableMarkNextChangeAsNotPersistent();
+					act.updateBlockAttributes( f[ 0 ], f[ 1 ] );
+				} );
+				warn();
+			} finally {
+				busy = false;
+				lastTree = null;
+			}
+		} );
+	} )();
 } )( window.wp );

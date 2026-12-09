@@ -9,8 +9,13 @@
 //   par les réglages natifs (layout grid, flex, constrained ; préréglages theme.json) ;
 // - l'apparence vient des styles de section (is-style-vx-<style>) et des styles de bloc
 //   (Carte, Carte accent, Sur-titre, Accroche, Chiffre, Coches, Témoignage, Contour, Flèche, Cadre) ;
-// - les cartes sont verrouillées en « contenu seul » : textes, liens et images modifiables,
-//   structure fixe ; la carte se duplique depuis la grille ;
+// - la structure de chaque composition est verrouillée : templateLock « all » sur le bloc racine,
+//   hérité par tous les blocs internes (cartes, grilles, colonnes, blocs Vitrine). Textes, liens,
+//   images et réglages d'apparence restent modifiables ; ajouter, déplacer ou supprimer un bloc
+//   interne est impossible. La marque metadata.vxLocked permet à l'éditeur (assets/vitrine-editor.js)
+//   d'annuler les contournements que WordPress laisse ouverts : cadenas d'un bloc interne, option
+//   « Appliquer à tous les blocs à l'intérieur », « Dissocier ». « contentOnly » n'est pas utilisé :
+//   le menu « Modifier » de WordPress le lève sans contrôle de droits ;
 // - les animations passent par l'attribut vxMotion (panneau « Animation » de l'éditeur), traduit
 //   en data-vx-* au rendu par inc/motion.php ;
 // - compteurs, tarifs, défilement, carrousel et galerie filtrable sont des blocs Vitrine (src/wp-plugin/blocks).
@@ -19,6 +24,9 @@ export const B = (name, attrs = {}, ...inner) => ({ name, attrs, inner: inner.fl
 const cls = (...c) => c.filter(Boolean).join(" ") || undefined;
 /** Animation déclarée (panneau « Animation ») : reveal, stagger, split, count, hover, delay. */
 const fx = (vxMotion) => ({ vxMotion });
+/** Verrou de structure sur chaque bloc racine d'une composition (voir l'en-tête du fichier). */
+const lock = (tree) => (Array.isArray(tree) ? tree.map(lock)
+  : { ...tree, attrs: { ...tree.attrs, templateLock: "all", metadata: { ...(tree.attrs.metadata || {}), vxLocked: true } } });
 const sp = (n) => `var:preset|spacing|space-${n}`;
 
 /* ---------- Liaisons de données (Block Bindings) ---------- */
@@ -47,7 +55,7 @@ const stack = (children, gap = 4, { className, align, justify, style = {}, motio
   layout: { type: "flex", orientation: "vertical", ...(justify ? { justifyContent: justify } : {}) },
 }, children);
 const card = (children, { accent = false, className, motion } = {}) => B("core/group", {
-  templateLock: "contentOnly", ...(motion ? fx(motion) : {}),
+  ...(motion ? fx(motion) : {}),
   className: cls(accent ? "is-style-vx-card-accent" : "is-style-vx-card", className),
   style: { spacing: { blockGap: sp(4) } },
   layout: { type: "flex", orientation: "vertical", justifyContent: "stretch" },
@@ -315,12 +323,12 @@ const contactSynced = () => B("core/group", { className: "is-style-vx-card", sty
     B("core/button", { text: "Appeler", url: "tel:+33478000000", className: "is-style-vx-arrow", ...bind({ url: "phone_link" }, "Appeler") }),
     B("core/button", { text: "Itinéraire", url: "#", className: "is-style-vx-ghost", ...bind({ url: "map_link" }, "Itinéraire") })));
 export const syncedPatterns = [
-  { slug: "synced-cta", title: "Vitrine · Appel à l'action (synchronisé)", description: "Mise en forme commune à tout le site ; sur-titre, titre, texte et bouton principal modifiables page par page.", tree: ctaSynced() },
-  { slug: "synced-contact", title: "Vitrine · Coordonnées (synchronisé)", description: "Carte de coordonnées liée aux réglages du site : téléphone, courriel, adresse, horaires.", tree: contactSynced() },
+  { slug: "synced-cta", title: "Vitrine · Appel à l'action (synchronisé)", description: "Mise en forme commune à tout le site ; sur-titre, titre, texte et bouton principal modifiables page par page.", tree: lock(ctaSynced()) },
+  { slug: "synced-contact", title: "Vitrine · Coordonnées (synchronisé)", description: "Carte de coordonnées liée aux réglages du site : téléphone, courriel, adresse, horaires.", tree: lock(contactSynced()) },
 ];
 
 /* ---------- Catalogue ---------- */
-const S = (slug, title, description, tree) => ({ slug, title, description, style: "minimal", tree });
+const S = (slug, title, description, tree) => ({ slug, title, description, style: "minimal", tree: lock(tree) });
 export const nativePatterns = [
   S("native-hero", "Héros éditable", "Deux colonnes : sur-titre, grand titre découpé en mots, accroche, boutons Flèche et Contour, et un bloc Couverture prêt à recevoir une photo.", hero()),
   S("native-hero-cover", "Héros plein écran (Couverture)", "Bloc Couverture pleine largeur, 88 % de la hauteur d'écran, voile dégradé réglable : déposez une photo ou une vidéo de fond.", heroCover()),
@@ -340,7 +348,7 @@ export const nativePatterns = [
 
 /* ---------- Compositions de page : proposées à la création d'une page ---------- */
 const page = (slug, title, description, trees) => ({
-  slug, title, description, style: "minimal", tree: trees,
+  slug, title, description, style: "minimal", tree: lock(trees),
   blockTypes: ["core/post-content"], postTypes: ["page"], categories: ["vitrine-pages"],
 });
 export const pagePatterns = [
