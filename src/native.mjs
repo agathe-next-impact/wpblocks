@@ -18,7 +18,7 @@
 //   le menu « Modifier » de WordPress le lève sans contrôle de droits ;
 // - les animations passent par l'attribut vxMotion (panneau « Animation » de l'éditeur), traduit
 //   en data-vx-* au rendu par inc/motion.php ;
-// - compteurs, tarifs, défilement, carrousel, galerie filtrable, avant / après, horaires, carte, simulateur de devis, onglets, frise et liste à aperçu sont des blocs Vitrine (src/wp-plugin/blocks).
+// - compteurs, tarifs, défilement, carrousel, galerie filtrable, avant / après, horaires, carte, simulateur de devis, onglets, frise, liste à aperçu et bandeau d'annonce sont des blocs Vitrine (src/wp-plugin/blocks).
 
 export const B = (name, attrs = {}, ...inner) => ({ name, attrs, inner: inner.flat(Infinity).filter(Boolean) });
 const cls = (...c) => c.filter(Boolean).join(" ") || undefined;
@@ -292,6 +292,9 @@ const siteInfo = (opts = {}) => stack([
 ].map(([k, key, v]) => stack([P(k, { className: "is-style-vx-eyebrow" }), P(v, { fontSize: "lead", ...bind({ content: key }, k) })], 1))
   .concat(stack([P("Horaires", { className: "is-style-vx-eyebrow" }), B("vitrine/hours", { groupDays: true })], 2)), 6, opts);
 
+/* Bandeau d'annonce : congés ou fermeture, affiché entre deux dates (à régler), refermable */
+const announcement = () => B("core/group", { align: "full", style: { spacing: { padding: { top: "0", bottom: "0" }, margin: { top: "0", bottom: "0" } } }, layout: { type: "default" } }, B("vitrine/announcement", { align: "full", message: "<strong>Fermeture estivale du 3 au 24 août.</strong> Les demandes de devis restent traitées sous 48 heures.", linkText: "Nous écrire", linkUrl: "#contact" }));
+
 /* Liste à aperçu : services en grandes lignes, photo qui suit le curseur au survol */
 const hoverItem = (title, meta) => B("vitrine/hover-item", { title, meta, url: "#" });
 const hoverList = () => section("minimal", [
@@ -458,6 +461,7 @@ export const nativePatterns = [
   S("native-before-after", "Avant / après", "Bloc « Avant / après » : deux photos superposées et une poignée à faire glisser (souris, toucher, clavier). Un grand comparateur puis deux chantiers en cartes.", beforeAfter()),
   S("native-bento", "Grille bento", "Grille native à tuiles de tailles différentes (réglages Largeur et Hauteur de chaque tuile), compteurs et carte accent.", bento()),
   S("native-story", "Récit au défilement", "Colonne gauche collante (position sticky native) et étapes qui apparaissent une à une à droite.", story()),
+  S("native-announcement", "Bandeau d'annonce", "Bloc « Bandeau d'annonce » pleine largeur : message, lien, bouton de fermeture mémorisé. Dates de début et de fin dans les réglages ; à placer en haut de page ou dans l'en-tête du site.", announcement()),
   S("native-hover-list", "Services en liste à aperçu", "Bloc « Liste à aperçu » : cinq métiers en grandes lignes numérotées ; au survol, la photo du métier suit le curseur, sur mobile elle s'affiche en miniature. Photos à choisir dans chaque ligne.", hoverList()),
   S("native-timeline", "Frise chronologique", "Bloc « Frise chronologique » : cinq étapes alternées de part et d'autre d'une ligne qui se remplit au défilement ; année, titre, texte et photo facultative dans chaque étape.", timeline()),
   S("native-price-list", "Carte des prestations", "Prestations par catégorie en cartes : nom, détail ou durée, pointillés de liaison et prix (style de groupe « Pointillés »). Le style s'applique aussi à tout groupe « Ligne » inséré librement.", priceList()),

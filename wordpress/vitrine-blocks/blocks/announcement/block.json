@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/announcement",
+	"title": "Bandeau d'annonce",
+	"category": "vitrine",
+	"icon": "megaphone",
+	"description": "Annonce pleine largeur (congés, fermeture, offre) affichée entre deux dates, que le visiteur peut fermer. À placer en haut de page ou dans l'en-tête du site.",
+	"keywords": [ "annonce", "bandeau", "congés", "fermeture", "promotion", "alerte", "information" ],
+	"textdomain": "vitrine-blocks",
+	"attributes": {
+		"message": { "type": "string", "default": "", "role": "content" },
+		"linkText": { "type": "string", "default": "", "role": "content" },
+		"linkUrl": { "type": "string", "default": "" },
+		"start": { "type": "string", "default": "" },
+		"end": { "type": "string", "default": "" },
+		"tone": { "type": "string", "enum": [ "accent", "ink", "soft" ], "default": "accent" },
+		"dismissible": { "type": "boolean", "default": true },
+		"sticky": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "full", "wide" ],
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

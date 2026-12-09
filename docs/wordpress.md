@@ -87,7 +87,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 
 **Compositions HTML (29)** : le contenu est un bloc « HTML personnalisé » ; textes, liens et images se modifient dans le code du bloc. Pour une photo, remplacez `<div class="vx-media" …></div>` par `<div class="vx-media"><img src="…" alt="…"></div>`.
 
-**Compositions natives (21)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
+**Compositions natives (22)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
 
 | Besoin | Outil WordPress utilisé |
 | --- | --- |
@@ -98,6 +98,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 | Avant / après | Bloc **Avant / après** : un grand comparateur en 16:9, puis deux chantiers en cartes (format 4:3) dans une grille de 2 colonnes |
 | Services en liste à aperçu | Bloc **Liste à aperçu** : cinq lignes numérotées (titre, détail, lien) ; photo d'aperçu à choisir dans chaque ligne |
 | Frise chronologique | Bloc **Frise chronologique** : cinq étapes (groupes : année en sur-titre, titre, texte, Couverture facultative) alternées de part et d'autre de la ligne |
+| Bandeau d'annonce | Bloc **Bandeau d'annonce** pleine largeur : message (gras possible), lien, fermeture mémorisée ; dates de début et de fin dans le panneau « Programmation » |
 | Carte des prestations | Grille de cartes par catégorie ; chaque prestation : une ligne « nom, pointillés, prix » (style de groupe **Pointillés**) et son détail en dessous |
 | Prestations en onglets | En-tête puis bloc **Onglets** en largeur « large » : dans chaque onglet, colonnes avec titre, texte, liste cochée, bouton et Couverture pour la photo |
 | Simulateur de devis | En-tête puis bloc **Simulateur de devis** en largeur « large » : questions à gauche, estimation collante à droite (barre de prix collée en bas de l'écran sur mobile) |
@@ -140,7 +141,7 @@ Pour changer de style : sélectionner la section, panneau Styles, choisir « Vit
 
 ### Structure verrouillée
 
-Chaque composition livrée (21 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
+Chaque composition livrée (22 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
 
 | Possible | Impossible |
 | --- | --- |
@@ -186,7 +187,7 @@ Les anciennes classes restent reconnues pour les contenus existants (Avancé ›
 
 ## Blocs Vitrine (API Interactivity)
 
-Quatorze besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
+Quinze besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
 
 | Bloc | Réglages | Côté visiteur |
 | --- | --- | --- |
@@ -199,6 +200,7 @@ Quatorze besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme v
 | **Avant / après** `vitrine/before-after` | Photos avant et après (médiathèque : `srcset` et `sizes` générés), textes alternatifs, étiquettes (vides pour les masquer), format 16:9, 3:2, 4:3, 1:1 ou 4:5, position initiale, « Suivre la souris », nom accessible du curseur | La photo « avant » est découpée en CSS (`clip-path`) au-dessus de la photo « après ». La poignée est un vrai curseur `<input type="range">` transparent posé sur l'image : glisser à la souris ou au doigt, flèches, Origine et Fin au clavier, valeur annoncée (« Avant 35 %, Après 65 % »). Le défilement vertical de la page reste possible au doigt. Sans JavaScript, la comparaison reste figée à la position initiale. |
 | **Liste à aperçu** `vitrine/hover-list` et **Ligne à aperçu** `vitrine/hover-item` | Liste : numérotation, « Aperçu qui suit le curseur », format des photos (4:5, 1:1, 4:3, 3:2), taille du texte, couleurs. Ligne : titre et détail tapés dans la ligne, photo choisie dans la miniature puis « Remplacer la photo » dans la barre d'outils, lien et texte alternatif dans les réglages | Avec une souris et au moins 640 px de large : la photo de la ligne survolée apparaît sous le curseur et le suit avec une légère traîne, les autres lignes s'atténuent, la flèche pivote. Au clavier, la photo de la ligne focalisée apparaît à droite. Sur écran tactile ou étroit : miniature fixe dans la ligne, détail sous le titre. Sans JavaScript ou si moins d'animations est demandé : photo fixe à droite de la ligne survolée. Toute la ligne est un lien ; liste `ol` si numérotée. |
 | **Frise chronologique** `vitrine/timeline` | Disposition alternée ou ligne à gauche, « Ligne qui se remplit au défilement ». Chaque étape est un Groupe libre : année, titre, texte, photo, bouton | Ligne de fond et ligne d'accent qui se remplit jusqu'à 60 % de la hauteur de l'écran ; la pastille de chaque étape atteinte se remplit. Une colonne sous 640 px de large du bloc. Sans JavaScript ou si le visiteur demande moins d'animations : ligne pleine, pastilles pleines. Le défilement n'est écouté que lorsque la frise est proche de l'écran. |
+| **Bandeau d'annonce** `vitrine/announcement` | Message et texte du lien tapés dans le bandeau, adresse du lien, début et fin (date et heure du site), ton (accent, encre, doux), « Le visiteur peut le fermer », « Reste en haut au défilement » | S'affiche seul entre les deux dates, sans republier la page. Fermé, il reste masqué pour ce visiteur jusqu'à ce que le message ou les dates changent. Voir « Bandeau d'annonce » plus bas. |
 | **Onglets** `vitrine/tabs` et **Onglet** `vitrine/tab` | Voir « Onglets » ci-dessous | Barre d'onglets accessible, accordéon sous la largeur choisie, ouverture par lien |
 | **Simulateur de devis** `vitrine/estimate` et **Question du simulateur** `vitrine/estimate-question` | Voir « Simulateur de devis » ci-dessous | Fourchette recalculée à chaque choix, détail transmis au formulaire de contact |
 | **Carte (chargée au clic)** `vitrine/map` | Adresse (vide : celle des Coordonnées Vitrine), latitude et longitude, zoom 10 à 19, format 16:9, 3:2, 4:3 ou 1:1 (carré sur mobile), texte du bouton, « Se souvenir du choix » | Voir « Carte chargée au clic » ci-dessous |
@@ -258,11 +260,30 @@ Vérifié dans WordPress 6.9.4 avec un visiteur sur le fuseau de New York et le 
 
 Les compositions natives ne contiennent aucun HTML écrit à la main. `src/native.mjs` décrit des arbres de blocs ; `tools/serialize-native.mjs` les passe à `createBlock()` puis `serialize()` de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library` à l'étiquette npm `wp-6.9`) et écrit `src/native/*.html`. Le balisage est donc celui que l'éditeur produirait lui-même.
 
-Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 21 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 90 fichiers et 2 180 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
+Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 22 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 92 fichiers et 2 184 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
 
 ```bash
 cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd .. && node build.mjs
 ```
+
+## Bandeau d'annonce
+
+Pour une fermeture exceptionnelle, une promotion ou une journée portes ouvertes. À placer tout en haut de la page (composition « Bandeau d'annonce », pleine largeur) ou dans une partie de modèle pour l'afficher sur tout le site.
+
+| Réglage | Effet |
+|---|---|
+| Début | Vide : affiché tout de suite. Sinon masqué jusqu'à cette date et heure (fuseau de Réglages › Général) |
+| Fin | Vide : affiché sans limite. Sinon plus du tout rendu à partir de cette date |
+| Le visiteur peut le fermer | Croix à droite ; le choix est gardé dans le navigateur (`localStorage`) sous une clé calculée à partir du message et des dates : modifier l'un d'eux réaffiche le bandeau à tous |
+| Reste en haut au défilement | `position: sticky` |
+
+Fonctionnement, y compris avec un cache de pages :
+
+1. Le serveur ne rend rien après la date de fin et rend le bandeau avec `hidden` avant la date de début.
+2. Un court script placé juste après le bandeau refait le calcul dans le navigateur avant l'affichage : une page mise en cache la veille masque donc un bandeau expiré et montre un bandeau qui vient de commencer, sans saut de mise en page. Ce script ne contient ni `&`, ni `<`, ni guillemets, car les filtres du contenu (`wptexturize`) transforment ces caractères et le rendraient invalide.
+3. Le module `view.js` affiche ou masque le bandeau à l'heure exacte si la page reste ouverte, et gère la fermeture : le focus passe au contenu qui suit.
+
+L'éditeur affiche l'état calculé au-dessus du bandeau, qui reste toujours visible pour être modifié : « Affiché sur le site jusqu'au… », « Programmé : affiché à partir du… », « Terminé : le bandeau n'est plus affiché sur le site », ou une erreur si la fin précède le début.
 
 ## Onglets
 
