@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/hours",
+	"title": "Horaires d'ouverture",
+	"category": "vitrine",
+	"icon": "clock",
+	"description": "Statut « Ouvert, ferme à 18 h » calculé en direct, horaires de la semaine et fermetures exceptionnelles. Les horaires se saisissent une fois dans Réglages › Général.",
+	"keywords": [ "horaires", "ouverture", "ouvert", "fermé", "heures", "magasin", "accueil" ],
+	"textdomain": "vitrine-blocks",
+	"attributes": {
+		"showStatus": { "type": "boolean", "default": true },
+		"showTable": { "type": "boolean", "default": true },
+		"groupDays": { "type": "boolean", "default": true },
+		"showClosures": { "type": "boolean", "default": true },
+		"structuredData": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"interactivity": true,
+		"color": { "text": true, "background": true },
+		"typography": { "fontSize": true },
+		"spacing": { "padding": true, "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

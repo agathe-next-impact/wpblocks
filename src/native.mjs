@@ -18,7 +18,7 @@
 //   le menu « Modifier » de WordPress le lève sans contrôle de droits ;
 // - les animations passent par l'attribut vxMotion (panneau « Animation » de l'éditeur), traduit
 //   en data-vx-* au rendu par inc/motion.php ;
-// - compteurs, tarifs, défilement, carrousel, galerie filtrable et avant / après sont des blocs Vitrine (src/wp-plugin/blocks).
+// - compteurs, tarifs, défilement, carrousel, galerie filtrable, avant / après et horaires sont des blocs Vitrine (src/wp-plugin/blocks).
 
 export const B = (name, attrs = {}, ...inner) => ({ name, attrs, inner: inner.flat(Infinity).filter(Boolean) });
 const cls = (...c) => c.filter(Boolean).join(" ") || undefined;
@@ -289,8 +289,8 @@ const siteInfo = (opts = {}) => stack([
   ["Téléphone", "phone", "04 78 00 00 00"],
   ["Courriel", "email", "bonjour@exemple.fr"],
   ["Adresse", "address", "12 rue des Tanneurs, 69002 Lyon"],
-  ["Horaires", "hours", "du lundi au vendredi, 9h à 18h"],
-].map(([k, key, v]) => stack([P(k, { className: "is-style-vx-eyebrow" }), P(v, { fontSize: "lead", ...bind({ content: key }, k) })], 1)), 6, opts);
+].map(([k, key, v]) => stack([P(k, { className: "is-style-vx-eyebrow" }), P(v, { fontSize: "lead", ...bind({ content: key }, k) })], 1))
+  .concat(stack([P("Horaires", { className: "is-style-vx-eyebrow" }), B("vitrine/hours", { groupDays: true })], 2)), 6, opts);
 
 /* Formulaire de contact natif : blocs « Formulaire de contact » et « Champ », bouton d'envoi natif.
    Grille native : les champs longs s'étendent sur deux colonnes (Disposition › Largeur). */

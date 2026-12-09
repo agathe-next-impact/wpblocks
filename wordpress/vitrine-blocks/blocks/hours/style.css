@@ -1,0 +1,18 @@
+/* Horaires d'ouverture */
+.wp-block-vitrine-hours { --vx-state: #1f8a4c; display: grid; gap: 14px; }
+.wp-block-vitrine-hours.is-soon { --vx-state: #c27a00; }
+.wp-block-vitrine-hours.is-closed, .wp-block-vitrine-hours.is-exceptional { --vx-state: #c0392b; }
+.wp-block-vitrine-hours__status { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-weight: 600; }
+.wp-block-vitrine-hours__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--vx-state); box-shadow: 0 0 0 4px color-mix(in srgb, var(--vx-state) 18%, transparent); flex: none; }
+.wp-block-vitrine-hours.is-open .wp-block-vitrine-hours__dot { animation: vx-hours-pulse 2.4s ease-in-out infinite; }
+@keyframes vx-hours-pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--vx-state) 6%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .wp-block-vitrine-hours__dot { animation: none !important; } }
+.wp-block-vitrine-hours__reason { flex-basis: 100%; padding-left: 20px; font-weight: 400; color: var(--v-muted, inherit); }
+.wp-block-vitrine-hours__reason[hidden] { display: none; }
+.wp-block-vitrine-hours__table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.wp-block-vitrine-hours__table th, .wp-block-vitrine-hours__table td { padding: 9px 0; border-bottom: 1px solid var(--v-line, rgba(0,0,0,.1)); text-align: left; vertical-align: top; font-weight: 400; }
+.wp-block-vitrine-hours__table td { text-align: right; padding-left: 16px; }
+.wp-block-vitrine-hours__table tr:last-child th, .wp-block-vitrine-hours__table tr:last-child td { border-bottom: 0; }
+.wp-block-vitrine-hours__table tr.is-today th, .wp-block-vitrine-hours__table tr.is-today td { font-weight: 600; }
+.wp-block-vitrine-hours__table tr.is-today th::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: var(--vx-state); vertical-align: middle; }
+.wp-block-vitrine-hours__closures { margin: 0; padding: 12px 14px; list-style: none; border-radius: var(--v-radius, 10px); background: color-mix(in srgb, #c0392b 8%, transparent); font-size: .92em; display: grid; gap: 4px; }

@@ -7,7 +7,8 @@
  * - Saisie : Réglages › Général › Coordonnées Vitrine, ou directement dans l'éditeur sur un bloc
  *   lié (assets/vitrine-editor.js déclare la source côté éditeur, lecture et écriture).
  * - Rendu : get_value_callback ci-dessous. Clés dérivées en lecture seule : phone_link (tel:),
- *   email_link (mailto:), map_link (recherche OpenStreetMap de l'adresse).
+ *   email_link (mailto:), map_link (recherche OpenStreetMap de l'adresse), open_status (statut
+ *   d'ouverture calculé depuis les horaires structurés, inc/hours.php).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -18,7 +19,7 @@ function vitrine_site_info_fields() {
 		'phone'   => __( 'Téléphone', 'vitrine-blocks' ),
 		'email'   => __( 'Courriel', 'vitrine-blocks' ),
 		'address' => __( 'Adresse', 'vitrine-blocks' ),
-		'hours'   => __( 'Horaires', 'vitrine-blocks' ),
+		'hours'   => __( 'Horaires (texte court)', 'vitrine-blocks' ),
 	);
 }
 
@@ -44,6 +45,8 @@ function vitrine_site_info( $key ) {
 			return $digits ? 'tel:' . $digits : '';
 		case 'email_link':
 			return is_email( $info['email'] ) ? 'mailto:' . $info['email'] : '';
+		case 'open_status':
+			return function_exists( 'vitrine_open_status' ) ? vitrine_open_status()['text'] : '';
 		case 'map_link':
 			return $info['address'] ? 'https://www.openstreetmap.org/search?query=' . rawurlencode( $info['address'] ) : '';
 		default:
@@ -116,6 +119,7 @@ add_action( 'enqueue_block_editor_assets', function () {
 			'phone_link' => __( 'Lien d\'appel (tel:)', 'vitrine-blocks' ),
 			'email_link' => __( 'Lien de courriel (mailto:)', 'vitrine-blocks' ),
 			'map_link'   => __( 'Lien d\'itinéraire (carte)', 'vitrine-blocks' ),
+			'open_status' => __( 'Statut d\'ouverture (Ouvert, ferme à 18 h)', 'vitrine-blocks' ),
 		),
 	);
 	foreach ( array_merge( array_keys( $data['fields'] ), array_keys( $data['derived'] ) ) as $key ) {

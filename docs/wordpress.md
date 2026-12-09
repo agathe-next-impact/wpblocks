@@ -176,7 +176,7 @@ Les anciennes classes restent reconnues pour les contenus existants (Avancé ›
 
 ## Blocs Vitrine (API Interactivity)
 
-Huit besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
+Neuf besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
 
 | Bloc | Réglages | Côté visiteur |
 | --- | --- | --- |
@@ -187,6 +187,7 @@ Huit besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais
 | **Galerie filtrable** `vitrine/gallery` et **Élément de galerie** `vitrine/gallery-item` | Grille native (largeur minimale des colonnes, espacement) ; libellé du bouton « tout », nom accessible des filtres, nombre d'éléments par filtre ; catégories sur chaque élément ; l'élément accepte n'importe quels blocs | Boutons de filtre créés depuis les catégories, dans l'ordre d'apparition (`aria-pressed`, groupe nommé). Les éléments hors filtre reçoivent l'attribut `hidden`, les autres réapparaissent avec un fondu court. Nombre de résultats annoncé (`aria-live`). Sans JavaScript, tout reste visible et les boutons sont masqués. L'état initial est calculé aussi par le serveur (état dérivé PHP de l'API Interactivity). |
 | **Formulaire de contact** `vitrine/contact-form` et **Champ** `vitrine/form-field` | Voir « Formulaire de contact » ci-dessous | Envoi sans rechargement, validation accessible, message enregistré dans « Messages » |
 | **Avant / après** `vitrine/before-after` | Photos avant et après (médiathèque : `srcset` et `sizes` générés), textes alternatifs, étiquettes (vides pour les masquer), format 16:9, 3:2, 4:3, 1:1 ou 4:5, position initiale, « Suivre la souris », nom accessible du curseur | La photo « avant » est découpée en CSS (`clip-path`) au-dessus de la photo « après ». La poignée est un vrai curseur `<input type="range">` transparent posé sur l'image : glisser à la souris ou au doigt, flèches, Origine et Fin au clavier, valeur annoncée (« Avant 35 %, Après 65 % »). Le défilement vertical de la page reste possible au doigt. Sans JavaScript, la comparaison reste figée à la position initiale. |
+| **Horaires d'ouverture** `vitrine/hours` | Statut, semaine, regroupement des jours identiques, fermetures à venir, données structurées ; couleurs, taille du texte, marges. Les horaires eux-mêmes : voir « Horaires d'ouverture » ci-dessous | Statut « Ouvert, ferme à 12 h 30 », « Ferme bientôt » (30 dernières minutes), « Fermé, ouvre lundi à 9 h » ou « Fermeture exceptionnelle, réouverture… » avec son motif ; ligne du jour en gras. |
 | **Carrousel** `vitrine/carousel` | Diapositives visibles (1 à 4), aperçu de la suivante, nom accessible | Défilement natif aimanté (doigt, molette, clavier), boutons précédent et suivant désactivés aux extrémités, position « 2 / 5 » annoncée (`aria-live`). |
 
 Dans l'éditeur, le défilement est immobile et les deux prix restent visibles (le montant non prévisualisé est atténué) : tout reste modifiable sans bascule.
@@ -201,9 +202,10 @@ Téléphone, e-mail, adresse et horaires sont saisis **une seule fois**, dans R�
 | `phone_link` | `tel:` calculé depuis le numéro (indicatif +33 ajouté si le site est en français) | Lien d'un Bouton |
 | `email_link` | `mailto:` | Lien d'un Bouton |
 | `map_link` | Recherche OpenStreetMap de l'adresse | Lien d'un Bouton |
+| `open_status` | Statut calculé depuis les horaires structurés (« Ouvert, ferme à 18 h ») | Paragraphe court, bandeau ; pour un statut tenu à jour sans rechargement, préférer le bloc Horaires |
 
 - **Rendu** : le serveur remplace le contenu du bloc à chaque affichage ; les URL passent par `esc_url`, le texte par `esc_html`.
-- **Éditeur** : la valeur réelle s'affiche dans le canevas. Un administrateur peut la modifier directement dans le bloc lié ; la modification part avec « Enregistrer » (entité `root/site`). Les clés calculées (`*_link`) sont en lecture seule.
+- **Éditeur** : la valeur réelle s'affiche dans le canevas. Un administrateur peut la modifier directement dans le bloc lié ; la modification part avec « Enregistrer » (entité `root/site`). Les clés calculées (`*_link`, `open_status`) sont en lecture seule.
 - **Lier un bloc existant** : panneau « Attributs » du bloc (WordPress 6.9), choisir « Coordonnées Vitrine » puis la clé.
 
 ## Compositions synchronisées
@@ -216,6 +218,26 @@ Téléphone, e-mail, adresse et horaires sont saisis **une seule fois**, dans R�
 | Vitrine · Coordonnées (synchronisé) | Carte avec adresse, téléphone, e-mail, horaires et boutons liés | Aucun : tout vient des réglages |
 
 Modifier la composition elle-même change toutes les pages qui l'utilisent ; les champs remplaçables se personnalisent page par page sans désynchroniser le reste (bouton « Réinitialiser » pour revenir au texte d'origine).
+
+## Horaires d'ouverture
+
+Saisis une seule fois dans Réglages › Général › « Coordonnées Vitrine » › **Horaires d'ouverture** (option `vitrine_opening_hours`, `inc/hours.php`), repris par le bloc **Horaires d'ouverture** (compositions Contact et Coordonnées) et par la clé liée `open_status`.
+
+| Saisie | Format accepté |
+| --- | --- |
+| Un champ par jour | Une ou plusieurs plages : « 9h-12h30, 14h-18h », « 09:00-12:00 / 14:00-18:00 », « 9h à 12h et 14h à 18h ». Vide ou « fermé » : jour de fermeture. « 24h/24 » : ouverture continue. « 18h-0h » : jusqu'à minuit. L'aperçu lu par l'extension s'affiche à droite du champ. |
+| Fermetures exceptionnelles | Une par ligne : « 24/12/2026 au 26/12/2026 : Congés de Noël », « 01/01/2027 », ou au format 2027-01-01. Le motif après les deux-points est facultatif. |
+
+Une saisie illisible (« 10h-9h », « 31/02/2026 ») est refusée avec un message, et la saisie précédente est conservée. Le champ texte « Horaires (texte court) » reste disponible pour une phrase libre (pied de page).
+
+| Calcul | Détail |
+| --- | --- |
+| Heure de référence | Celle du **fuseau du site** (Réglages › Général › Fuseau horaire), jamais celle du visiteur : un visiteur à l'étranger voit l'état réel de la boutique. |
+| Côté serveur | Statut calculé au rendu (texte lisible sans JavaScript et par les moteurs) ; état dérivé déclaré en PHP pour l'aperçu de l'éditeur. |
+| Côté visiteur | Recalcul à l'affichage, chaque minute et au retour sur l'onglet (API Interactivity, `Intl.DateTimeFormat` avec le fuseau IANA du site, ou son décalage s'il est saisi en UTC+n). Une page servie depuis un cache reste donc juste. |
+| Données structurées | `LocalBusiness` avec `openingHoursSpecification` (plages de la semaine et fermetures exceptionnelles en `validFrom` et `validThrough`), une seule fois par page. Option à couper si une extension SEO publie déjà ces horaires. |
+
+Vérifié dans WordPress 6.9.4 avec un visiteur sur le fuseau de New York et le site sur Europe/Paris : ouvert, ferme bientôt, fermé jusqu'au lendemain, fermé le samedi après-midi, fermeture exceptionnelle de Noël avec réouverture le lundi.
 
 ## Validation du balisage
 
