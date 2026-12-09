@@ -39,7 +39,7 @@ require("@wordpress/block-library").registerCoreBlocks();
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "src", "native");
-const { nativePatterns, pagePatterns } = await import(path.join(ROOT, "src", "native.mjs"));
+const { nativePatterns, pagePatterns, syncedPatterns } = await import(path.join(ROOT, "src", "native.mjs"));
 
 /* ---------- 1. Sérialisation ---------- */
 const make = (n) => {
@@ -52,11 +52,11 @@ const make = (n) => {
 if (!process.argv.includes("--check")) {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
-  for (const p of [...nativePatterns, ...pagePatterns]) {
+  for (const p of [...nativePatterns, ...pagePatterns, ...syncedPatterns]) {
     const trees = Array.isArray(p.tree) ? p.tree : [p.tree];
     fs.writeFileSync(path.join(OUT, `${p.slug}.html`), blocks.serialize(trees.map(make)) + "\n");
   }
-  console.log(`${nativePatterns.length + pagePatterns.length} compositions sérialisées → src/native/`);
+  console.log(`${nativePatterns.length + pagePatterns.length + syncedPatterns.length} compositions sérialisées → src/native/`);
 }
 
 /* ---------- 2. Validation ---------- */

@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "synced-cta",
+    "title": "Vitrine · Appel à l'action (synchronisé)",
+    "description": "Mise en forme commune à tout le site ; sur-titre, titre, texte et bouton principal modifiables page par page.",
+    "file": "synced-cta.html"
+  },
+  {
+    "slug": "synced-contact",
+    "title": "Vitrine · Coordonnées (synchronisé)",
+    "description": "Carte de coordonnées liée aux réglages du site : téléphone, courriel, adresse, horaires.",
+    "file": "synced-contact.html"
+  }
+]

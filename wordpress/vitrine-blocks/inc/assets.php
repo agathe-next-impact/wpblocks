@@ -28,7 +28,7 @@ add_action( 'enqueue_block_editor_assets', function () {
 	wp_enqueue_script(
 		'vitrine-editor',
 		VITRINE_BLOCKS_URL . 'assets/vitrine-editor.js',
-		array( 'wp-hooks', 'wp-compose', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-blocks', 'wp-data', 'wp-i18n' ),
+		array( 'wp-hooks', 'wp-compose', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-blocks', 'wp-data', 'wp-core-data', 'wp-i18n' ),
 		VITRINE_BLOCKS_VERSION,
 		true
 	);

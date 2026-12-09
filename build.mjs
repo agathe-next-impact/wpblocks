@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { components, STYLES } from "./src/components.mjs";
-import { nativePatterns, pagePatterns } from "./src/native.mjs";
+import { nativePatterns, pagePatterns, syncedPatterns } from "./src/native.mjs";
 import { readEngine, presets, sectionStyles, blockStyles, engineRootCss, themeJson, themeVariations, darkPaletteVariation } from "./src/wp.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -100,6 +100,9 @@ for (const n of [...nativePatterns, ...pagePatterns]) {
   patterns.push({ slug: `vitrine/${n.slug}`, file: `${n.slug}.html`, title: n.title, description: n.description, categories: ["vitrine", ...(n.categories || ["vitrine-natifs"])], style: n.style, viewportWidth: 1280, ...(n.blockTypes ? { blockTypes: n.blockTypes } : {}), ...(n.postTypes ? { postTypes: n.postTypes } : {}) });
 }
 const json = (o) => JSON.stringify(o, null, 2) + "\n";
+// Compositions synchronisées : créées dans « Mes compositions » par inc/synced.php
+for (const n of syncedPatterns) write(path.join(WP, "synced", `${n.slug}.html`), fs.readFileSync(path.join(SRC, "native", `${n.slug}.html`), "utf8"));
+write(path.join(WP, "data", "synced.json"), json(syncedPatterns.map(({ slug, title, description }) => ({ slug, title, description, file: `${slug}.html` }))));
 write(path.join(WP, "data", "patterns.json"), json(patterns));
 write(path.join(WP, "data", "presets.json"), json(presets(tokens, fonts, { fontSrc: (f) => `{{FONTS}}${f}` })));
 write(path.join(WP, "data", "block-styles.json"), json(blockStyleList));

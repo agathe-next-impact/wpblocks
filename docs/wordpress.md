@@ -153,7 +153,7 @@ Les anciennes classes restent reconnues pour les contenus existants (Avancé ›
 
 ## Blocs Vitrine (API Interactivity)
 
-Quatre besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
+Cinq besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
 
 | Bloc | Réglages | Côté visiteur |
 | --- | --- | --- |
@@ -165,11 +165,37 @@ Quatre besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vra
 
 Dans l'éditeur, le défilement est immobile et les deux prix restent visibles (le montant non prévisualisé est atténué) : tout reste modifiable sans bascule.
 
+## Coordonnées liées (Block Bindings)
+
+Téléphone, e-mail, adresse et horaires sont saisis **une seule fois**, dans Réglages › Général › « Coordonnées Vitrine » (option `vitrine_site_info`, exposée à l'API REST des réglages). Tous les blocs qui les affichent y sont reliés par l'API **Block Bindings** du cœur (source `vitrine/site-info`) : changer le numéro met à jour la composition Contact, les compositions synchronisées et le pied de page du thème, sans toucher aux pages.
+
+| Clé | Contenu | Usage typique |
+| --- | --- | --- |
+| `phone`, `email`, `address`, `hours` | Valeurs saisies | Texte d'un Paragraphe, d'un Titre ou d'un Bouton |
+| `phone_link` | `tel:` calculé depuis le numéro (indicatif +33 ajouté si le site est en français) | Lien d'un Bouton |
+| `email_link` | `mailto:` | Lien d'un Bouton |
+| `map_link` | Recherche OpenStreetMap de l'adresse | Lien d'un Bouton |
+
+- **Rendu** : le serveur remplace le contenu du bloc à chaque affichage ; les URL passent par `esc_url`, le texte par `esc_html`.
+- **Éditeur** : la valeur réelle s'affiche dans le canevas. Un administrateur peut la modifier directement dans le bloc lié ; la modification part avec « Enregistrer » (entité `root/site`). Les clés calculées (`*_link`) sont en lecture seule.
+- **Lier un bloc existant** : panneau « Attributs » du bloc (WordPress 6.9), choisir « Coordonnées Vitrine » puis la clé.
+
+## Compositions synchronisées
+
+À l'activation (puis à chaque nouvelle version de l'extension), deux compositions synchronisées sont créées dans Apparence › Éditeur › Compositions, catégorie « Vitrine ». Elles ne sont jamais écrasées : une composition déjà présente sous le même titre est laissée telle quelle.
+
+| Composition | Contenu | Champs remplaçables par page (pattern overrides) |
+| --- | --- | --- |
+| Vitrine · Appel à l'action (synchronisé) | Sur-titre, titre, texte, bouton principal, bouton « appeler » lié à `phone_link` | Sur-titre, Titre, Texte, Bouton principal |
+| Vitrine · Coordonnées (synchronisé) | Carte avec adresse, téléphone, e-mail, horaires et boutons liés | Aucun : tout vient des réglages |
+
+Modifier la composition elle-même change toutes les pages qui l'utilisent ; les champs remplaçables se personnalisent page par page sans désynchroniser le reste (bouton « Réinitialiser » pour revenir au texte d'origine).
+
 ## Validation du balisage
 
 Les compositions natives ne contiennent aucun HTML écrit à la main. `src/native.mjs` décrit des arbres de blocs ; `tools/serialize-native.mjs` les passe à `createBlock()` puis `serialize()` de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library` à l'étiquette npm `wp-6.9`) et écrit `src/native/*.html`. Le balisage est donc celui que l'éditeur produirait lui-même.
 
-Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 13 compositions natives, 4 pages, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 70 fichiers et 1 252 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
+Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 13 compositions natives, 4 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 72 fichiers et 1 294 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
 
 ```bash
 cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd .. && node build.mjs

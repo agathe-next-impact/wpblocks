@@ -20,8 +20,18 @@
 <p class="is-style-vx-eyebrow">Téléphone</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"fontSize":"lead"} -->
+<!-- wp:paragraph {"fontSize":"lead","metadata":{"name":"Téléphone","bindings":{"content":{"source":"vitrine/site-info","args":{"key":"phone"}}}}} -->
 <p class="has-lead-font-size">04 78 00 00 00</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|space-1"}},"layout":{"type":"flex","orientation":"vertical"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-vx-eyebrow"} -->
+<p class="is-style-vx-eyebrow">Courriel</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"fontSize":"lead","metadata":{"name":"Courriel","bindings":{"content":{"source":"vitrine/site-info","args":{"key":"email"}}}}} -->
+<p class="has-lead-font-size">bonjour@exemple.fr</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -30,7 +40,7 @@
 <p class="is-style-vx-eyebrow">Adresse</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"fontSize":"lead"} -->
+<!-- wp:paragraph {"fontSize":"lead","metadata":{"name":"Adresse","bindings":{"content":{"source":"vitrine/site-info","args":{"key":"address"}}}}} -->
 <p class="has-lead-font-size">12 rue des Tanneurs, 69002 Lyon</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
@@ -40,7 +50,7 @@
 <p class="is-style-vx-eyebrow">Horaires</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"fontSize":"lead"} -->
+<!-- wp:paragraph {"fontSize":"lead","metadata":{"name":"Horaires","bindings":{"content":{"source":"vitrine/site-info","args":{"key":"hours"}}}}} -->
 <p class="has-lead-font-size">du lundi au vendredi, 9h à 18h</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
@@ -59,11 +69,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-vx-arrow"} -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-vx-arrow","metadata":{"name":"Courriel","bindings":{"url":{"source":"vitrine/site-info","args":{"key":"email_link"}}}}} -->
 <div class="wp-block-button is-style-vx-arrow"><a class="wp-block-button__link wp-element-button" href="mailto:bonjour@exemple.fr">Envoyer un courriel</a></div>
 <!-- /wp:button -->
 
-<!-- wp:button {"className":"is-style-vx-ghost"} -->
+<!-- wp:button {"className":"is-style-vx-ghost","metadata":{"name":"Itinéraire","bindings":{"url":{"source":"vitrine/site-info","args":{"key":"map_link"}}}}} -->
 <div class="wp-block-button is-style-vx-ghost"><a class="wp-block-button__link wp-element-button" href="#">Itinéraire</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>

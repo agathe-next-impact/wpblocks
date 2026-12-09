@@ -21,6 +21,13 @@ const cls = (...c) => c.filter(Boolean).join(" ") || undefined;
 const fx = (vxMotion) => ({ vxMotion });
 const sp = (n) => `var:preset|spacing|space-${n}`;
 
+/* ---------- Liaisons de données (Block Bindings) ---------- */
+/** Lie un attribut à une coordonnée de l'entreprise (source vitrine/site-info, inc/bindings.php).
+ *  Le texte fourni reste la valeur de secours si l'extension est désactivée. */
+const bind = (map, name) => ({ metadata: { ...(name ? { name } : {}), bindings: Object.fromEntries(Object.entries(map).map(([attr, key]) => [attr, { source: "vitrine/site-info", args: { key } }])) } });
+/** Bloc substituable dans une composition synchronisée (Pattern Overrides). */
+const overridable = (name) => ({ metadata: { name, bindings: { __default: { source: "core/pattern-overrides" } } } });
+
 /* ---------- Briques ---------- */
 const P = (content, attrs = {}) => B("core/paragraph", { content, ...attrs });
 const H = (content, level = 2, attrs = {}) => B("core/heading", { content, level, ...attrs });
@@ -244,6 +251,14 @@ const cta = () => section("minimal", [
     btns([["Prendre rendez-vous", "arrow"], ["Appeler le 04 78 00 00 00", "ghost", "tel:+33478000000"]], { layout: { type: "flex", justifyContent: "center" } })),
 ]);
 
+/** Coordonnées liées aux réglages (Réglages › Général › Coordonnées Vitrine) : une seule saisie pour tout le site. */
+const siteInfo = (opts = {}) => stack([
+  ["Téléphone", "phone", "04 78 00 00 00"],
+  ["Courriel", "email", "bonjour@exemple.fr"],
+  ["Adresse", "address", "12 rue des Tanneurs, 69002 Lyon"],
+  ["Horaires", "hours", "du lundi au vendredi, 9h à 18h"],
+].map(([k, key, v]) => stack([P(k, { className: "is-style-vx-eyebrow" }), P(v, { fontSize: "lead", ...bind({ content: key }, k) })], 1)), 6, opts);
+
 const contact = () => section("minimal", [
   B("core/columns", { align: "wide", style: { spacing: { blockGap: { left: sp(16) } } } },
     B("core/column", { width: "45%" },
@@ -251,19 +266,44 @@ const contact = () => section("minimal", [
         eyebrow("Contact"),
         H("Parlons de <em>votre projet</em>", 2, { fontSize: "headline", ...fx({ split: true }) }),
         lead("Réponse sous 24 heures ouvrées. Pour une urgence, appelez directement."),
-        stack([
-          ["Téléphone", "04 78 00 00 00"],
-          ["Adresse", "12 rue des Tanneurs, 69002 Lyon"],
-          ["Horaires", "du lundi au vendredi, 9h à 18h"],
-        ].map(([k, v]) => stack([P(k, { className: "is-style-vx-eyebrow" }), P(v, { fontSize: "lead" })], 1)), 6, { motion: { reveal: "fade", delay: 200 }, style: { spacing: { margin: { top: sp(6) } } } }),
+        siteInfo({ motion: { reveal: "fade", delay: 200 }, style: { spacing: { margin: { top: sp(6) } } } }),
       ], 4)),
     B("core/column", { width: "55%" },
       card([
         H("Écrivez-nous", 3, { fontSize: "title" }),
         P("Remplacez ce paragraphe par le bloc de votre extension de formulaire (Contact Form 7, WPForms, Gravity Forms…). Les champs prennent automatiquement le style de la section.", { className: "is-style-vx-muted" }),
-        btns([["Envoyer un courriel", "arrow", "mailto:bonjour@exemple.fr"], ["Itinéraire", "ghost"]]),
+        B("core/buttons", {},
+          B("core/button", { text: "Envoyer un courriel", url: "mailto:bonjour@exemple.fr", className: "is-style-vx-arrow", ...bind({ url: "email_link" }, "Courriel") }),
+          B("core/button", { text: "Itinéraire", url: "#", className: "is-style-vx-ghost", ...bind({ url: "map_link" }, "Itinéraire") })),
       ], { motion: { reveal: "right" } }))),
 ]);
+
+/* ---------- Compositions synchronisées ---------- */
+// Créées comme « Mes compositions » (wp_block) à l'activation : modifier l'original met à jour
+// toutes les pages. Les blocs nommés et liés à core/pattern-overrides restent propres à chaque page.
+const ctaSynced = () => section("minimal", [
+  B("core/group", {
+    align: "wide", className: "is-style-vx-card-accent", ...fx({ reveal: "scale" }),
+    style: { spacing: { padding: { top: sp(16), bottom: sp(16), left: sp(8), right: sp(8) }, blockGap: sp(6) } },
+    layout: { type: "flex", orientation: "vertical", justifyContent: "center" },
+  },
+    P("Prêt à commencer ?", { className: "is-style-vx-eyebrow", align: "center", ...overridable("Sur-titre") }),
+    H("Un premier rendez-vous, <em>offert et sans engagement</em>", 2, { fontSize: "headline", textAlign: "center", ...fx({ split: true }), ...overridable("Titre") }),
+    P("Trente minutes en visio ou autour d'un café pour parler de votre projet.", { className: "is-style-vx-lead", align: "center", ...overridable("Texte") }),
+    B("core/buttons", { layout: { type: "flex", justifyContent: "center" } },
+      B("core/button", { text: "Prendre rendez-vous", url: "#contact", className: "is-style-vx-arrow", ...overridable("Bouton principal") }),
+      B("core/button", { text: "Appeler", url: "tel:+33478000000", className: "is-style-vx-ghost", ...bind({ url: "phone_link" }, "Téléphone") }))),
+]);
+const contactSynced = () => B("core/group", { className: "is-style-vx-card", style: { spacing: { blockGap: sp(6) } }, layout: { type: "flex", orientation: "vertical", justifyContent: "stretch" } },
+  H("Nous trouver", 3, { fontSize: "title" }),
+  siteInfo(),
+  B("core/buttons", {},
+    B("core/button", { text: "Appeler", url: "tel:+33478000000", className: "is-style-vx-arrow", ...bind({ url: "phone_link" }, "Appeler") }),
+    B("core/button", { text: "Itinéraire", url: "#", className: "is-style-vx-ghost", ...bind({ url: "map_link" }, "Itinéraire") })));
+export const syncedPatterns = [
+  { slug: "synced-cta", title: "Vitrine · Appel à l'action (synchronisé)", description: "Mise en forme commune à tout le site ; sur-titre, titre, texte et bouton principal modifiables page par page.", tree: ctaSynced() },
+  { slug: "synced-contact", title: "Vitrine · Coordonnées (synchronisé)", description: "Carte de coordonnées liée aux réglages du site : téléphone, courriel, adresse, horaires.", tree: contactSynced() },
+];
 
 /* ---------- Catalogue ---------- */
 const S = (slug, title, description, tree) => ({ slug, title, description, style: "minimal", tree });

@@ -155,4 +155,53 @@
 		};
 	}, 'withVitrineMotionMark' );
 	addFilter( 'editor.BlockListBlock', 'vitrine/motion-mark', withMark );
+	/* 4. Liaisons de données : source « vitrine/site-info » (coordonnées de l'entreprise).
+	   Lecture : réglage vitrine_site_info de l'entité « site » (valeurs en cours de modification),
+	   ou valeurs imprimées par PHP pour les rôles qui ne lisent pas les réglages.
+	   Écriture : editEntityRecord, enregistrée avec la page (fenêtre « Enregistrer » multi-entités). */
+	var info = window.vitrineSiteInfo || { values: {}, fields: {}, derived: {} };
+	var coreStore = wp.coreData && wp.coreData.store;
+	function siteValues( select ) {
+		var rec = coreStore && select( coreStore ).getEditedEntityRecord( 'root', 'site' );
+		return Object.assign( {}, info.values, rec && rec.vitrine_site_info ? rec.vitrine_site_info : {} );
+	}
+	function derive( v, key ) {
+		if ( key === 'phone_link' ) { var d = String( v.phone || '' ).replace( /[^\d+]/g, '' ); if ( d.charAt( 0 ) === '0' && /^fr/i.test( document.documentElement.lang || '' ) ) d = '+33' + d.slice( 1 ); return d ? 'tel:' + d : ''; }
+		if ( key === 'email_link' ) return v.email ? 'mailto:' + v.email : '';
+		if ( key === 'map_link' ) return v.address ? 'https://www.openstreetmap.org/search?query=' + encodeURIComponent( v.address ) : '';
+		return v[ key ];
+	}
+	if ( wp.blocks.registerBlockBindingsSource ) {
+		wp.blocks.registerBlockBindingsSource( {
+			name: 'vitrine/site-info',
+			label: __( 'Coordonnées Vitrine', 'vitrine-blocks' ),
+			getValues: function ( o ) {
+				var v = siteValues( o.select ), out = {};
+				Object.keys( o.bindings ).forEach( function ( attr ) {
+					var key = o.bindings[ attr ].args && o.bindings[ attr ].args.key;
+					var val = key in info.derived ? derive( v, key ) : v[ key ];
+					out[ attr ] = val === undefined || val === null ? key : val;
+				} );
+				return out;
+			},
+			setValues: function ( o ) {
+				var v = siteValues( o.select ), next = {};
+				Object.keys( info.fields ).forEach( function ( k ) { next[ k ] = v[ k ] || ''; } );
+				Object.keys( o.bindings ).forEach( function ( attr ) {
+					var key = o.bindings[ attr ].args && o.bindings[ attr ].args.key;
+					if ( key in info.fields ) next[ key ] = wp.richText ? String( o.bindings[ attr ].newValue ).replace( /<[^>]+>/g, '' ) : o.bindings[ attr ].newValue;
+				} );
+				o.dispatch( coreStore ).editEntityRecord( 'root', 'site', undefined, { vitrine_site_info: next } );
+			},
+			canUserEditValue: function ( o ) {
+				var key = o.args && o.args.key;
+				if ( ! ( key in info.fields ) ) return false; // liens dérivés : lecture seule
+				return !! ( coreStore && o.select( coreStore ).canUser( 'update', { kind: 'root', name: 'site' } ) );
+			},
+			getFieldsList: function () {
+				return Object.keys( info.fields ).map( function ( k ) { return { label: info.fields[ k ], type: 'string', args: { key: k } }; } )
+					.concat( Object.keys( info.derived ).map( function ( k ) { return { label: info.derived[ k ], type: 'string', args: { key: k } }; } ) );
+			},
+		} );
+	}
 } )( window.wp );
