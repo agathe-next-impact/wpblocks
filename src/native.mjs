@@ -343,7 +343,7 @@ const S = (slug, title, description, tree) => ({ slug, title, description, style
 export const nativePatterns = [
   S("native-hero", "Héros éditable", "Deux colonnes : sur-titre, grand titre découpé en mots, accroche, boutons Flèche et Contour, et un bloc Couverture prêt à recevoir une photo.", hero()),
   S("native-hero-cover", "Héros plein écran (Couverture)", "Bloc Couverture pleine largeur, 88 % de la hauteur d'écran, voile dégradé réglable : déposez une photo ou une vidéo de fond.", heroCover()),
-  S("native-services", "Services éditables", "En-tête puis cartes de service dans une grille native qui passe de 3 à 1 colonne selon la largeur. Cartes verrouillées en contenu seul.", services()),
+  S("native-services", "Services éditables", "En-tête puis cartes de service dans une grille native qui passe de 3 à 1 colonne selon la largeur. Textes modifiables, structure verrouillée.", services()),
   S("native-stats", "Chiffres clés", "Quatre blocs « Compteur animé » : valeur, décimales, préfixe et suffixe dans les réglages du bloc.", stats()),
   S("native-testimonials", "Témoignages éditables", "Citations clients (style « Témoignage ») dans des cartes, en grille native.", testimonials()),
   S("native-pricing", "Tarifs mensuel ou annuel", "Bloc « Tarifs » avec interrupteur et blocs « Prix » : les montants changent sans recharger la page. Formule mise en avant en « Carte accent ».", pricing()),
@@ -367,5 +367,5 @@ export const pagePatterns = [
   page("page-accueil-image", "Page d'accueil avec photo", "Héros plein écran en Couverture, grille bento, méthode en récit au défilement, témoignages, FAQ et appel à l'action.", [heroCover(), bento(), story(), testimonials(), faq(), cta()]),
   page("page-tarifs", "Page tarifs", "Formules avec bascule mensuel ou annuel, questions fréquentes et appel à l'action.", [pricing(), faq(), cta()]),
   page("page-realisations", "Page réalisations", "Galerie filtrable des projets, témoignages et appel à l'action.", [gallery(), testimonials(), cta()]),
-  page("page-contact", "Page contact", "Coordonnées, carte d'action et questions fréquentes.", [contact(), faq()]),
+  page("page-contact", "Page contact", "Coordonnées liées, formulaire de contact et questions fréquentes.", [contact(), faq()]),
 ];

@@ -375,7 +375,7 @@
     "slug": "vitrine/native-services",
     "file": "native-services.html",
     "title": "Services éditables",
-    "description": "En-tête puis cartes de service dans une grille native qui passe de 3 à 1 colonne selon la largeur. Cartes verrouillées en contenu seul.",
+    "description": "En-tête puis cartes de service dans une grille native qui passe de 3 à 1 colonne selon la largeur. Textes modifiables, structure verrouillée.",
     "categories": [
       "vitrine",
       "vitrine-natifs"
@@ -591,7 +591,7 @@
     "slug": "vitrine/page-contact",
     "file": "page-contact.html",
     "title": "Page contact",
-    "description": "Coordonnées, carte d'action et questions fréquentes.",
+    "description": "Coordonnées liées, formulaire de contact et questions fréquentes.",
     "categories": [
       "vitrine",
       "vitrine-pages"
