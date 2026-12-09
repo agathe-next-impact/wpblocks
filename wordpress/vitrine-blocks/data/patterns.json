@@ -708,6 +708,24 @@
     ]
   },
   {
+    "slug": "vitrine/page-etude-de-cas",
+    "file": "page-etude-de-cas.html",
+    "title": "Page étude de cas",
+    "description": "Fiche du projet (client, surface, durée, budget, métiers) et photo, contexte et contraintes, démarche en frise chronologique, résultats en compteurs, avant / après et témoignage, appel à l'action.",
+    "categories": [
+      "vitrine",
+      "vitrine-pages"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280,
+    "blockTypes": [
+      "core/post-content"
+    ],
+    "postTypes": [
+      "page"
+    ]
+  },
+  {
     "slug": "vitrine/page-contact",
     "file": "page-contact.html",
     "title": "Page contact",

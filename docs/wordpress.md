@@ -126,7 +126,19 @@ Structure d'une section native :
 
 Pour changer de style : sélectionner la section, panneau Styles, choisir « Vitrine · Swiss », « Vitrine · Sombre »… Cartes, boutons, chiffres et accordéon suivent.
 
-**Pages complètes (5)** : « Page d'accueil », « Page d'accueil avec photo », « Page tarifs », « Page réalisations », « Page contact ». Elles s'affichent dans la fenêtre « Choisir une composition » à la création d'une page (`blockTypes: core/post-content`, `postTypes: page`) et dans la catégorie « Vitrine · Pages complètes ». À utiliser avec le gabarit « Page vitrine ».
+**Pages complètes (6)** : « Page d'accueil », « Page d'accueil avec photo », « Page tarifs », « Page réalisations », « Page contact », « Page étude de cas ». Elles s'affichent dans la fenêtre « Choisir une composition » à la création d'une page (`blockTypes: core/post-content`, `postTypes: page`) et dans la catégorie « Vitrine · Pages complètes ». À utiliser avec le gabarit « Page vitrine ».
+
+**Page étude de cas** : récit d'un projet en trois temps numérotés, sans bloc nouveau.
+
+| Section | Contenu | Blocs |
+| --- | --- | --- |
+| En-tête | Sur-titre, titre H1, accroche, fiche du projet (client, surface, durée, budget, métiers) en grille, grande photo | Groupe, grille native (deux colonnes sur mobile), Couverture |
+| 01 Le contexte | Besoin, diagnostic, contraintes | Colonnes, liste « Coches » |
+| 02 Notre démarche | Étapes datées du chantier | **Frise chronologique** (quatre étapes) |
+| 03 Les résultats | Trois chiffres mesurés, comparaison, avis du client | **Compteur animé**, **Avant / après**, citation « Témoignage » dans une carte |
+| Appel à l'action | Prise de contact | Section « Appel à l'action » |
+
+Les chiffres doivent être vérifiables (DPE, planning, facture) : un résultat chiffré sans source affaiblit la page plus qu'il ne la renforce. Pour plusieurs études, créer une page par projet ; la page « Réalisations » peut y renvoyer depuis la galerie.
 
 | Élément | Comment le modifier |
 | --- | --- |
@@ -144,7 +156,7 @@ Pour changer de style : sélectionner la section, panneau Styles, choisir « Vit
 
 ### Structure verrouillée
 
-Chaque composition livrée (24 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
+Chaque composition livrée (24 natives, 6 pages, 2 synchronisées, 29 HTML) a une structure fixe :
 
 | Possible | Impossible |
 | --- | --- |
@@ -265,7 +277,7 @@ Vérifié dans WordPress 6.9.4 avec un visiteur sur le fuseau de New York et le 
 
 Les compositions natives ne contiennent aucun HTML écrit à la main. `src/native.mjs` décrit des arbres de blocs ; `tools/serialize-native.mjs` les passe à `createBlock()` puis `serialize()` de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library` à l'étiquette npm `wp-6.9`) et écrit `src/native/*.html`. Le balisage est donc celui que l'éditeur produirait lui-même.
 
-Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 24 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 96 fichiers et 2 228 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
+Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 24 compositions natives, 6 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 98 fichiers et 2 388 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
 
 ```bash
 cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd .. && node build.mjs

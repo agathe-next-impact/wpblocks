@@ -318,6 +318,72 @@ const trust = () => B("core/group", {
   ]),
 ]);
 
+/* Étude de cas : composition de page (Contexte, Démarche, Résultats) qui réutilise la frise,
+   les compteurs et l'avant / après. Aucun bloc nouveau. */
+const fact = (label, value) => stack([
+  P(label, { className: "is-style-vx-muted", fontSize: "caption" }),
+  P(value, { style: { typography: { fontWeight: "600" } } }),
+], 1, { style: { border: { top: { width: "1px", style: "solid", color: "var(--v-line, #e3e3e0)" } }, spacing: { padding: { top: sp(4) } } } });
+const caseHero = () => section("minimal", [
+  stack([
+    eyebrow("Étude de cas · Rénovation complète"),
+    H("Une maison de ville de 1930 <em>rendue à la lumière</em>", 1, { fontSize: "display", ...fx({ split: true }) }),
+    lead("Deux étages sombres et cloisonnés, une isolation inexistante : quatorze semaines pour en faire une maison ouverte, économe et livrée à la date prévue."),
+  ], 6, { align: "wide" }),
+  grid("9rem", [
+    fact("Client", "Particuliers, Lyon 4e"),
+    fact("Surface", "140 m² sur deux niveaux"),
+    fact("Durée", "14 semaines"),
+    fact("Budget", "185 000 € TTC"),
+    fact("Métiers", "Maçonnerie, isolation, électricité, menuiserie"),
+  ]),
+  B("core/cover", { align: "wide", dimRatio: 0, minHeight: 520, isDark: false, className: "is-style-vx-frame", ...fx({ reveal: "mask" }), layout: { type: "constrained" } },
+    P("", { placeholder: "Photo principale du projet terminé" })),
+]);
+const caseContext = () => section("minimal", [
+  B("core/columns", { align: "wide", style: { spacing: { blockGap: { left: sp(16) } } } },
+    B("core/column", { width: "38%" },
+      stack([
+        P("01", { fontFamily: "mono", fontSize: "caption", className: "is-style-vx-muted" }),
+        H("Le contexte", 2, { fontSize: "headline", ...fx({ split: true }) }),
+      ], 3)),
+    B("core/column", { width: "62%" },
+      stack([
+        lead("Les propriétaires voulaient une pièce de vie ouverte sur le jardin, sans perdre le caractère de la maison : parquet d'origine, cheminée, moulures."),
+        P("Le diagnostic a révélé une charpente saine mais aucune isolation, une installation électrique hors normes et un mur porteur au milieu du rez-de-chaussée. Les propriétaires vivaient sur place jusqu'au début du chantier et voulaient emménager avant la rentrée."),
+        H("Les contraintes", 3, { fontSize: "title" }),
+        B("core/list", { className: "is-style-vx-checks" }, ["Conserver parquet, cheminée et moulures", "Ouvrir un mur porteur sans toucher aux étages", "Livrer avant le 1er septembre"].map((t) => B("core/list-item", { content: t }))),
+      ], 6, { motion: { reveal: "fade" } }))),
+]);
+const caseApproach = () => section("minimal", [
+  stack([
+    P("02", { fontFamily: "mono", fontSize: "caption", className: "is-style-vx-muted" }),
+    H("Notre démarche", 2, { fontSize: "headline", ...fx({ split: true }) }),
+    lead("Un seul interlocuteur, un planning partagé chaque vendredi, et les travaux bruyants regroupés sur les quatre premières semaines."),
+  ], 4, { align: "wide" }),
+  B("vitrine/timeline", { align: "wide" },
+    milestone("Semaines 1 et 2", "Diagnostic et plans", "Relevé complet, étude de structure pour le mur porteur, choix des matériaux avec les propriétaires."),
+    milestone("Semaines 3 à 6", "Gros œuvre", "Ouverture du mur avec poutre acier, reprise des sols, création de la baie vitrée sur le jardin."),
+    milestone("Semaines 7 à 11", "Isolation et réseaux", "Isolation intérieure en fibre de bois, électricité refaite, ventilation double flux."),
+    milestone("Semaines 12 à 14", "Finitions et réception", "Peintures, parquet restauré, cuisine posée. Réception sans réserve le 28 août.")),
+]);
+const caseResults = () => section("minimal", [
+  stack([
+    P("03", { fontFamily: "mono", fontSize: "caption", className: "is-style-vx-muted" }),
+    H("Les résultats", 2, { fontSize: "headline", ...fx({ split: true }) }),
+  ], 3, { align: "wide" }),
+  grid("18rem", [
+    [62, "", " %", "de consommation de chauffage en moins, d'après le nouveau DPE"],
+    [14, "", " sem.", "de chantier, livré à la date prévue"],
+    [1, "", "", "seul interlocuteur pour quatre corps de métier"],
+  ].map(([value, prefix, suffix, label]) => B("vitrine/counter", {
+    value, decimals: 0, prefix, suffix, label,
+    style: { border: { top: { width: "1px", style: "solid", color: "var(--v-line, #e3e3e0)" } }, spacing: { padding: { top: sp(6) } } },
+  }))),
+  B("vitrine/before-after", { align: "wide", ratio: "16/9", position: 50, beforeAlt: "", afterAlt: "", ...fx({ reveal: "fade" }) }),
+  card([B("core/quote", { className: "is-style-vx-testimonial", citation: "Les propriétaires, septembre 2026" }, P("Nous avions peur de perdre l'âme de la maison. Elle est toujours là, avec la lumière en plus, et nous avons emménagé à la date prévue."))], { motion: { reveal: "fade" } }),
+]);
+
 /* Liste à aperçu : services en grandes lignes, photo qui suit le curseur au survol */
 const hoverItem = (title, meta) => B("vitrine/hover-item", { title, meta, url: "#" });
 const hoverList = () => section("minimal", [
@@ -506,5 +572,6 @@ export const pagePatterns = [
   page("page-accueil-image", "Page d'accueil avec photo", "Héros plein écran en Couverture, grille bento, méthode en récit au défilement, témoignages, FAQ et appel à l'action.", [heroCover(), bento(), story(), testimonials(), faq(), cta()]),
   page("page-tarifs", "Page tarifs", "Formules avec bascule mensuel ou annuel, carte des prestations, simulateur de devis, questions fréquentes et appel à l'action.", [pricing(), priceList(), estimate(), faq(), cta()]),
   page("page-realisations", "Page réalisations", "Galerie filtrable des projets, avant / après, témoignages et appel à l'action.", [gallery(), beforeAfter(), testimonials(), cta()]),
+  page("page-etude-de-cas", "Page étude de cas", "Fiche du projet (client, surface, durée, budget, métiers) et photo, contexte et contraintes, démarche en frise chronologique, résultats en compteurs, avant / après et témoignage, appel à l'action.", [caseHero(), caseContext(), caseApproach(), caseResults(), cta()]),
   page("page-contact", "Page contact", "Coordonnées liées, formulaire de contact, accès avec carte et questions fréquentes.", [contact(), access(), faq()]),
 ];
