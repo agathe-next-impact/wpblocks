@@ -1,0 +1,70 @@
+/* Onglets : barre d'onglets au-dessus des panneaux ; en-têtes d'accordéon sous la largeur choisie. */
+.wp-block-vitrine-tabs { width: 100%; container-type: inline-size; --vx-tab-gap: .25rem; }
+.wp-block-vitrine-tabs__list { display: flex; gap: var(--vx-tab-gap); overflow-x: auto; scrollbar-width: none; margin-bottom: var(--wp--preset--spacing--space-8, 2rem); }
+.wp-block-vitrine-tabs__list::-webkit-scrollbar { display: none; }
+.wp-block-vitrine-tabs.is-justify-center > .wp-block-vitrine-tabs__list { justify-content: center; }
+.wp-block-vitrine-tabs.is-justify-stretch > .wp-block-vitrine-tabs__list > * { flex: 1 1 0; }
+.wp-block-vitrine-tabs__tab { flex: none; appearance: none; border: 0; background: none; font: inherit; color: var(--v-muted, #666); cursor: pointer; padding: .75rem 1.1rem; font-weight: 500; white-space: nowrap; transition: color .2s, background-color .2s, box-shadow .2s; }
+.wp-block-vitrine-tabs__tab:hover { color: var(--v-ink, #141414); }
+.wp-block-vitrine-tabs__tab[aria-selected="true"] { color: var(--v-ink, #141414); }
+.wp-block-vitrine-tabs__tab:focus-visible, .wp-block-vitrine-tab__toggle:focus-visible, .wp-block-vitrine-tab__panel:focus-visible { outline: 3px solid var(--v-accent, #2f45d6); outline-offset: 2px; }
+
+/* Style « Soulignés » (par défaut) */
+.wp-block-vitrine-tabs:not(.is-style-vx-pills) > .wp-block-vitrine-tabs__list { box-shadow: inset 0 -1px 0 var(--v-line, rgb(0 0 0 / .14)); --vx-tab-gap: 0; }
+.wp-block-vitrine-tabs:not(.is-style-vx-pills) .wp-block-vitrine-tabs__tab[aria-selected="true"] { box-shadow: inset 0 -2px 0 currentColor; }
+/* Style « Pastilles » */
+.wp-block-vitrine-tabs.is-style-vx-pills > .wp-block-vitrine-tabs__list { padding: .3rem; border-radius: 999px; background: var(--v-soft, rgb(0 0 0 / .05)); width: fit-content; max-width: 100%; }
+.wp-block-vitrine-tabs.is-style-vx-pills.is-justify-center > .wp-block-vitrine-tabs__list { margin-inline: auto; }
+.wp-block-vitrine-tabs.is-style-vx-pills.is-justify-stretch > .wp-block-vitrine-tabs__list { width: auto; }
+.wp-block-vitrine-tabs.is-style-vx-pills .wp-block-vitrine-tabs__tab { border-radius: 999px; padding: .6rem 1.1rem; }
+.wp-block-vitrine-tabs.is-style-vx-pills .wp-block-vitrine-tabs__tab[aria-selected="true"] { background: var(--v-bg, #fff); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+
+/* Panneaux */
+.wp-block-vitrine-tab { margin: 0; }
+.wp-block-vitrine-tab__panel[hidden] { display: none; }
+.wp-block-vitrine-tab__panel > :first-child { margin-top: 0; }
+.wp-block-vitrine-tab__panel > :last-child { margin-bottom: 0; }
+.wp-block-vitrine-tabs.is-ready > .wp-block-vitrine-tabs__panels > .wp-block-vitrine-tab > .wp-block-vitrine-tab__panel:not([hidden]) { animation: vx-tab-in .35s cubic-bezier(.2, .7, .2, 1); }
+@keyframes vx-tab-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .wp-block-vitrine-tabs .wp-block-vitrine-tab__panel { animation: none !important; } }
+
+/* En-têtes d'accordéon : masqués en mode onglets */
+.wp-block-vitrine-tab__heading { display: none; margin: 0; font-size: inherit; }
+.wp-block-vitrine-tab__toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; appearance: none; border: 0; background: none; font: inherit; font-weight: 600; font-size: 1.05rem; color: inherit; text-align: left; cursor: pointer; padding: 1.1rem 0; }
+.wp-block-vitrine-tab__toggle::after { content: ""; flex: none; width: .55rem; height: .55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-25%) rotate(45deg); transition: transform .25s; }
+.wp-block-vitrine-tab__toggle[aria-expanded="true"]::after { transform: translateY(25%) rotate(-135deg); }
+
+/* Avant l'activation du script : seul le premier panneau ; sans script : tout est visible avec ses titres. */
+@media (scripting: enabled) {
+	.wp-block-vitrine-tabs:not(.is-ready) > .wp-block-vitrine-tabs__panels > .wp-block-vitrine-tab:not(:first-child) > .wp-block-vitrine-tab__panel { display: none; }
+}
+@media (scripting: none) {
+	.wp-block-vitrine-tabs__list { display: none; }
+	.wp-block-vitrine-tab__heading { display: block; }
+	.wp-block-vitrine-tab__toggle { cursor: default; padding-bottom: .5rem; }
+	.wp-block-vitrine-tab__toggle::after { display: none; }
+	.wp-block-vitrine-tab + .wp-block-vitrine-tab { margin-top: 2rem; }
+}
+
+/* Mode accordéon : sous la largeur choisie (requête de conteneur, sans attendre le script). */
+@container (max-width: 479.98px) {
+	.wp-block-vitrine-tabs.is-collapse-480 > .wp-block-vitrine-tabs__list { display: none; }
+	.wp-block-vitrine-tabs.is-collapse-480 > .wp-block-vitrine-tabs__panels > .wp-block-vitrine-tab { border-bottom: 1px solid var(--v-line, rgb(0 0 0 / .14)); }
+	.wp-block-vitrine-tabs.is-collapse-480 > .wp-block-vitrine-tabs__panels > .wp-block-vitrine-tab:first-child { border-top: 1px solid var(--v-line, rgb(0 0 0 / .14)); }
+	.wp-block-vitrine-tabs.is-collapse-480 > .wp-block-vitrine-tabs__panels > .wp-block-vitrine-tab > .wp-block-vitrine-tab__heading { display: block; }
+	.wp-block-vitrine-tabs.is-collapse-480 > .wp-block-vitrine-tabs__panels > .wp-block-vitrine-tab > .wp-block-vitrine-tab__panel { padding-bottom: 1.25rem; }
+}
+@container (max-width: 599.98px) {
+	.wp-block-vitrine-tabs.is-collapse-600 > .wp-block-vitrine-tabs__list { display: none; }
+	.wp-block-vitrine-tabs.is-collapse-600 > .wp-block-vitrine-tabs__panels > .wp-block-vitrine-tab { border-bottom: 1px solid var(--v-line, rgb(0 0 0 / .14)); }
+	.wp-block-vitrine-tabs.is-collapse-600 > .wp-block-vitrine-tabs__panels > .wp-block-vitrine-tab:first-child { border-top: 1px solid var(--v-line, rgb(0 0 0 / .14)); }
+	.wp-block-vitrine-tabs.is-collapse-600 > .wp-block-vitrine-tabs__panels > .wp-block-vitrine-tab > .wp-block-vitrine-tab__heading { display: block; }
+	.wp-block-vitrine-tabs.is-collapse-600 > .wp-block-vitrine-tabs__panels > .wp-block-vitrine-tab > .wp-block-vitrine-tab__panel { padding-bottom: 1.25rem; }
+}
+@container (max-width: 781.98px) {
+	.wp-block-vitrine-tabs.is-collapse-782 > .wp-block-vitrine-tabs__list { display: none; }
+	.wp-block-vitrine-tabs.is-collapse-782 > .wp-block-vitrine-tabs__panels > .wp-block-vitrine-tab { border-bottom: 1px solid var(--v-line, rgb(0 0 0 / .14)); }
+	.wp-block-vitrine-tabs.is-collapse-782 > .wp-block-vitrine-tabs__panels > .wp-block-vitrine-tab:first-child { border-top: 1px solid var(--v-line, rgb(0 0 0 / .14)); }
+	.wp-block-vitrine-tabs.is-collapse-782 > .wp-block-vitrine-tabs__panels > .wp-block-vitrine-tab > .wp-block-vitrine-tab__heading { display: block; }
+	.wp-block-vitrine-tabs.is-collapse-782 > .wp-block-vitrine-tabs__panels > .wp-block-vitrine-tab > .wp-block-vitrine-tab__panel { padding-bottom: 1.25rem; }
+}

@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/tabs",
+	"title": "Onglets",
+	"category": "vitrine",
+	"icon": "index-card",
+	"description": "Contenus rangés dans des onglets accessibles (clavier, lecteurs d'écran), repliés en accordéon sur petit écran. Chaque onglet accepte tous les blocs.",
+	"keywords": [ "onglets", "tabs", "accordéon", "sections", "panneaux" ],
+	"textdomain": "vitrine-blocks",
+	"allowedBlocks": [ "vitrine/tab" ],
+	"attributes": {
+		"label": { "type": "string", "default": "", "role": "content" },
+		"collapseBelow": { "type": "number", "enum": [ 0, 480, 600, 782 ], "default": 600 },
+		"justify": { "type": "string", "enum": [ "start", "center", "stretch" ], "default": "start" }
+	},
+	"styles": [
+		{ "name": "vx-underline", "label": "Soulignés", "isDefault": true },
+		{ "name": "vx-pills", "label": "Pastilles" }
+	],
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"interactivity": true,
+		"color": { "text": true, "background": true },
+		"spacing": { "padding": true, "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

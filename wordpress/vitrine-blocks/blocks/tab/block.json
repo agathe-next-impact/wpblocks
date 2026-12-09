@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/tab",
+	"title": "Onglet",
+	"category": "vitrine",
+	"icon": "excerpt-view",
+	"description": "Un onglet du bloc Onglets : son titre se modifie dans la barre d'onglets, son contenu accepte tous les blocs. Une ancre (Avancé) permet d'ouvrir l'onglet par un lien.",
+	"textdomain": "vitrine-blocks",
+	"parent": [ "vitrine/tabs" ],
+	"attributes": {
+		"label": { "type": "string", "default": "", "role": "content" }
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"anchor": true,
+		"interactivity": true,
+		"spacing": { "padding": true, "blockGap": true }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

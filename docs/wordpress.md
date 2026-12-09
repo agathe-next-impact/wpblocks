@@ -86,7 +86,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 
 **Compositions HTML (29)** : le contenu est un bloc « HTML personnalisé » ; textes, liens et images se modifient dans le code du bloc. Pour une photo, remplacez `<div class="vx-media" …></div>` par `<div class="vx-media"><img src="…" alt="…"></div>`.
 
-**Compositions natives (17)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
+**Compositions natives (18)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
 
 | Besoin | Outil WordPress utilisé |
 | --- | --- |
@@ -95,6 +95,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 | Bento | Même grille ; chaque tuile règle sa **largeur** et sa **hauteur** en colonnes et rangées (Réglages › Disposition). WordPress replie les tuiles larges sur petit écran. |
 | Galerie filtrable | Bloc **Galerie filtrable** : grille native, un bloc « Élément de galerie » par projet, catégories saisies sur chaque élément ; les boutons de filtre se créent seuls |
 | Avant / après | Bloc **Avant / après** : un grand comparateur en 16:9, puis deux chantiers en cartes (format 4:3) dans une grille de 2 colonnes |
+| Prestations en onglets | En-tête puis bloc **Onglets** en largeur « large » : dans chaque onglet, colonnes avec titre, texte, liste cochée, bouton et Couverture pour la photo |
 | Simulateur de devis | En-tête puis bloc **Simulateur de devis** en largeur « large » : questions à gauche, estimation collante à droite (barre de prix collée en bas de l'écran sur mobile) |
 | Accès | Colonnes : adresse liée, bloc **Horaires d'ouverture**, boutons Appeler et Écrire liés, et bloc **Carte** (4:3) à droite |
 | Récit au défilement | Groupe en **Position › Collante** dans la colonne gauche, étapes animées à droite |
@@ -127,6 +128,7 @@ Pour changer de style : sélectionner la section, panneau Styles, choisir « Vit
 | Tarifs | Bloc « Tarifs mensuel ou annuel » : libellés dans ses réglages ; montants dans chaque bloc « Prix ». Formule mise en avant : style « Carte accent ». |
 | Galerie filtrable | Sélectionner un élément › réglages › **Catégories**, séparées par des virgules (« Maisons, Rénovation »). Le nombre de projets d'une composition est fixe ; pour une galerie dont on choisit le nombre d'éléments, insérer le bloc « Galerie filtrable » seul (outil d'insertion › Vitrine). Dans l'éditeur, chaque élément affiche ses catégories en pastille et cliquer un filtre atténue les autres éléments. |
 | Avant / après | Sélectionner le bloc : deux zones « Photo avant » et « Photo après » (import, médiathèque ou glisser-déposer), puis « Remplacer » dans la barre d'outils. Glisser la poignée dans l'éditeur règle sa position initiale. Format, étiquettes, textes alternatifs et option « Suivre la souris » dans les réglages. |
+| Onglets | Cliquer un titre d'onglet pour l'afficher et le renommer sur place ; sélectionner un bloc dans la vue en liste affiche son onglet. Accordéon sur petit écran, alignement et nom de la barre dans les réglages des Onglets ; style « Soulignés » ou « Pastilles » dans le panneau Styles. Le nombre d'onglets d'une composition est fixe ; inséré seul, le bloc « Onglets » propose un bouton « + » pour en ajouter. |
 | Simulateur de devis | Sélectionner une question : texte de la question dans le canevas ; type de réponse, aide, réponses et leurs prix minimum et maximum (ajouter, monter, descendre, supprimer) dans les réglages. Sélectionner le simulateur : forfait, arrondi, devise, mention HT ou TTC, titre, bouton et mention. L'estimation de l'éditeur se recalcule à chaque changement. Le nombre de questions d'une composition est fixe ; pour en choisir le nombre, insérer le bloc « Simulateur de devis » seul. |
 | Carte | Sélectionner le bloc : l'adresse affichée et le repère viennent des Coordonnées Vitrine. Pour une autre adresse, la saisir puis « Localiser l'adresse » ; latitude et longitude se corrigent à la main. Zoom, format, texte du bouton et « Se souvenir du choix » dans les réglages. |
 | FAQ | Questions et réponses modifiables ; leur nombre est fixé par la composition. « Ouvert par défaut » dans les réglages de l'élément ; « Fermeture automatique » sur l'Accordéon. |
@@ -134,7 +136,7 @@ Pour changer de style : sélectionner la section, panneau Styles, choisir « Vit
 
 ### Structure verrouillée
 
-Chaque composition livrée (17 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
+Chaque composition livrée (18 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
 
 | Possible | Impossible |
 | --- | --- |
@@ -180,7 +182,7 @@ Les anciennes classes restent reconnues pour les contenus existants (Avancé ›
 
 ## Blocs Vitrine (API Interactivity)
 
-Onze besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
+Douze besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
 
 | Bloc | Réglages | Côté visiteur |
 | --- | --- | --- |
@@ -191,6 +193,7 @@ Onze besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais
 | **Galerie filtrable** `vitrine/gallery` et **Élément de galerie** `vitrine/gallery-item` | Grille native (largeur minimale des colonnes, espacement) ; libellé du bouton « tout », nom accessible des filtres, nombre d'éléments par filtre ; catégories sur chaque élément ; l'élément accepte n'importe quels blocs | Boutons de filtre créés depuis les catégories, dans l'ordre d'apparition (`aria-pressed`, groupe nommé). Les éléments hors filtre reçoivent l'attribut `hidden`, les autres réapparaissent avec un fondu court. Nombre de résultats annoncé (`aria-live`). Sans JavaScript, tout reste visible et les boutons sont masqués. L'état initial est calculé aussi par le serveur (état dérivé PHP de l'API Interactivity). |
 | **Formulaire de contact** `vitrine/contact-form` et **Champ** `vitrine/form-field` | Voir « Formulaire de contact » ci-dessous | Envoi sans rechargement, validation accessible, message enregistré dans « Messages » |
 | **Avant / après** `vitrine/before-after` | Photos avant et après (médiathèque : `srcset` et `sizes` générés), textes alternatifs, étiquettes (vides pour les masquer), format 16:9, 3:2, 4:3, 1:1 ou 4:5, position initiale, « Suivre la souris », nom accessible du curseur | La photo « avant » est découpée en CSS (`clip-path`) au-dessus de la photo « après ». La poignée est un vrai curseur `<input type="range">` transparent posé sur l'image : glisser à la souris ou au doigt, flèches, Origine et Fin au clavier, valeur annoncée (« Avant 35 %, Après 65 % »). Le défilement vertical de la page reste possible au doigt. Sans JavaScript, la comparaison reste figée à la position initiale. |
+| **Onglets** `vitrine/tabs` et **Onglet** `vitrine/tab` | Voir « Onglets » ci-dessous | Barre d'onglets accessible, accordéon sous la largeur choisie, ouverture par lien |
 | **Simulateur de devis** `vitrine/estimate` et **Question du simulateur** `vitrine/estimate-question` | Voir « Simulateur de devis » ci-dessous | Fourchette recalculée à chaque choix, détail transmis au formulaire de contact |
 | **Carte (chargée au clic)** `vitrine/map` | Adresse (vide : celle des Coordonnées Vitrine), latitude et longitude, zoom 10 à 19, format 16:9, 3:2, 4:3 ou 1:1 (carré sur mobile), texte du bouton, « Se souvenir du choix » | Voir « Carte chargée au clic » ci-dessous |
 | **Horaires d'ouverture** `vitrine/hours` | Statut, semaine, regroupement des jours identiques, fermetures à venir, données structurées ; couleurs, taille du texte, marges. Les horaires eux-mêmes : voir « Horaires d'ouverture » ci-dessous | Statut « Ouvert, ferme à 12 h 30 », « Ferme bientôt » (30 dernières minutes), « Fermé, ouvre lundi à 9 h » ou « Fermeture exceptionnelle, réouverture… » avec son motif ; ligne du jour en gras. |
@@ -249,11 +252,33 @@ Vérifié dans WordPress 6.9.4 avec un visiteur sur le fuseau de New York et le 
 
 Les compositions natives ne contiennent aucun HTML écrit à la main. `src/native.mjs` décrit des arbres de blocs ; `tools/serialize-native.mjs` les passe à `createBlock()` puis `serialize()` de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library` à l'étiquette npm `wp-6.9`) et écrit `src/native/*.html`. Le balisage est donc celui que l'éditeur produirait lui-même.
 
-Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 17 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 82 fichiers et 1 686 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
+Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 18 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 84 fichiers et 1 890 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
 
 ```bash
 cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd .. && node build.mjs
 ```
+
+## Onglets
+
+Bloc **Onglets** (`vitrine/tabs`) contenant des blocs **Onglet** (`vitrine/tab`). Chaque onglet accepte tous les blocs : colonnes, images, listes, boutons, et même un autre bloc Onglets.
+
+| Réglage | Rôle |
+| --- | --- |
+| Accordéon sur petit écran | Jamais, sous 480, 600 (par défaut) ou 782 px de large **du bloc** (requête de conteneur : un bloc placé dans une colonne étroite se replie aussi). |
+| Alignement des onglets | À gauche, centrés ou pleine largeur (onglets de même largeur). |
+| Nom de la barre d'onglets | `aria-label` de la barre, lu par les lecteurs d'écran (« Nos métiers »). |
+| Styles | « Soulignés » (trait sous l'onglet actif) ou « Pastilles » (onglets dans une capsule, l'actif en relief). Les onglets trop nombreux pour la largeur défilent horizontalement. |
+| Ancre d'un onglet | Réglages › Avancé › Ancre HTML de l'Onglet : un lien `#ancre` ouvre cet onglet, aussi depuis une autre page. Un lien vers un élément situé dans un onglet l'ouvre de même. |
+
+| Comportement | Détail |
+| --- | --- |
+| Modèle ARIA « Tabs » | Barre `role="tablist"`, onglets `role="tab"` avec `aria-selected` et `aria-controls`, panneaux `role="tabpanel"` reliés par `aria-labelledby`. Un seul onglet est dans l'ordre de tabulation ; flèches gauche et droite (en boucle), Origine et Fin changent d'onglet aussitôt ; Tab mène au contenu du panneau. |
+| Accordéon | Sous la largeur choisie, la barre est remplacée par un en-tête bouton (`h3`, `aria-expanded`) devant chaque panneau ; un seul ouvert à la fois, l'en-tête ouvert se referme au clic ; les panneaux deviennent des régions. Le passage d'un mode à l'autre suit le redimensionnement. |
+| Avant le script | Mise en page déjà juste (requête de conteneur en CSS) et seul le premier panneau affiché : pas de saut à l'activation. |
+| Sans JavaScript | Barre masquée, tous les panneaux visibles, chacun sous son titre. |
+| Mouvement | Apparition douce du panneau affiché, supprimée si le visiteur demande moins d'animations. |
+
+Vérifié dans WordPress 6.9.4 : souris, clavier (flèches en boucle, Fin, Tab vers le panneau), ouverture par ancre, accordéon à 390 px (ouverture, fermeture, rôles), retour aux onglets à l'élargissement, affichage sans JavaScript ; dans l'éditeur, changement d'onglet, titre modifié sur place, onglet suivi à la sélection d'un bloc, ajout d'un onglet sur le bloc inséré seul, aucune erreur de validation.
 
 ## Simulateur de devis
 
