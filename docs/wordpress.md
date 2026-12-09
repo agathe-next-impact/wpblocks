@@ -54,6 +54,7 @@ Deux sections pleine largeur qui se suivent sont posées bord à bord (pas d'esp
 | Groupe, Colonne | Carte | Fond, bordure, rayon, ombre et marge interne de la section parente. En Swiss et Éditorial : filet supérieur seul, sans fond ni marge latérale. |
 | Paragraphe | Sur-titre, Accroche, Atténué | Mono capitales avec pastille d'accent ; grand corps limité à 56 caractères ; couleur secondaire. |
 | Liste | Coches | Puces en coche à la couleur d'accent. |
+| Liste | Sommaire | Liens numérotés 01, 02… le long d'un filet ; le lien survolé ou focalisé passe à la couleur du texte et marque le filet. Pour un sommaire de page : une liste de liens vers les ancres des titres (Titre › Avancé › Ancre HTML). Les titres ancrés gardent 32 px d'air en haut de l'écran à l'arrivée. |
 | Groupe, Colonne | Carte accent | Fond à la couleur d'accent, texte contrasté ; boutons, coches, sur-titres et mot en relief s'inversent. |
 | Couverture, Image, Groupe | Cadre | Rayon du style ; sans média, fond doux aux couleurs de la section. |
 | Paragraphe | Chiffre | Famille et graisse des titres, taille `headline`, chiffres tabulaires, exposant atténué. |
@@ -126,7 +127,7 @@ Structure d'une section native :
 
 Pour changer de style : sélectionner la section, panneau Styles, choisir « Vitrine · Swiss », « Vitrine · Sombre »… Cartes, boutons, chiffres et accordéon suivent.
 
-**Pages complètes (6)** : « Page d'accueil », « Page d'accueil avec photo », « Page tarifs », « Page réalisations », « Page contact », « Page étude de cas ». Elles s'affichent dans la fenêtre « Choisir une composition » à la création d'une page (`blockTypes: core/post-content`, `postTypes: page`) et dans la catégorie « Vitrine · Pages complètes ». À utiliser avec le gabarit « Page vitrine ».
+**Pages complètes (7)** : « Page d'accueil », « Page d'accueil avec photo », « Page tarifs », « Page réalisations », « Page contact », « Page étude de cas », « Page mentions légales ». Elles s'affichent dans la fenêtre « Choisir une composition » à la création d'une page (`blockTypes: core/post-content`, `postTypes: page`) et dans la catégorie « Vitrine · Pages complètes ». À utiliser avec le gabarit « Page vitrine ».
 
 **Page étude de cas** : récit d'un projet en trois temps numérotés, sans bloc nouveau.
 
@@ -139,6 +140,19 @@ Pour changer de style : sélectionner la section, panneau Styles, choisir « Vit
 | Appel à l'action | Prise de contact | Section « Appel à l'action » |
 
 Les chiffres doivent être vérifiables (DPE, planning, facture) : un résultat chiffré sans source affaiblit la page plus qu'il ne la renforce. Pour plusieurs études, créer une page par projet ; la page « Réalisations » peut y renvoyer depuis la galerie.
+
+**Page mentions légales** : sommaire collant à gauche (bloc Groupe `nav`, position collante, liste de style « Sommaire »), six sections ancrées à droite. Les informations de l'entreprise ne sont pas tapées dans la page : elles sont liées aux réglages, donc identiques partout et modifiables en un seul endroit.
+
+| Section | Contenu |
+| --- | --- |
+| Éditeur du site | Raison sociale, forme juridique et capital, siège (adresse des Coordonnées), immatriculation RCS ou RM, SIRET, TVA intracommunautaire, téléphone, courriel, directeur de la publication : toutes liées |
+| Hébergement | Nom, adresse et téléphone de l'hébergeur : lié |
+| Propriété intellectuelle | Texte type et ligne de crédits photographiques à compléter |
+| Données personnelles | Usage des messages du formulaire de contact, durée de conservation (trois ans après le dernier échange, à ajuster), droits RGPD, recours à la CNIL |
+| Cookies et traceurs | Exact pour la bibliothèque telle que livrée : aucun cookie, seule la fermeture du bandeau d'annonce est gardée dans le navigateur, carte OpenStreetMap chargée seulement au clic. À revoir si une mesure d'audience ou un service tiers est ajouté |
+| Médiation et assurance | Médiateur de la consommation (obligatoire pour vendre à des particuliers) et assurance professionnelle : liés |
+
+Ces champs reprennent les obligations de la loi pour la confiance dans l'économie numérique (art. 6 III) et du Code de la consommation (art. L616-1 pour le médiateur). Leurs valeurs d'exemple (zéros, « Prénom Nom ») sont volontairement reconnaissables : les remplacer avant la mise en ligne. Les textes types ne valent pas conseil juridique ; les faire relire pour une activité réglementée.
 
 | Élément | Comment le modifier |
 | --- | --- |
@@ -156,7 +170,7 @@ Les chiffres doivent être vérifiables (DPE, planning, facture) : un résultat 
 
 ### Structure verrouillée
 
-Chaque composition livrée (24 natives, 6 pages, 2 synchronisées, 29 HTML) a une structure fixe :
+Chaque composition livrée (24 natives, 7 pages, 2 synchronisées, 29 HTML) a une structure fixe :
 
 | Possible | Impossible |
 | --- | --- |
@@ -233,6 +247,7 @@ Téléphone, e-mail, adresse et horaires sont saisis **une seule fois**, dans R�
 | Clé | Contenu | Usage typique |
 | --- | --- | --- |
 | `phone`, `email`, `address`, `hours` | Valeurs saisies | Texte d'un Paragraphe, d'un Titre ou d'un Bouton |
+| `legal_name`, `legal_form`, `registration`, `siret`, `vat`, `publisher`, `host`, `mediator`, `insurance` | Mentions légales, saisies dans la section « Mentions légales Vitrine » de Réglages › Général | Page « Mentions légales » ; à lier aussi ailleurs au besoin (raison sociale et SIRET dans le pied de page, par exemple) |
 | `phone_link` | `tel:` calculé depuis le numéro (indicatif +33 ajouté si le site est en français) | Lien d'un Bouton |
 | `email_link` | `mailto:` | Lien d'un Bouton |
 | `map_link` | Recherche OpenStreetMap de l'adresse | Lien d'un Bouton |
@@ -277,7 +292,7 @@ Vérifié dans WordPress 6.9.4 avec un visiteur sur le fuseau de New York et le 
 
 Les compositions natives ne contiennent aucun HTML écrit à la main. `src/native.mjs` décrit des arbres de blocs ; `tools/serialize-native.mjs` les passe à `createBlock()` puis `serialize()` de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library` à l'étiquette npm `wp-6.9`) et écrit `src/native/*.html`. Le balisage est donc celui que l'éditeur produirait lui-même.
 
-Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 24 compositions natives, 6 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 98 fichiers et 2 388 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
+Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 24 compositions natives, 7 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 100 fichiers et 2 538 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
 
 ```bash
 cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd .. && node build.mjs

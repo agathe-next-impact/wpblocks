@@ -993,6 +993,21 @@
   },
   {
     "blockTypes": [
+      "core/list"
+    ],
+    "name": "vx-toc",
+    "label": "Sommaire",
+    "style_data": {
+      "spacing": {
+        "padding": {
+          "left": "0"
+        }
+      },
+      "css": "&{list-style:none;counter-reset:vx-toc;display:grid;gap:2px;margin:0;border-left:1px solid var(--v-line,rgba(0,0,0,.14))}& li{counter-increment:vx-toc;margin:0}& li a{display:flex;gap:10px;padding:6px 0 6px 16px;margin-left:-1px;border-left:2px solid transparent;color:var(--v-muted,inherit);text-decoration:none;font-size:15px;line-height:1.35}& li a::before{content:counter(vx-toc,decimal-leading-zero);font-family:var(--wp--preset--font-family--mono,monospace);font-size:12px;padding-top:2px;opacity:.7}& li a:hover{color:var(--v-ink,inherit);border-left-color:currentColor}& li a:focus-visible{color:var(--v-ink,inherit);border-left-color:currentColor;outline:2px solid currentColor;outline-offset:2px}"
+    }
+  },
+  {
+    "blockTypes": [
       "core/group"
     ],
     "name": "vx-badge",

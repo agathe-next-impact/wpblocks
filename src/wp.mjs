@@ -190,6 +190,12 @@ export function blockStyles() {
     { blockTypes: ["core/group"], name: "vx-leader", label: "Pointillés", style_data: {
       css: "&{align-items:baseline;flex-wrap:nowrap;align-self:stretch}& > *{margin:0}& > :first-child{order:0;min-width:0}&::after{content:\"\";order:1;flex:1 1 1.5rem;min-width:1.5rem;align-self:baseline;border-bottom:2px dotted currentColor;opacity:.3;transform:translateY(-.3em)}& > :last-child{order:2;flex:none;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}",
     } },
+    /* Sommaire de page : liens numérotés 01, 02… le long d'un filet, celui survolé ou focalisé marqué.
+       « & li a » (et non « & a ») pour passer devant la couleur de lien des sections. */
+    { blockTypes: ["core/list"], name: "vx-toc", label: "Sommaire", style_data: {
+      spacing: { padding: { left: "0" } },
+      css: "&{list-style:none;counter-reset:vx-toc;display:grid;gap:2px;margin:0;border-left:1px solid var(--v-line,rgba(0,0,0,.14))}& li{counter-increment:vx-toc;margin:0}& li a{display:flex;gap:10px;padding:6px 0 6px 16px;margin-left:-1px;border-left:2px solid transparent;color:var(--v-muted,inherit);text-decoration:none;font-size:15px;line-height:1.35}& li a::before{content:counter(vx-toc,decimal-leading-zero);font-family:var(--wp--preset--font-family--mono,monospace);font-size:12px;padding-top:2px;opacity:.7}& li a:hover{color:var(--v-ink,inherit);border-left-color:currentColor}& li a:focus-visible{color:var(--v-ink,inherit);border-left-color:currentColor;outline:2px solid currentColor;outline-offset:2px}",
+    } },
     /* Label ou certification : nom en gras, détail vérifiable (numéro, organisme, année) atténué. */
     { blockTypes: ["core/group"], name: "vx-badge", label: "Badge", style_data: {
       css: `&{position:relative;padding:10px 16px 10px 46px;border:1px solid var(--v-line,rgba(0,0,0,.14));border-radius:var(--v-r,10px)}& > *{margin:0}& > :first-child{font-weight:600;line-height:1.25}& > :not(:first-child){font-size:13px;line-height:1.35;color:var(--v-muted,inherit)}&::before{content:"";position:absolute;left:14px;top:50%;width:21px;height:21px;transform:translateY(-50%);background:var(--v-accent,currentColor);-webkit-mask:${SEAL} center/contain no-repeat;mask:${SEAL} center/contain no-repeat}`,

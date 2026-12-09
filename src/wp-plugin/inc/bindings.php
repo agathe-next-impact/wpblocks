@@ -20,6 +20,24 @@ function vitrine_site_info_fields() {
 		'email'   => __( 'Courriel', 'vitrine-blocks' ),
 		'address' => __( 'Adresse', 'vitrine-blocks' ),
 		'hours'   => __( 'Horaires (texte court)', 'vitrine-blocks' ),
+	) + vitrine_site_legal_fields();
+}
+
+/**
+ * Mentions légales (loi du 21 juin 2004 pour la confiance dans l'économie numérique, art. 6 III ;
+ * Code de la consommation, art. L616-1 pour le médiateur). Même option, section à part dans les réglages.
+ */
+function vitrine_site_legal_fields() {
+	return array(
+		'legal_name'   => __( 'Raison sociale ou nom de l’entrepreneur', 'vitrine-blocks' ),
+		'legal_form'   => __( 'Forme juridique et capital', 'vitrine-blocks' ),
+		'registration' => __( 'Immatriculation (RCS ou RM, ville, numéro)', 'vitrine-blocks' ),
+		'siret'        => __( 'SIRET', 'vitrine-blocks' ),
+		'vat'          => __( 'N° de TVA intracommunautaire', 'vitrine-blocks' ),
+		'publisher'    => __( 'Directeur de la publication', 'vitrine-blocks' ),
+		'host'         => __( 'Hébergeur (nom, adresse, téléphone)', 'vitrine-blocks' ),
+		'mediator'     => __( 'Médiateur de la consommation (nom, site)', 'vitrine-blocks' ),
+		'insurance'    => __( 'Assurance professionnelle (assureur, zone couverte)', 'vitrine-blocks' ),
 	);
 }
 
@@ -30,6 +48,16 @@ function vitrine_site_info_defaults() {
 		'email'   => 'bonjour@exemple.fr',
 		'address' => '12 rue des Tanneurs, 69002 Lyon',
 		'hours'   => 'du lundi au vendredi, 9h à 18h',
+		/* Valeurs à remplacer : volontairement reconnaissables. */
+		'legal_name'   => 'Atelier Exemple',
+		'legal_form'   => 'SARL au capital de 10 000 €',
+		'registration' => 'RCS Lyon 000 000 000',
+		'siret'        => '000 000 000 00000',
+		'vat'          => 'FR00 000000000',
+		'publisher'    => 'Prénom Nom, gérant',
+		'host'         => 'Nom de l’hébergeur, adresse postale, téléphone',
+		'mediator'     => 'Nom du médiateur, adresse, site internet',
+		'insurance'    => 'Nom de l’assureur, contrat n° 000000, zone couverte : France métropolitaine',
 	);
 }
 
@@ -97,7 +125,11 @@ add_action( 'admin_init', function () {
 	add_settings_section( 'vitrine_site_info', __( 'Coordonnées Vitrine', 'vitrine-blocks' ), function () {
 		echo '<p>' . esc_html__( 'Reprises automatiquement dans les blocs liés (compositions Contact, Coordonnées, pied de page). Modifiables aussi directement dans l\'éditeur.', 'vitrine-blocks' ) . '</p>';
 	}, 'general' );
-	$info = wp_parse_args( (array) get_option( 'vitrine_site_info', array() ), vitrine_site_info_defaults() );
+	add_settings_section( 'vitrine_site_legal', __( 'Mentions légales Vitrine', 'vitrine-blocks' ), function () {
+		echo '<p>' . esc_html__( 'Reprises dans la page « Mentions légales ». Les valeurs d’exemple (zéros, « Prénom Nom ») sont à remplacer avant la mise en ligne.', 'vitrine-blocks' ) . '</p>';
+	}, 'general' );
+	$info  = wp_parse_args( (array) get_option( 'vitrine_site_info', array() ), vitrine_site_info_defaults() );
+	$legal = vitrine_site_legal_fields();
 	foreach ( vitrine_site_info_fields() as $key => $label ) {
 		add_settings_field( 'vitrine_site_info_' . $key, $label, function () use ( $key, $info ) {
 			printf(
@@ -106,7 +138,7 @@ add_action( 'admin_init', function () {
 				esc_attr( $key ),
 				esc_attr( $info[ $key ] )
 			);
-		}, 'general', 'vitrine_site_info', array( 'label_for' => 'vitrine_site_info_' . $key ) );
+		}, 'general', isset( $legal[ $key ] ) ? 'vitrine_site_legal' : 'vitrine_site_info', array( 'label_for' => 'vitrine_site_info_' . $key ) );
 	}
 } );
 

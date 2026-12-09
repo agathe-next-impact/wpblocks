@@ -726,6 +726,24 @@
     ]
   },
   {
+    "slug": "vitrine/page-mentions-legales",
+    "file": "page-mentions-legales.html",
+    "title": "Page mentions légales",
+    "description": "Sommaire collant et six sections ancrées : éditeur (raison sociale, forme, siège, immatriculation, SIRET, TVA, contact, directeur de la publication), hébergement, propriété intellectuelle, données personnelles, cookies, médiation et assurance. Les informations de l'entreprise sont liées aux réglages « Mentions légales Vitrine ».",
+    "categories": [
+      "vitrine",
+      "vitrine-pages"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280,
+    "blockTypes": [
+      "core/post-content"
+    ],
+    "postTypes": [
+      "page"
+    ]
+  },
+  {
     "slug": "vitrine/page-contact",
     "file": "page-contact.html",
     "title": "Page contact",

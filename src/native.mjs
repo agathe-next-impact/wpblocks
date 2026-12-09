@@ -48,7 +48,7 @@ const btns = (list, attrs = {}) => B("core/buttons", attrs, list.map(([text, sty
  *  15rem en donne 4 ; la grille passe seule à 2 puis 1 colonne. Un nombre de colonnes fixe
  *  (columnCount) resterait figé sur mobile. */
 const grid = (min, children, { className, motion = { stagger: "fade" } } = {}) => B("core/group", {
-  align: "wide", className, ...fx(motion), style: { spacing: { blockGap: sp(6) } }, layout: { type: "grid", minimumColumnWidth: min },
+  align: "wide", className, ...(motion ? fx(motion) : {}), style: { spacing: { blockGap: sp(6) } }, layout: { type: "grid", minimumColumnWidth: min },
 }, children);
 const stack = (children, gap = 4, { className, align, justify, style = {}, motion } = {}) => B("core/group", {
   className, align, ...(motion ? fx(motion) : {}), style: { ...style, spacing: { ...(style.spacing || {}), blockGap: sp(gap) } },
@@ -384,6 +384,73 @@ const caseResults = () => section("minimal", [
   card([B("core/quote", { className: "is-style-vx-testimonial", citation: "Les propriétaires, septembre 2026" }, P("Nous avions peur de perdre l'âme de la maison. Elle est toujours là, avec la lumière en plus, et nous avons emménagé à la date prévue."))], { motion: { reveal: "fade" } }),
 ]);
 
+/* Mentions légales : sommaire collant, sections ancrées, informations liées aux réglages
+   (Réglages › Général › Mentions légales Vitrine). */
+const legalItem = (label, key, fallback) => stack([
+  P(label, { className: "is-style-vx-muted", fontSize: "caption" }),
+  P(fallback, bind({ content: key }, label)),
+], 1, { style: { border: { top: { width: "1px", style: "solid", color: "var(--v-line, #e3e3e0)" } }, spacing: { padding: { top: sp(3) } } } });
+/* Groupe en flux (et non pile flex) : une grille auto-fill placée dans une pile flex est mesurée
+   à largeur quasi nulle par Chrome, d'où des lignes démesurées. */
+const flow = (children, gap) => B("core/group", { style: { spacing: { blockGap: sp(gap) } }, layout: { type: "default" } }, children);
+const legalSection = (id, title, children) => flow([
+  H(title, 2, { fontSize: "title", anchor: id }),
+  ...children,
+], 4);
+const LEGAL_TOC = [["editeur", "Éditeur du site"], ["hebergement", "Hébergement"], ["propriete", "Propriété intellectuelle"], ["donnees", "Données personnelles"], ["cookies", "Cookies et traceurs"], ["mediation", "Médiation et assurance"]];
+const legal = () => section("minimal", [
+  stack([
+    eyebrow("Informations légales"),
+    H("Mentions légales", 1, { fontSize: "display" }),
+    P("Dernière mise à jour : 1er décembre 2026.", { className: "is-style-vx-muted" }),
+  ], 4, { align: "wide" }),
+  B("core/columns", { align: "wide", style: { spacing: { blockGap: { left: sp(16) } } } },
+    B("core/column", { width: "30%" },
+      B("core/group", { tagName: "nav", ariaLabel: "Sommaire", style: { position: { type: "sticky", top: "96px" }, spacing: { blockGap: sp(3) } }, layout: { type: "flex", orientation: "vertical", justifyContent: "stretch" } }, [
+        P("Sommaire", { className: "is-style-vx-eyebrow" }),
+        B("core/list", { ordered: true, className: "is-style-vx-toc" }, LEGAL_TOC.map(([id, t]) => B("core/list-item", { content: `<a href="#${id}">${t}</a>` }))),
+      ])),
+    B("core/column", { width: "70%" },
+      flow([
+        legalSection("editeur", "Éditeur du site", [
+          grid("14rem", [
+            legalItem("Raison sociale", "legal_name", "Atelier Exemple"),
+            legalItem("Forme juridique et capital", "legal_form", "SARL au capital de 10 000 €"),
+            legalItem("Siège social", "address", "12 rue des Tanneurs, 69002 Lyon"),
+            legalItem("Immatriculation", "registration", "RCS Lyon 000 000 000"),
+            legalItem("SIRET", "siret", "000 000 000 00000"),
+            legalItem("TVA intracommunautaire", "vat", "FR00 000000000"),
+            legalItem("Téléphone", "phone", "04 78 00 00 00"),
+            legalItem("Courriel", "email", "bonjour@exemple.fr"),
+            legalItem("Directeur de la publication", "publisher", "Prénom Nom, gérant"),
+          ], { motion: null }),
+        ]),
+        legalSection("hebergement", "Hébergement", [
+          legalItem("Hébergeur", "host", "Nom de l'hébergeur, adresse postale, téléphone"),
+        ]),
+        legalSection("propriete", "Propriété intellectuelle", [
+          P("Les textes, photographies, logos et éléments graphiques de ce site sont la propriété de l'éditeur ou utilisés avec l'autorisation de leurs auteurs. Toute reproduction, même partielle, sans autorisation écrite préalable est interdite."),
+          P("Crédits photographiques : à compléter (auteur, banque d'images, année).", { className: "is-style-vx-muted" }),
+        ]),
+        legalSection("donnees", "Données personnelles", [
+          P("Les informations envoyées par le formulaire de contact (nom, coordonnées, message) servent uniquement à répondre à votre demande et à établir un devis. Elles sont conservées trois ans après le dernier échange, puis supprimées, et ne sont ni vendues ni cédées."),
+          P("Conformément au règlement général sur la protection des données (RGPD), vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition. Pour l'exercer, écrivez à l'adresse indiquée ci-dessus. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr)."),
+        ]),
+        legalSection("cookies", "Cookies et traceurs", [
+          P("Ce site ne dépose aucun cookie publicitaire ni de mesure d'audience. Les seules informations enregistrées dans votre navigateur sont techniques : par exemple la fermeture d'un bandeau d'annonce, pour ne pas vous le montrer à nouveau."),
+          P("La carte d'accès n'est chargée depuis OpenStreetMap qu'après un clic de votre part : aucune donnée n'est transmise à ce service avant."),
+        ]),
+        legalSection("mediation", "Médiation et assurance", [
+          P("En cas de litige, après une réclamation écrite restée sans réponse satisfaisante, vous pouvez recourir gratuitement au médiateur de la consommation ci-dessous."),
+          grid("18rem", [
+            legalItem("Médiateur de la consommation", "mediator", "Nom du médiateur, adresse, site internet"),
+            legalItem("Assurance professionnelle", "insurance", "Nom de l'assureur, contrat n° 000000, zone couverte : France métropolitaine"),
+          ], { motion: null }),
+        ]),
+      ], 16)),
+  ),
+]);
+
 /* Liste à aperçu : services en grandes lignes, photo qui suit le curseur au survol */
 const hoverItem = (title, meta) => B("vitrine/hover-item", { title, meta, url: "#" });
 const hoverList = () => section("minimal", [
@@ -573,5 +640,6 @@ export const pagePatterns = [
   page("page-tarifs", "Page tarifs", "Formules avec bascule mensuel ou annuel, carte des prestations, simulateur de devis, questions fréquentes et appel à l'action.", [pricing(), priceList(), estimate(), faq(), cta()]),
   page("page-realisations", "Page réalisations", "Galerie filtrable des projets, avant / après, témoignages et appel à l'action.", [gallery(), beforeAfter(), testimonials(), cta()]),
   page("page-etude-de-cas", "Page étude de cas", "Fiche du projet (client, surface, durée, budget, métiers) et photo, contexte et contraintes, démarche en frise chronologique, résultats en compteurs, avant / après et témoignage, appel à l'action.", [caseHero(), caseContext(), caseApproach(), caseResults(), cta()]),
+  page("page-mentions-legales", "Page mentions légales", "Sommaire collant et six sections ancrées : éditeur (raison sociale, forme, siège, immatriculation, SIRET, TVA, contact, directeur de la publication), hébergement, propriété intellectuelle, données personnelles, cookies, médiation et assurance. Les informations de l'entreprise sont liées aux réglages « Mentions légales Vitrine ».", [legal()]),
   page("page-contact", "Page contact", "Coordonnées liées, formulaire de contact, accès avec carte et questions fréquentes.", [contact(), access(), faq()]),
 ];
