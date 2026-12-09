@@ -18,3 +18,30 @@
 .wp-block-vitrine-gallery-item.block-editor-block-list__block { position: relative; }
 .wp-block-vitrine-gallery-item.block-editor-block-list__block[data-vx-label]::before { content: attr(data-vx-label); position: absolute; z-index: 3; top: 10px; left: 10px; padding: 4px 8px; border-radius: 4px; background: rgba(17,17,17,.82); color: #fff; font: 500 11px/1.2 system-ui, sans-serif; pointer-events: none; }
 .wp-block-vitrine-gallery-item.block-editor-block-list__block { transition: opacity .2s; }
+
+/* Style « Mosaïque » : colonnes CSS, chaque élément garde sa hauteur naturelle et se place sous le
+   précédent de sa colonne. Les éléments filtrés (hidden) sortent du flux, les colonnes se recomposent. */
+.wp-block-vitrine-gallery.is-style-masonry.is-layout-grid { --vx-gap: var(--wp--preset--spacing--space-6, 24px); display: block; columns: var(--vx-masonry-col, 17rem); column-gap: var(--vx-gap); }
+.wp-block-vitrine-gallery.is-style-masonry > .wp-block-vitrine-gallery__filters { column-span: all; margin-bottom: var(--vx-gap); }
+.wp-block-vitrine-gallery.is-style-masonry > .wp-block-vitrine-gallery-item { break-inside: avoid; margin: 0 0 var(--vx-gap) !important; }
+
+/* Style « Accordéon » : panneaux côte à côte qui s'élargissent au survol ou au focus clavier ; sans
+   survol ni focus, le premier panneau visible est ouvert. Seulement avec une souris et au moins
+   782 px de large : sur écran tactile ou étroit, et dans l'éditeur, la grille normale s'applique. */
+@media (min-width: 782px) and (hover: hover) {
+	.wp-block-vitrine-gallery.is-style-accordion.is-layout-grid:not(.block-editor-block-list__block) { display: flex; flex-wrap: wrap; gap: 10px; }
+	.wp-block-vitrine-gallery.is-style-accordion:not(.block-editor-block-list__block) > .wp-block-vitrine-gallery__filters { flex: 0 0 100%; }
+	.wp-block-vitrine-gallery.is-style-accordion:not(.block-editor-block-list__block) > .wp-block-vitrine-gallery-item { flex: 1 1 0; min-width: 0; height: var(--vx-accordion-h, clamp(340px, 40vw, 520px)); overflow: hidden; border-radius: var(--v-r-lg, 12px); transition: flex-grow .6s cubic-bezier(.2, .8, .2, 1); }
+	.wp-block-vitrine-gallery.is-style-accordion:not(.block-editor-block-list__block) > .wp-block-vitrine-gallery-item > * { height: 100%; }
+	.wp-block-vitrine-gallery.is-style-accordion:not(.block-editor-block-list__block) > .wp-block-vitrine-gallery-item .wp-block-cover { min-height: 0 !important; height: 100%; flex: 1 1 auto; }
+	/* Textes : largeur minimale (ils sont rognés, jamais écrasés lettre par lettre) et fondu. */
+	.wp-block-vitrine-gallery.is-style-accordion:not(.block-editor-block-list__block) > .wp-block-vitrine-gallery-item :is(h2, h3, h4, p) { min-width: 15rem; opacity: 0; transition: opacity .3s; }
+	/* Panneau ouvert : survolé, focalisé, ou à défaut le premier visible. */
+	.wp-block-vitrine-gallery.is-style-accordion:not(.block-editor-block-list__block) > .wp-block-vitrine-gallery-item:is(:hover, :focus-within),
+	.wp-block-vitrine-gallery.is-style-accordion:not(.block-editor-block-list__block):not(:has(> .wp-block-vitrine-gallery-item:is(:hover, :focus-within))) > .wp-block-vitrine-gallery-item:not([hidden]):not(.wp-block-vitrine-gallery-item:not([hidden]) ~ *) { flex-grow: 5; }
+	.wp-block-vitrine-gallery.is-style-accordion:not(.block-editor-block-list__block) > .wp-block-vitrine-gallery-item:is(:hover, :focus-within) :is(h2, h3, h4, p),
+	.wp-block-vitrine-gallery.is-style-accordion:not(.block-editor-block-list__block):not(:has(> .wp-block-vitrine-gallery-item:is(:hover, :focus-within))) > .wp-block-vitrine-gallery-item:not([hidden]):not(.wp-block-vitrine-gallery-item:not([hidden]) ~ *) :is(h2, h3, h4, p) { opacity: 1; transition-delay: .2s; }
+}
+@media (min-width: 782px) and (hover: hover) and (prefers-reduced-motion: reduce) {
+	.wp-block-vitrine-gallery.is-style-accordion > .wp-block-vitrine-gallery-item, .wp-block-vitrine-gallery.is-style-accordion > .wp-block-vitrine-gallery-item :is(h2, h3, h4, p) { transition: none; }
+}

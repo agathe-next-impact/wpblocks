@@ -14,6 +14,11 @@
 		"label": { "type": "string", "default": "Filtrer par catégorie" },
 		"showCount": { "type": "boolean", "default": true }
 	},
+	"styles": [
+		{ "name": "default", "label": "Grille", "isDefault": true },
+		{ "name": "masonry", "label": "Mosaïque" },
+		{ "name": "accordion", "label": "Accordéon" }
+	],
 	"supports": {
 		"html": false,
 		"anchor": true,

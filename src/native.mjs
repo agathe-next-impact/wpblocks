@@ -195,6 +195,32 @@ const gallery = () => section("minimal", [
       ], { motion: { hover: "zoom" } })))),
 ]);
 
+/* Galerie filtrable, style « Mosaïque » : cartes de hauteurs différentes en colonnes */
+const galleryMasonry = () => section("minimal", [
+  head({ eb: "Carnet de chantiers", title: "Détails, matières, <em>finitions</em>", text: "Chaque photo garde ses proportions ; les colonnes se recomposent quand on filtre." }),
+  B("vitrine/gallery", { align: "wide", className: "is-style-masonry", label: "Filtrer les photos", allLabel: "Tout", style: { spacing: { blockGap: sp(6) } }, layout: { type: "grid", minimumColumnWidth: "17rem" } },
+    [["Escalier chêne", "Menuiserie", 420], ["Enduit à la chaux", "Finitions", 260], ["Verrière d'atelier", "Menuiserie", 340], ["Zellige vert", "Finitions", 240],
+     ["Parquet point de Hongrie", "Sols", 380], ["Tomettes restaurées", "Sols", 280], ["Bibliothèque sur mesure", "Menuiserie", 300], ["Béton ciré", "Sols, Finitions", 360]]
+      .map(([t, tags, h]) => B("vitrine/gallery-item", { tags }, card([
+        B("core/cover", { dimRatio: 0, minHeight: h, className: "is-style-vx-frame", layout: { type: "constrained" } }, P("", { placeholder: "Photo" })),
+        H(t, 3, { fontSize: "title" }),
+        P(tags, { className: "is-style-vx-muted" }),
+      ], { motion: { hover: "zoom" } })))),
+]);
+
+/* Galerie filtrable, style « Accordéon » : panneaux qui s'élargissent au survol */
+const galleryAccordion = () => section("minimal", [
+  head({ eb: "Projets phares", title: "Cinq lieux, <em>cinq histoires</em>", text: "Survolez un projet pour l'ouvrir. Sur téléphone, les projets s'affichent les uns sous les autres." }),
+  B("vitrine/gallery", { align: "wide", className: "is-style-accordion", label: "Filtrer les projets", allLabel: "Tout", style: { spacing: { blockGap: sp(4) } }, layout: { type: "grid", minimumColumnWidth: "16rem" } },
+    [["Maison Sablière", "Maison · 2026", "Maisons"], ["Boulangerie Fournil", "Commerce · 2025", "Commerces"], ["Plateau Kerpen", "Bureaux · 2025", "Bureaux"],
+     ["Longère du Clos", "Maison · 2024", "Maisons"], ["Halle Saint-Roch", "Commerce et bureaux · 2024", "Commerces, Bureaux"]]
+      .map(([t, m, tags]) => B("vitrine/gallery-item", { tags },
+        B("core/cover", { dimRatio: 40, overlayColor: "ink", isDark: true, minHeight: 360, contentPosition: "bottom left", className: "is-style-vx-frame", layout: { type: "constrained" } }, [
+          H(t, 3, { fontSize: "title" }),
+          P(m),
+        ])))),
+]);
+
 /* Avant / après : un grand comparateur, puis deux chantiers en cartes */
 const beforeAfter = () => section("minimal", [
   head({ eb: "Rénovation", title: "Avant, après : <em>jugez sur pièce</em>", text: "Faites glisser la poignée, au doigt, à la souris ou avec les flèches du clavier." }),
@@ -614,6 +640,8 @@ export const nativePatterns = [
   S("native-logos", "Logos en défilement continu", "Bloc « Défilement continu » : bande de noms ou de logos qui défile sans fin, pause accessible, arrêt au survol.", logos()),
   S("native-projects", "Réalisations en carrousel", "Bloc « Carrousel » : une carte par diapositive, défilement aimanté natif, boutons et position annoncée.", projects()),
   S("native-gallery", "Galerie filtrable", "Bloc « Galerie filtrable » : grille native, catégories saisies sur chaque élément, boutons de filtre créés automatiquement, zoom lent des photos au survol.", gallery()),
+  S("native-gallery-masonry", "Mosaïque de réalisations", "Bloc « Galerie filtrable », style « Mosaïque » : huit cartes de hauteurs différentes en colonnes, filtres par matière ; les colonnes se recomposent au filtrage.", galleryMasonry()),
+  S("native-gallery-accordion", "Galerie en accordéon", "Bloc « Galerie filtrable », style « Accordéon » : cinq projets en panneaux côte à côte qui s'élargissent au survol ou au focus clavier ; grille normale sur téléphone.", galleryAccordion()),
   S("native-before-after", "Avant / après", "Bloc « Avant / après » : deux photos superposées et une poignée à faire glisser (souris, toucher, clavier). Un grand comparateur puis deux chantiers en cartes.", beforeAfter()),
   S("native-bento", "Grille bento", "Grille native à tuiles de tailles différentes (réglages Largeur et Hauteur de chaque tuile), compteurs et carte accent.", bento()),
   S("native-story", "Récit au défilement", "Colonne gauche collante (position sticky native) et étapes qui apparaissent une à une à droite.", story()),

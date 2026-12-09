@@ -976,6 +976,9 @@
 
 /* Cadre sans média : fond doux aux couleurs du style, remplacé par la photo dès qu'elle est ajoutée */
 .wp-block-cover.is-style-vx-frame:not(:has(> .wp-block-cover__image-background, > .wp-block-cover__video-background)) { background: radial-gradient(120% 90% at 20% 10%, var(--v-soft) 0%, transparent 60%), linear-gradient(160deg, var(--v-surface), var(--v-line)); }
+/* Couverture sombre (sans is-light) : les titres prennent sa couleur claire, et non celle des titres de la
+   section (Minimal : encre). Une couleur choisie sur le titre (classe has-*-color) reste prioritaire. */
+.wp-block-cover:not(.is-light) .wp-block-cover__inner-container :is(h1, h2, h3, h4, h5, h6) { color: inherit; }
 
 /* Tarifs : bouton calé en bas de carte, prix en grand, bascule mensuel ou annuel */
 .vx-plan > .vx-plan-cta { margin-top: auto !important; padding-top: var(--space-4); }

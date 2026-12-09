@@ -480,6 +480,30 @@
     "viewportWidth": 1280
   },
   {
+    "slug": "vitrine/native-gallery-masonry",
+    "file": "native-gallery-masonry.html",
+    "title": "Mosaïque de réalisations",
+    "description": "Bloc « Galerie filtrable », style « Mosaïque » : huit cartes de hauteurs différentes en colonnes, filtres par matière ; les colonnes se recomposent au filtrage.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/native-gallery-accordion",
+    "file": "native-gallery-accordion.html",
+    "title": "Galerie en accordéon",
+    "description": "Bloc « Galerie filtrable », style « Accordéon » : cinq projets en panneaux côte à côte qui s'élargissent au survol ou au focus clavier ; grille normale sur téléphone.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
     "slug": "vitrine/native-before-after",
     "file": "native-before-after.html",
     "title": "Avant / après",

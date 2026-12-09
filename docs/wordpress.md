@@ -73,6 +73,7 @@ Un Groupe porte un seul style de bloc (sa section Minimal, Sombre…). Le motif 
 | Paragraphe | Sur-titre, Accroche, Atténué | Mono capitales avec pastille d'accent ; grand corps limité à 56 caractères ; couleur secondaire. |
 | Liste | Coches | Puces en coche à la couleur d'accent. |
 | Liste | Sommaire | Liens numérotés 01, 02… le long d'un filet ; le lien survolé ou focalisé passe à la couleur du texte et marque le filet. Pour un sommaire de page : une liste de liens vers les ancres des titres (Titre › Avancé › Ancre HTML). Les titres ancrés gardent 32 px d'air en haut de l'écran à l'arrivée. |
+| Galerie filtrable | Grille, Mosaïque, Accordéon | **Mosaïque** : colonnes CSS d'au moins 17rem ; chaque élément garde sa hauteur et se range sous le précédent de sa colonne, les colonnes se recomposent au filtrage. **Accordéon** : éléments côte à côte sur une hauteur fixe (340 à 520 px) ; l'élément survolé ou contenant le focus clavier s'élargit, sinon le premier visible, textes rognés puis révélés en fondu. Actif seulement avec une souris et à partir de 782 px de large ; sur écran tactile ou étroit, et dans l'éditeur, la grille normale s'applique. Transitions coupées si le visiteur demande moins d'animations. |
 | Groupe, Colonne | Carte accent | Fond à la couleur d'accent, texte contrasté ; boutons, coches, sur-titres et mot en relief s'inversent. |
 | Couverture, Image, Groupe | Cadre | Rayon du style ; sans média, fond doux aux couleurs de la section. |
 | Paragraphe | Chiffre | Famille et graisse des titres, taille `headline`, chiffres tabulaires, exposant atténué. |
@@ -107,7 +108,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 
 **Compositions HTML (29)** : le contenu est un bloc « HTML personnalisé » ; textes, liens et images se modifient dans le code du bloc. Pour une photo, remplacez `<div class="vx-media" …></div>` par `<div class="vx-media"><img src="…" alt="…"></div>`.
 
-**Compositions natives (24)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
+**Compositions natives (26)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
 
 | Besoin | Outil WordPress utilisé |
 | --- | --- |
@@ -121,6 +122,8 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 | Bandeau d'annonce | Bloc **Bandeau d'annonce** pleine largeur : message (gras possible), lien, fermeture mémorisée ; dates de début et de fin dans le panneau « Programmation » |
 | Compte à rebours | Bloc **Compte à rebours** centré entre l'en-tête et le bouton : date et heure de l'événement, message de fin tapé dans le bloc, comportement à l'échéance dans le panneau « Échéance » |
 | Bandeau de confiance | Bloc **Note moyenne** : note, nombre d'avis, source, lien et date du relevé dans les réglages. Labels : deux groupes « Badge » (nom, puis numéro ou organisme). Garanties : liste « Coches » |
+| Mosaïque de réalisations | Galerie filtrable de style **Mosaïque** : huit cartes (photo de hauteur variable, titre, matière), filtres par matière |
+| Galerie en accordéon | Galerie filtrable de style **Accordéon** : cinq Couvertures sombres (photo, titre, année), filtres par type de lieu |
 | Carte des prestations | Grille de cartes par catégorie ; chaque prestation : une ligne « nom, pointillés, prix » (style de groupe **Pointillés**) et son détail en dessous |
 | Prestations en onglets | En-tête puis bloc **Onglets** en largeur « large » : dans chaque onglet, colonnes avec titre, texte, liste cochée, bouton et Couverture pour la photo |
 | Simulateur de devis | En-tête puis bloc **Simulateur de devis** en largeur « large » : questions à gauche, estimation collante à droite (barre de prix collée en bas de l'écran sur mobile) |
@@ -178,7 +181,7 @@ Ces champs reprennent les obligations de la loi pour la confiance dans l'économ
 | Bouton | Panneau Styles du bouton : Remplissage, Contour, Tonal ou Flèche. Largeur 100 % dans le panneau Réglages. |
 | Chiffre animé | Bloc « Compteur animé » (réglages ci-dessous) ; sur un titre ou un paragraphe libre, réglage Animation › Compteur : le premier nombre du texte compte jusqu'à sa valeur (« 1240 », « 4,9 », « 98 % »). Exposant via Format › Exposant. |
 | Tarifs | Bloc « Tarifs mensuel ou annuel » : libellés dans ses réglages ; montants dans chaque bloc « Prix ». Formule mise en avant : style « Carte accent ». |
-| Galerie filtrable | Sélectionner un élément › réglages › **Catégories**, séparées par des virgules (« Maisons, Rénovation »). Le nombre de projets d'une composition est fixe ; pour une galerie dont on choisit le nombre d'éléments, insérer le bloc « Galerie filtrable » seul (outil d'insertion › Vitrine). Dans l'éditeur, chaque élément affiche ses catégories en pastille et cliquer un filtre atténue les autres éléments. |
+| Galerie filtrable | Sélectionner un élément › réglages › **Catégories**, séparées par des virgules (« Maisons, Rénovation »). Le nombre de projets d'une composition est fixe ; pour une galerie dont on choisit le nombre d'éléments, insérer le bloc « Galerie filtrable » seul (outil d'insertion › Vitrine). Dans l'éditeur, chaque élément affiche ses catégories en pastille et cliquer un filtre atténue les autres éléments. Disposition : panneau Styles de la galerie, « Grille », « Mosaïque » ou « Accordéon ». En accordéon, un lien dans chaque élément (titre ou bouton) permet aussi d'ouvrir les panneaux au clavier ; sans lien, le premier panneau reste ouvert et les autres textes restent lus par les lecteurs d'écran. Le zoom sur une photo passe par l'option native « Agrandir au clic » du bloc Image. |
 | Avant / après | Sélectionner le bloc : deux zones « Photo avant » et « Photo après » (import, médiathèque ou glisser-déposer), puis « Remplacer » dans la barre d'outils. Glisser la poignée dans l'éditeur règle sa position initiale. Format, étiquettes, textes alternatifs et option « Suivre la souris » dans les réglages. |
 | Onglets | Cliquer un titre d'onglet pour l'afficher et le renommer sur place ; sélectionner un bloc dans la vue en liste affiche son onglet. Accordéon sur petit écran, alignement et nom de la barre dans les réglages des Onglets ; style « Soulignés » ou « Pastilles » dans le panneau Styles. Le nombre d'onglets d'une composition est fixe ; inséré seul, le bloc « Onglets » propose un bouton « + » pour en ajouter. |
 | Simulateur de devis | Sélectionner une question : texte de la question dans le canevas ; type de réponse, aide, réponses et leurs prix minimum et maximum (ajouter, monter, descendre, supprimer) dans les réglages. Sélectionner le simulateur : forfait, arrondi, devise, mention HT ou TTC, titre, bouton et mention. L'estimation de l'éditeur se recalcule à chaque changement. Le nombre de questions d'une composition est fixe ; pour en choisir le nombre, insérer le bloc « Simulateur de devis » seul. |
@@ -188,7 +191,7 @@ Ces champs reprennent les obligations de la loi pour la confiance dans l'économ
 
 ### Structure verrouillée
 
-Chaque composition livrée (24 natives, 7 pages, 2 synchronisées, 29 HTML) a une structure fixe :
+Chaque composition livrée (26 natives, 7 pages, 2 synchronisées, 29 HTML) a une structure fixe :
 
 | Possible | Impossible |
 | --- | --- |
@@ -310,7 +313,7 @@ Vérifié dans WordPress 6.9.4 avec un visiteur sur le fuseau de New York et le 
 
 Les compositions natives ne contiennent aucun HTML écrit à la main. `src/native.mjs` décrit des arbres de blocs ; `tools/serialize-native.mjs` les passe à `createBlock()` puis `serialize()` de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library` à l'étiquette npm `wp-6.9`) et écrit `src/native/*.html`. Le balisage est donc celui que l'éditeur produirait lui-même.
 
-Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 24 compositions natives, 7 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 100 fichiers et 2 538 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
+Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 26 compositions natives, 7 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 104 fichiers et 2 698 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
 
 ```bash
 cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd .. && node build.mjs
