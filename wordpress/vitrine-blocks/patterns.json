@@ -346,5 +346,101 @@
     ],
     "style": "minimal",
     "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/native-hero",
+    "file": "native-hero.html",
+    "title": "Héros éditable",
+    "description": "Sur-titre, grand titre découpé en mots, accroche, deux boutons et un emplacement d'image. Tout se modifie dans l'éditeur.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/native-services",
+    "file": "native-services.html",
+    "title": "Services éditables",
+    "description": "En-tête puis trois cartes de service qui apparaissent l'une après l'autre, avec halo au survol.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/native-stats",
+    "file": "native-stats.html",
+    "title": "Chiffres clés éditables",
+    "description": "Quatre chiffres qui comptent jusqu'à leur valeur. Le nombre est lu dans le texte : écrivez « 1240 » ou « 4,9/5 ».",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/native-testimonials",
+    "file": "native-testimonials.html",
+    "title": "Témoignages éditables",
+    "description": "Trois citations clients en colonnes, révélées en cascade.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/native-pricing",
+    "file": "native-pricing.html",
+    "title": "Tarifs éditables",
+    "description": "Trois formules avec bascule mensuel ou annuel. Chaque formule a un prix mensuel et un prix annuel, tous deux visibles et modifiables dans l'éditeur.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/native-faq",
+    "file": "native-faq.html",
+    "title": "FAQ éditable",
+    "description": "Questions en accordéon (bloc Détails) avec ouverture animée. Ajoutez une question en dupliquant un bloc Détails.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/native-cta",
+    "file": "native-cta.html",
+    "title": "Appel à l'action éditable",
+    "description": "Encadré contrasté qui s'agrandit à l'apparition, titre découpé en mots et deux boutons.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/native-contact",
+    "file": "native-contact.html",
+    "title": "Contact éditable",
+    "description": "Coordonnées en liste et encadré d'action. Placez votre formulaire (bloc d'une extension de formulaire) dans l'encadré de droite.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
   }
 ]

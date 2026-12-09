@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { components, STYLES } from "./src/components.mjs";
+import { nativePatterns } from "./src/native.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, "src");
@@ -35,7 +36,7 @@ tokensCss += `@media (prefers-color-scheme: dark) {\n  .vx-auto-dark {\n${themeB
 
 /* ---------- 2. CSS : macro @S(style) ---------- */
 const css = fs.readFileSync(path.join(SRC, "vitrine.css"), "utf8")
-  .replace(/@S\((\w+)\)/g, (_, s) => `.vx:is([data-vx="${s}"], .is-style-vx-${s} *)`);
+  .replace(/@S\((\w+)\)/g, (_, s) => `.vx:is([data-vx="${s}"], .is-style-vx-${s}, .is-style-vx-${s} *)`);
 const js = fs.readFileSync(path.join(SRC, "vitrine.js"), "utf8");
 if (/<\/script|<!--/i.test(js)) throw new Error("bundle.js contient </script ou <!--");
 if (/<\/style/i.test(css)) throw new Error("bundle.css contient </style");
@@ -55,6 +56,10 @@ for (const c of components) {
   write(path.join(WP, "patterns", `${slug}.html`), body);
   patterns.push({ slug: `vitrine/${slug}`, file: `${slug}.html`, title: `${c.name} · ${c.subtitle}`, description: c.summary, categories: ["vitrine", catOf(c.group)], style: st, viewportWidth: 1280 });
 }
+for (const n of nativePatterns) {
+  write(path.join(WP, "patterns", `${n.slug}.html`), n.content + "\n");
+  patterns.push({ slug: `vitrine/${n.slug}`, file: `${n.slug}.html`, title: n.title, description: n.description, categories: ["vitrine", "vitrine-natifs"], style: n.style, viewportWidth: 1280 });
+}
 write(path.join(WP, "patterns.json"), JSON.stringify(patterns, null, 2) + "\n");
 write(path.join(WP, "assets", "vitrine-tokens.css"), tokensCss);
 write(path.join(WP, "assets", "vitrine.css"), css);
@@ -64,9 +69,9 @@ const phpStyles = STYLES.map((s) => `\t\t'${s}' => '${STYLE_LABELS[s]}',`).join(
 write(path.join(WP, "vitrine-blocks.php"), `<?php
 /**
  * Plugin Name:       Vitrine Blocks
- * Description:       ${components.length} sections de site vitrine animées (héros, services, tarifs, galerie, FAQ, contact…) en 9 styles : Minimal, Swiss, Material, Bento, Éditorial, Scroll storytelling, Dark mode, Aurora, Mesh gradient.
- * Version:           1.0.0
- * Requires at least: 6.5
+ * Description:       ${components.length} sections de site vitrine animées et ${nativePatterns.length} sections en blocs natifs éditables (héros, services, tarifs, galerie, FAQ, contact…) en 9 styles : Minimal, Swiss, Material, Bento, Éditorial, Scroll storytelling, Dark mode, Aurora, Mesh gradient.
+ * Version:           1.1.0
+ * Requires at least: 6.6
  * Requires PHP:      7.4
  * License:           GPL-2.0-or-later
  * Text Domain:       vitrine-blocks
@@ -74,7 +79,7 @@ write(path.join(WP, "vitrine-blocks.php"), `<?php
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VITRINE_BLOCKS_VERSION', '1.0.0' );
+define( 'VITRINE_BLOCKS_VERSION', '1.1.0' );
 
 /** Les 9 styles, proposés comme variations du bloc Groupe. */
 function vitrine_blocks_styles() {
@@ -83,11 +88,18 @@ ${phpStyles}
 	);
 }
 
-/** Feuilles de style et script, en façade comme dans l'éditeur (iframe). */
+/**
+ * Feuilles de style en façade comme dans l'éditeur (iframe).
+ * Le script n'est chargé qu'en façade : dans l'éditeur, les textes restent intacts et modifiables
+ * (le découpage des titres en mots et les compteurs ne s'y appliquent pas).
+ */
 add_action( 'enqueue_block_assets', function () {
 	$base = plugin_dir_url( __FILE__ ) . 'assets/';
 	wp_enqueue_style( 'vitrine-tokens', $base . 'vitrine-tokens.css', array(), VITRINE_BLOCKS_VERSION );
 	wp_enqueue_style( 'vitrine', $base . 'vitrine.css', array( 'vitrine-tokens' ), VITRINE_BLOCKS_VERSION );
+	if ( is_admin() ) {
+		return;
+	}
 	wp_enqueue_script( 'vitrine', $base . 'vitrine.js', array(), VITRINE_BLOCKS_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 } );
 
@@ -106,6 +118,7 @@ add_action( 'init', function () {
 	register_block_pattern_category( 'vitrine-sections', array( 'label' => 'Vitrine · Sections' ) );
 	register_block_pattern_category( 'vitrine-signature', array( 'label' => 'Vitrine · Mises en page signature' ) );
 	register_block_pattern_category( 'vitrine-micro', array( 'label' => 'Vitrine · Micro-animations' ) );
+	register_block_pattern_category( 'vitrine-natifs', array( 'label' => 'Vitrine · Blocs natifs (éditables)' ) );
 
 	$manifest = json_decode( file_get_contents( __DIR__ . '/patterns.json' ), true );
 	if ( ! is_array( $manifest ) ) {
@@ -142,12 +155,12 @@ write(path.join(WP, "theme-json-snippet.json"), JSON.stringify({
 }, null, 2) + "\n");
 
 write(path.join(WP, "readme.txt"), `=== Vitrine Blocks ===
-Requires at least: 6.5
+Requires at least: 6.6
 Tested up to: 6.9
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 
-${components.length} sections de site vitrine animées, en 9 styles.
+${components.length} sections de site vitrine animées et ${nativePatterns.length} sections en blocs natifs éditables, en 9 styles.
 
 == Installation ==
 1. Copier le dossier vitrine-blocks dans wp-content/plugins/ (ou le zipper et l'envoyer par Extensions > Ajouter).
@@ -158,9 +171,27 @@ ${components.length} sections de site vitrine animées, en 9 styles.
 Chaque composition est un bloc Groupe pleine largeur. Sélectionnez ce Groupe, puis Styles dans la barre latérale :
 Minimal, Swiss, Material, Bento, Éditorial, Scroll storytelling, Dark mode, Aurora, Mesh gradient.
 
-== Modifier le contenu ==
-Le contenu est un bloc HTML personnalisé : textes, liens et images se modifient dans le code du bloc.
-Remplacez un <div class="vx-media"> par <div class="vx-media"><img src="..." alt="..."></div> pour mettre une photo.
+== Deux familles de compositions ==
+1. Vitrine · Blocs natifs (éditables) : ${nativePatterns.length} sections (${nativePatterns.map((n) => n.title.replace(/ éditables?$/, "")).join(", ")})
+   construites uniquement avec des blocs de base. Chaque titre, paragraphe, bouton, question ou prix se modifie
+   directement dans l'éditeur, comme n'importe quel contenu WordPress.
+2. Les autres catégories : ${components.length} sections complètes dans un bloc HTML personnalisé. Rendu et animations
+   identiques à la librairie, mais textes et images se modifient dans le code du bloc.
+   Remplacez un <div class="vx-media"> par <div class="vx-media"><img src="..." alt="..."></div> pour mettre une photo.
+
+== Animer un bloc natif ==
+Bloc sélectionné > Avancé > Classe(s) CSS additionnelle(s) :
+vx-reveal (apparition), vx-reveal--blur, vx-reveal--scale, vx-reveal--left, vx-reveal--right, vx-reveal--mask,
+vx-split (titre mot par mot), vx-count (paragraphe contenant un nombre, qui compte jusqu'à sa valeur),
+vx-stagger (sur un bloc Colonnes ou Groupe : ses enfants apparaissent en cascade), vx-spotlight, vx-tilt.
+Les animations ne jouent que sur la page publiée : dans l'éditeur, le texte reste fixe pour être modifiable.
+
+== Image d'un bloc natif ==
+Les emplacements d'image sont des Groupes portant la classe vx-media : insérez-y un bloc Image, il remplit le cadre.
+
+== Tarifs mensuel / annuel ==
+Le paragraphe « Mensuel | Annuel | 2 mois offerts » devient un interrupteur sur la page publiée.
+Chaque formule contient deux paragraphes de prix : vx-price-month et vx-price-year. Les deux restent visibles dans l'éditeur.
 
 == Formulaire de contact ==
 La composition Contact fournit le style (.vx-form, .vx-field). Branchez-la sur votre extension de formulaire

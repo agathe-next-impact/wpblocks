@@ -2,7 +2,7 @@
 
 /* =====================================================================
    VITRINE · librairie de sections pour sites vitrines
-   @S(nom) est remplacé au build par .vx:is([data-vx="nom"], .is-style-vx-nom *)
+   @S(nom) est remplacé au build par .vx:is([data-vx="nom"], .is-style-vx-nom, .is-style-vx-nom *)
    ===================================================================== */
 
 @property --m1x { syntax: "<percentage>"; inherits: false; initial-value: 15%; }
@@ -193,14 +193,22 @@
 /* ---------- 3. Boutons & liens ---------- */
 .vx-btn {
   --b-bg: transparent; --b-ink: var(--v-ink); --b-line: var(--v-ink);
+  color: var(--b-ink);
+  font: 600 15px/1 var(--v-fb); letter-spacing: var(--v-btn-track); text-transform: var(--v-btn-case);
+  transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), color var(--dur-short);
+}
+/* Bouton HTML, ou lien interne d'un bloc Bouton WordPress (le conteneur reste neutre et transmet les variables). */
+.vx-btn:not(.wp-block-button), .vx-btn > .wp-block-button__link {
   position: relative; overflow: hidden; isolation: isolate;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 48px; padding: 0 22px; border-radius: var(--v-btn-r);
   border: 1px solid var(--b-line); background: var(--b-bg); color: var(--b-ink);
-  font: 600 15px/1 var(--v-fb); letter-spacing: var(--v-btn-track); text-transform: var(--v-btn-case);
   text-decoration: none; cursor: pointer; white-space: nowrap;
-  transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), color var(--dur-short);
 }
+.vx-btn > .wp-block-button__link { font: inherit; letter-spacing: inherit; text-transform: inherit; transition: inherit; transition-property: background-color, color, box-shadow; }
+.wp-block-button.vx-btn { border-radius: var(--v-btn-r); }
+.wp-block-button.vx-btn--arrow > .wp-block-button__link::after { content: ""; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform var(--dur-short) var(--ease-out); }
+.wp-block-button.vx-btn--arrow:hover > .wp-block-button__link::after { transform: translateX(4px); }
 .vx-btn:hover { transform: translateY(-2px); }
 .vx-btn:active { transform: translateY(0) scale(.97); transition-duration: var(--dur-micro); }
 .vx-btn:focus-visible, .vx-link:focus-visible, .vx-ulink:focus-visible, .vx-chip:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px; }
@@ -301,14 +309,17 @@
 @S(swiss) .vx-icon, @S(editorial) .vx-icon { background: transparent; color: var(--v-ink); width: auto; justify-content: start; }
 
 /* ---------- 5. Révélations au défilement ---------- */
-.vx-js [data-vx-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), filter var(--dur-long) var(--ease-out), clip-path 1.1s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
+.vx-js [data-vx-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), filter var(--dur-long) var(--ease-out), -webkit-mask-size 1.1s var(--ease-out), mask-size 1.1s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
 .vx-js [data-vx-reveal="blur"] { filter: blur(14px); transform: translate3d(0, 10px, 0); }
 .vx-js [data-vx-reveal="scale"] { transform: scale(.92); }
 .vx-js [data-vx-reveal="left"] { transform: translate3d(-40px, 0, 0); }
 .vx-js [data-vx-reveal="right"] { transform: translate3d(40px, 0, 0); }
-.vx-js [data-vx-reveal="mask"] { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); }
-.vx-js [data-vx-reveal="wipe"] { opacity: 1; transform: none; clip-path: inset(0 100% 0 0); }
-.vx-js [data-vx-reveal].is-in { opacity: 1; transform: none; filter: none; clip-path: inset(0 0 0 0); }
+/* Masque (et non clip-path) : un élément rogné par clip-path a une surface nulle pour IntersectionObserver
+   et ne serait jamais détecté. Le masque est purement visuel. */
+.vx-js :is([data-vx-reveal="mask"], [data-vx-reveal="wipe"]) { opacity: 1; transform: none; -webkit-mask: linear-gradient(#000 0 0) no-repeat; mask: linear-gradient(#000 0 0) no-repeat; }
+.vx-js [data-vx-reveal="mask"] { -webkit-mask-position: top; mask-position: top; -webkit-mask-size: 100% 0%; mask-size: 100% 0%; }
+.vx-js [data-vx-reveal="wipe"] { -webkit-mask-position: left; mask-position: left; -webkit-mask-size: 0% 100%; mask-size: 0% 100%; }
+.vx-js [data-vx-reveal].is-in { opacity: 1; transform: none; filter: none; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
 .vx-word { display: inline-block; overflow: hidden; vertical-align: top; padding: .12em .08em .1em; margin: -.12em -.08em -.1em; }
 .vx-word > span { display: inline-block; }
 .vx-js [data-vx-split] .vx-word > span { transform: translate3d(0, 110%, 0); transition: transform 1s var(--ease-out); transition-delay: calc(var(--i, 0) * 55ms); }
@@ -894,12 +905,107 @@
    ===================================================================== */
 @media (prefers-reduced-motion: reduce) {
   .vx *, .vx *::before, .vx *::after, .vx::before { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
-  .vx-js [data-vx-reveal], .vx-js [data-vx-split] .vx-word > span, .vx-js .vx-lines > span > span { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+  .vx-js [data-vx-reveal], .vx-js [data-vx-split] .vx-word > span, .vx-js .vx-lines > span > span { opacity: 1 !important; transform: none !important; filter: none !important; -webkit-mask: none !important; mask: none !important; }
   .vx-marquee__track { animation: none !important; }
 }
 
 /* =====================================================================
    13. WordPress : neutralise les marges du groupe porteur de style
    ===================================================================== */
-.wp-block-group[class*="is-style-vx-"] { padding: 0 !important; margin-block: 0 !important; max-width: none; }
-.wp-block-group[class*="is-style-vx-"] > .vx { margin: 0; }
+.wp-block-group[class*="is-style-vx-"]:not(.vx) { padding: 0 !important; margin-block: 0 !important; max-width: none; }
+.wp-block-group[class*="is-style-vx-"]:not(.vx) > .vx { margin: 0; }
+
+/* =====================================================================
+   14. Compositions natives : blocs Gutenberg de base (Groupe, Titre,
+   Paragraphe, Boutons, Colonnes, Détails, Citation, Liste)
+   La section porte à la fois .vx et .is-style-vx-<style>.
+   ===================================================================== */
+.vx.wp-block-group { margin-block: 0; padding-inline: 0; max-width: none; }
+.vx.wp-block-group :is(.is-layout-flow, .is-layout-constrained, .wp-block-column, .wp-block-group) > *,
+.vx.wp-block-group.is-layout-flow > * { margin-block: 0; max-width: none; }
+.vx.wp-block-group .vx-wrap { display: grid; gap: var(--space-6); }
+.vx.wp-block-group .vx-head { margin-bottom: var(--space-6); }
+.vx.wp-block-group .wp-block-buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
+.vx.wp-block-group .wp-block-button__link:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px; }
+.vx.wp-block-group .vx-head--center .wp-block-buttons, .vx.wp-block-group .vx-cta__box .wp-block-buttons { justify-content: center; }
+
+/* Colonnes : grille régulière, indépendante des réglages de colonnes du thème */
+.vx .wp-block-columns.vx-cols { display: grid; gap: var(--space-6); margin: 0; align-items: stretch; flex-wrap: nowrap; }
+.vx .wp-block-columns.vx-cols > .wp-block-column { flex-basis: auto !important; min-width: 0; width: auto; }
+.vx .vx-cols--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vx .vx-cols--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.vx .wp-block-column.vx-card { display: grid; gap: var(--space-4); align-content: start; }
+.vx-num { font: 500 13px var(--v-fl); color: var(--v-muted); letter-spacing: .08em; margin: 0; }
+
+/* Héros */
+.vx-nhero .vx-wrap { justify-items: start; }
+.vx-nhero .vx-h1 { max-width: 16ch; }
+.vx-nhero .vx-nhero__media { width: 100%; --ar: 21 / 8; margin-top: var(--space-6); }
+.vx-media > figure, .vx-media > .wp-block-image { position: absolute; inset: 0; margin: 0; }
+.vx-media > figure img, .vx-media > .wp-block-image img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Chiffres : la colonne prend la mise en forme .vx-stat */
+.vx-stats__grid.vx-cols { gap: 0; }
+.vx p.vx-stat__n { margin: 0; }
+
+/* Témoignages */
+.vx .wp-block-quote.vx-quote { margin: 0; padding: 0; border: 0; display: grid; gap: var(--space-6); font-style: normal; }
+.vx .wp-block-quote.vx-quote p { margin: 0; font-family: var(--v-fd); font-weight: var(--v-fw); font-size: clamp(20px, 1.8vw, 24px); line-height: 1.3; letter-spacing: -0.015em; color: var(--v-ink); }
+.vx .wp-block-quote.vx-quote p::before { content: "“"; display: block; font-family: var(--font-display-serif); font-size: 72px; line-height: 1; height: .45em; color: var(--v-accent); }
+.vx .wp-block-quote.vx-quote cite { font-style: normal; font-size: 14px; color: var(--v-muted); }
+
+/* Tarifs */
+.vx-plans.vx-cols { margin-top: var(--space-6); }
+.vx .wp-block-column.vx-plan { display: flex; flex-direction: column; gap: var(--space-5, 20px); }
+.vx .vx-plan .wp-block-buttons { margin-top: auto; }
+.vx .vx-plan .wp-block-button, .vx .vx-plan .wp-block-button__link { width: 100%; }
+.vx p.vx-price { margin: 0; color: var(--v-muted); }
+.vx p.vx-price strong { font-family: var(--v-fd); font-weight: var(--v-fw); font-size: 52px; letter-spacing: var(--v-track); line-height: 1; color: var(--v-ink); margin-right: 4px; font-variant-numeric: tabular-nums; }
+.vx-plan--featured p.vx-price strong { color: inherit; }
+.vx-plan--featured p.vx-price { color: inherit; }
+p.vx-plan__tag { position: absolute; margin: 0; }
+.vx-js .vx-price-year { display: none; }
+.vx-js .vx.is-yearly .vx-price-year { display: block; animation: vx-pricein .35s var(--ease-out); }
+.vx-js .vx.is-yearly .vx-price-month { display: none; }
+@keyframes vx-pricein { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
+p.vx-billing { margin: 0; }
+.vx-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15px; }
+.vx-checks li { position: relative; padding-left: 28px; }
+.vx-checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; background: var(--v-accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5l3 3 7-7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5l3 3 7-7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.vx-plan--featured .vx-checks li::before { background: currentColor; }
+
+/* FAQ : bloc Détails */
+.vx-faq__wrap.vx-cols { grid-template-columns: .8fr 1.2fr; gap: var(--space-16); align-items: start; }
+.vx .vx-acc .wp-block-details { margin: 0; }
+.vx .vx-acc .wp-block-details summary { position: relative; padding-right: 48px; }
+.vx .vx-acc .wp-block-details summary::after { content: "+"; position: absolute; right: 0; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; border: 1px solid var(--v-line); display: grid; place-items: center; font: 400 18px/1 var(--v-fb); transition: transform var(--dur-medium) var(--ease-spring), background-color var(--dur-short); }
+.vx .vx-acc .wp-block-details[open] summary::after { transform: rotate(135deg); background: var(--v-soft); }
+.vx .vx-acc .wp-block-details > :not(summary) { padding: 0 var(--space-12) 24px 0; margin: 0; color: var(--v-muted); }
+@S(swiss) .vx-acc .wp-block-details summary::after, @S(editorial) .vx-acc .wp-block-details summary::after { border-radius: 0; }
+
+/* Appel à l'action */
+.vx-cta__box .vx-eyebrow { color: inherit; }
+.vx-cta__box .vx-eyebrow::before { background: currentColor; }
+.vx.wp-block-group .vx-cta__box { padding-bottom: var(--space-16); }
+
+/* Contact */
+.vx-contact__wrap.vx-cols { grid-template-columns: .9fr 1.1fr; gap: var(--space-16); }
+.vx-infos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); font-size: 18px; }
+.vx-infos strong { display: block; font: 500 12px var(--v-fl); text-transform: uppercase; letter-spacing: .1em; color: var(--v-muted); margin-bottom: 4px; }
+.vx-ncontact__box { align-self: start; }
+.vx-ncontact__box :is(input, textarea, select) { width: 100%; font: inherit; color: var(--v-ink); background: transparent; border: 0; border-bottom: 1px solid color-mix(in oklab, var(--v-muted) 75%, transparent); padding: 12px 0; border-radius: 0; }
+.vx-ncontact__box :is(input, textarea, select):focus { outline: none; border-bottom-color: var(--v-accent); }
+.vx-ncontact__box :is(input[type="submit"], button[type="submit"]) { width: auto; border: 1px solid var(--v-accent); background: var(--v-accent); color: var(--v-on-accent); border-radius: var(--v-btn-r); padding: 14px 22px; font-weight: 600; cursor: pointer; }
+
+/* Animations déclarées par classe : masquées jusqu'à leur conversion par vitrine.js */
+@media (prefers-reduced-motion: no-preference) {
+  .vx-js :is(.vx-reveal, [class*="vx-reveal--"], .vx-stagger > *):not([data-vx-reveal]) { opacity: 0; }
+}
+
+@media (max-width: 900px) {
+  .vx .vx-cols--3, .vx .vx-cols--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vx-faq__wrap.vx-cols, .vx-contact__wrap.vx-cols { grid-template-columns: 1fr; gap: var(--space-8); }
+}
+@media (max-width: 560px) {
+  .vx .vx-cols--3, .vx .vx-cols--4 { grid-template-columns: 1fr; }
+}

@@ -236,6 +236,7 @@
     sw.addEventListener("click", function () {
       var on = sw.getAttribute("aria-checked") !== "true";
       sw.setAttribute("aria-checked", String(on));
+      if (root !== D) root.classList.toggle("is-yearly", on);
       all("[data-vx-month]", root).forEach(function (p) {
         p.classList.add("is-swap");
         W.setTimeout(function () {
@@ -327,10 +328,65 @@
     tick(); W.setInterval(tick, 1000);
   }
 
+  /* ---------- Alias de classes (blocs WordPress natifs) ----------
+     Dans l'éditeur, on ne pose que des classes CSS supplémentaires ; elles sont converties ici. */
+  var REVEALS = ["blur", "scale", "left", "right", "mask", "wipe"];
+  function revealOf(el) {
+    for (var k = 0; k < REVEALS.length; k++) if (el.classList.contains("vx-reveal--" + REVEALS[k])) return REVEALS[k];
+    return el.classList.contains("vx-reveal") ? "" : null;
+  }
+  function countAlias(el) {
+    var walker = D.createTreeWalker(el, 4), n;
+    while ((n = walker.nextNode())) {
+      var m = /\d+(?:[.,]\d+)?/.exec(n.nodeValue.replace(/\u00a0|\u202f/g, " "));
+      if (!m) continue;
+      var raw = m[0], val = raw.replace(",", ".");
+      var after = n.splitText(m.index); after.splitText(raw.length);
+      var sp = D.createElement("span");
+      sp.setAttribute("data-vx-count", val);
+      sp.textContent = after.nodeValue;
+      after.parentNode.replaceChild(sp, after);
+      return;
+    }
+  }
+  function billingAlias(el) {
+    var parts = el.textContent.split("|").map(function (t) { return t.trim(); });
+    var mk = function (tag, cls, txt) { var e = D.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+    el.textContent = "";
+    el.appendChild(mk("span", "", parts[0] || "Mensuel"));
+    var sw = mk("button", "vx-switch");
+    sw.type = "button"; sw.setAttribute("role", "switch"); sw.setAttribute("aria-checked", "false");
+    sw.setAttribute("aria-label", parts[1] || "Annuel");
+    el.appendChild(sw);
+    el.appendChild(mk("span", "", parts[1] || "Annuel"));
+    if (parts[2]) el.appendChild(mk("span", "vx-save", parts[2]));
+    el.setAttribute("data-vx-billing", "");
+  }
+  function aliases(root) {
+    all(".vx-stagger", root).forEach(function (g) {
+      if (!once(g, "stg")) return;
+      Array.prototype.slice.call(g.children).forEach(function (c, i) {
+        if (!c.hasAttribute("data-vx-reveal")) c.setAttribute("data-vx-reveal", revealOf(c) || "");
+        c.style.setProperty("--i", i);
+      });
+    });
+    all('.vx-reveal,[class*="vx-reveal--"]', root).forEach(function (el) {
+      var v = revealOf(el);
+      if (v !== null && !el.hasAttribute("data-vx-reveal")) el.setAttribute("data-vx-reveal", v);
+    });
+    all(".vx-split", root).forEach(function (el) { el.setAttribute("data-vx-split", ""); });
+    all(".vx-count", root).forEach(function (el) { if (once(el, "cta")) countAlias(el); });
+    all(".vx-spotlight", root).forEach(function (el) { el.setAttribute("data-vx-spotlight", ""); });
+    all(".vx-tilt", root).forEach(function (el) { el.setAttribute("data-vx-tilt", ""); });
+    all(".vx-magnetic", root).forEach(function (el) { el.setAttribute("data-vx-magnetic", ""); });
+    all("p.vx-billing:not([data-vx-billing])", root).forEach(billingAlias);
+  }
+
   /* ---------- Initialisation ---------- */
   function init(root) {
     root = root || D;
     D.documentElement.classList.add("vx-js");
+    aliases(root);
     all("[data-vx-split]", root).forEach(split);
     all("[data-vx-reveal],[data-vx-split],[data-vx-inview],.vx-lines,.vx-rule-draw", root).forEach(function (el) { inview(el, "in", markIn); });
     all("[data-vx-count]", root).forEach(function (el) { inview(el, "ct", count); });
