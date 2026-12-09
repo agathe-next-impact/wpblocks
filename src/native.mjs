@@ -18,7 +18,7 @@
 //   le menu « Modifier » de WordPress le lève sans contrôle de droits ;
 // - les animations passent par l'attribut vxMotion (panneau « Animation » de l'éditeur), traduit
 //   en data-vx-* au rendu par inc/motion.php ;
-// - compteurs, tarifs, défilement, carrousel, galerie filtrable, avant / après et horaires sont des blocs Vitrine (src/wp-plugin/blocks).
+// - compteurs, tarifs, défilement, carrousel, galerie filtrable, avant / après, horaires et carte sont des blocs Vitrine (src/wp-plugin/blocks).
 
 export const B = (name, attrs = {}, ...inner) => ({ name, attrs, inner: inner.flat(Infinity).filter(Boolean) });
 const cls = (...c) => c.filter(Boolean).join(" ") || undefined;
@@ -292,6 +292,22 @@ const siteInfo = (opts = {}) => stack([
 ].map(([k, key, v]) => stack([P(k, { className: "is-style-vx-eyebrow" }), P(v, { fontSize: "lead", ...bind({ content: key }, k) })], 1))
   .concat(stack([P("Horaires", { className: "is-style-vx-eyebrow" }), B("vitrine/hours", { groupDays: true })], 2)), 6, opts);
 
+/* Accès : adresse liée, horaires en direct, boutons d'appel et d'itinéraire, carte chargée au clic */
+const access = () => section("minimal", [
+  B("core/columns", { align: "wide", verticalAlignment: "center", style: { spacing: { blockGap: { left: sp(16) } } } },
+    B("core/column", { width: "42%", verticalAlignment: "center" },
+      stack([
+        eyebrow("Accès"),
+        H("Venez nous <em>voir</em>", 2, { fontSize: "headline", ...fx({ split: true }) }),
+        lead("Métro Cordeliers à 3 minutes, parking Grôlée à 200 mètres."),
+        P("12 rue des Tanneurs, 69002 Lyon", { fontSize: "lead", ...bind({ content: "address" }, "Adresse"), style: { spacing: { margin: { top: sp(4) } } } }),
+        B("vitrine/hours", { groupDays: true, structuredData: true }),
+        btns([["Appeler", "arrow", "tel:+33478000000", bind({ url: "phone_link" }, "Appeler")], ["Écrire", "ghost", "#", bind({ url: "email_link" }, "Écrire")]]),
+      ], 4)),
+    B("core/column", { width: "58%", verticalAlignment: "center" },
+      B("vitrine/map", { zoom: 16, ratio: "4/3", ...fx({ reveal: "fade" }) }))),
+]);
+
 /* Formulaire de contact natif : blocs « Formulaire de contact » et « Champ », bouton d'envoi natif.
    Grille native : les champs longs s'étendent sur deux colonnes (Disposition › Largeur). */
 const wide = { style: { layout: { columnSpan: 2 } } };
@@ -366,6 +382,7 @@ export const nativePatterns = [
   S("native-before-after", "Avant / après", "Bloc « Avant / après » : deux photos superposées et une poignée à faire glisser (souris, toucher, clavier). Un grand comparateur puis deux chantiers en cartes.", beforeAfter()),
   S("native-bento", "Grille bento", "Grille native à tuiles de tailles différentes (réglages Largeur et Hauteur de chaque tuile), compteurs et carte accent.", bento()),
   S("native-story", "Récit au défilement", "Colonne gauche collante (position sticky native) et étapes qui apparaissent une à une à droite.", story()),
+  S("native-access", "Accès et carte", "Adresse et horaires liés aux Coordonnées Vitrine, statut d'ouverture en direct, boutons Appeler et Écrire, et bloc « Carte » chargé seulement au clic du visiteur (aucune requête vers OpenStreetMap avant).", access()),
   S("native-contact", "Contact avec formulaire", "Coordonnées liées aux réglages et bloc « Formulaire de contact » : envoi sans rechargement, message reçu par e-mail et enregistré dans « Messages ».", contact()),
 ];
 
@@ -379,5 +396,5 @@ export const pagePatterns = [
   page("page-accueil-image", "Page d'accueil avec photo", "Héros plein écran en Couverture, grille bento, méthode en récit au défilement, témoignages, FAQ et appel à l'action.", [heroCover(), bento(), story(), testimonials(), faq(), cta()]),
   page("page-tarifs", "Page tarifs", "Formules avec bascule mensuel ou annuel, questions fréquentes et appel à l'action.", [pricing(), faq(), cta()]),
   page("page-realisations", "Page réalisations", "Galerie filtrable des projets, avant / après, témoignages et appel à l'action.", [gallery(), beforeAfter(), testimonials(), cta()]),
-  page("page-contact", "Page contact", "Coordonnées liées, formulaire de contact et questions fréquentes.", [contact(), faq()]),
+  page("page-contact", "Page contact", "Coordonnées liées, formulaire de contact, accès avec carte et questions fréquentes.", [contact(), access(), faq()]),
 ];

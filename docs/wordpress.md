@@ -86,7 +86,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 
 **Compositions HTML (29)** : le contenu est un bloc « HTML personnalisé » ; textes, liens et images se modifient dans le code du bloc. Pour une photo, remplacez `<div class="vx-media" …></div>` par `<div class="vx-media"><img src="…" alt="…"></div>`.
 
-**Compositions natives (15)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
+**Compositions natives (16)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
 
 | Besoin | Outil WordPress utilisé |
 | --- | --- |
@@ -95,6 +95,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 | Bento | Même grille ; chaque tuile règle sa **largeur** et sa **hauteur** en colonnes et rangées (Réglages › Disposition). WordPress replie les tuiles larges sur petit écran. |
 | Galerie filtrable | Bloc **Galerie filtrable** : grille native, un bloc « Élément de galerie » par projet, catégories saisies sur chaque élément ; les boutons de filtre se créent seuls |
 | Avant / après | Bloc **Avant / après** : un grand comparateur en 16:9, puis deux chantiers en cartes (format 4:3) dans une grille de 2 colonnes |
+| Accès | Colonnes : adresse liée, bloc **Horaires d'ouverture**, boutons Appeler et Écrire liés, et bloc **Carte** (4:3) à droite |
 | Récit au défilement | Groupe en **Position › Collante** dans la colonne gauche, étapes animées à droite |
 | Héros | Colonnes + bloc **Couverture** (style Cadre) prêt à recevoir une photo ; variante plein écran en Couverture 88 vh avec voile dégradé |
 | FAQ | Bloc **Accordéon** de WordPress 6.9 : une question ouverte à la fois, clavier et ARIA gérés par WordPress |
@@ -125,12 +126,13 @@ Pour changer de style : sélectionner la section, panneau Styles, choisir « Vit
 | Tarifs | Bloc « Tarifs mensuel ou annuel » : libellés dans ses réglages ; montants dans chaque bloc « Prix ». Formule mise en avant : style « Carte accent ». |
 | Galerie filtrable | Sélectionner un élément › réglages › **Catégories**, séparées par des virgules (« Maisons, Rénovation »). Le nombre de projets d'une composition est fixe ; pour une galerie dont on choisit le nombre d'éléments, insérer le bloc « Galerie filtrable » seul (outil d'insertion › Vitrine). Dans l'éditeur, chaque élément affiche ses catégories en pastille et cliquer un filtre atténue les autres éléments. |
 | Avant / après | Sélectionner le bloc : deux zones « Photo avant » et « Photo après » (import, médiathèque ou glisser-déposer), puis « Remplacer » dans la barre d'outils. Glisser la poignée dans l'éditeur règle sa position initiale. Format, étiquettes, textes alternatifs et option « Suivre la souris » dans les réglages. |
+| Carte | Sélectionner le bloc : l'adresse affichée et le repère viennent des Coordonnées Vitrine. Pour une autre adresse, la saisir puis « Localiser l'adresse » ; latitude et longitude se corrigent à la main. Zoom, format, texte du bouton et « Se souvenir du choix » dans les réglages. |
 | FAQ | Questions et réponses modifiables ; leur nombre est fixé par la composition. « Ouvert par défaut » dans les réglages de l'élément ; « Fermeture automatique » sur l'Accordéon. |
 | Formulaire | Bloc « Formulaire de contact » : étiquette de chaque champ modifiable dans le canevas ; type, obligation et choix dans les réglages du Champ ; objet de l'e-mail et messages après envoi dans les réglages du formulaire. |
 
 ### Structure verrouillée
 
-Chaque composition livrée (15 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
+Chaque composition livrée (16 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
 
 | Possible | Impossible |
 | --- | --- |
@@ -176,7 +178,7 @@ Les anciennes classes restent reconnues pour les contenus existants (Avancé ›
 
 ## Blocs Vitrine (API Interactivity)
 
-Neuf besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
+Dix besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
 
 | Bloc | Réglages | Côté visiteur |
 | --- | --- | --- |
@@ -187,6 +189,7 @@ Neuf besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais
 | **Galerie filtrable** `vitrine/gallery` et **Élément de galerie** `vitrine/gallery-item` | Grille native (largeur minimale des colonnes, espacement) ; libellé du bouton « tout », nom accessible des filtres, nombre d'éléments par filtre ; catégories sur chaque élément ; l'élément accepte n'importe quels blocs | Boutons de filtre créés depuis les catégories, dans l'ordre d'apparition (`aria-pressed`, groupe nommé). Les éléments hors filtre reçoivent l'attribut `hidden`, les autres réapparaissent avec un fondu court. Nombre de résultats annoncé (`aria-live`). Sans JavaScript, tout reste visible et les boutons sont masqués. L'état initial est calculé aussi par le serveur (état dérivé PHP de l'API Interactivity). |
 | **Formulaire de contact** `vitrine/contact-form` et **Champ** `vitrine/form-field` | Voir « Formulaire de contact » ci-dessous | Envoi sans rechargement, validation accessible, message enregistré dans « Messages » |
 | **Avant / après** `vitrine/before-after` | Photos avant et après (médiathèque : `srcset` et `sizes` générés), textes alternatifs, étiquettes (vides pour les masquer), format 16:9, 3:2, 4:3, 1:1 ou 4:5, position initiale, « Suivre la souris », nom accessible du curseur | La photo « avant » est découpée en CSS (`clip-path`) au-dessus de la photo « après ». La poignée est un vrai curseur `<input type="range">` transparent posé sur l'image : glisser à la souris ou au doigt, flèches, Origine et Fin au clavier, valeur annoncée (« Avant 35 %, Après 65 % »). Le défilement vertical de la page reste possible au doigt. Sans JavaScript, la comparaison reste figée à la position initiale. |
+| **Carte (chargée au clic)** `vitrine/map` | Adresse (vide : celle des Coordonnées Vitrine), latitude et longitude, zoom 10 à 19, format 16:9, 3:2, 4:3 ou 1:1 (carré sur mobile), texte du bouton, « Se souvenir du choix » | Voir « Carte chargée au clic » ci-dessous |
 | **Horaires d'ouverture** `vitrine/hours` | Statut, semaine, regroupement des jours identiques, fermetures à venir, données structurées ; couleurs, taille du texte, marges. Les horaires eux-mêmes : voir « Horaires d'ouverture » ci-dessous | Statut « Ouvert, ferme à 12 h 30 », « Ferme bientôt » (30 dernières minutes), « Fermé, ouvre lundi à 9 h » ou « Fermeture exceptionnelle, réouverture… » avec son motif ; ligne du jour en gras. |
 | **Carrousel** `vitrine/carousel` | Diapositives visibles (1 à 4), aperçu de la suivante, nom accessible | Défilement natif aimanté (doigt, molette, clavier), boutons précédent et suivant désactivés aux extrémités, position « 2 / 5 » annoncée (`aria-live`). |
 
@@ -243,11 +246,33 @@ Vérifié dans WordPress 6.9.4 avec un visiteur sur le fuseau de New York et le 
 
 Les compositions natives ne contiennent aucun HTML écrit à la main. `src/native.mjs` décrit des arbres de blocs ; `tools/serialize-native.mjs` les passe à `createBlock()` puis `serialize()` de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library` à l'étiquette npm `wp-6.9`) et écrit `src/native/*.html`. Le balisage est donc celui que l'éditeur produirait lui-même.
 
-Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 15 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 78 fichiers et 1 590 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
+Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 16 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 80 fichiers et 1 646 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
 
 ```bash
 cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd .. && node build.mjs
 ```
+
+## Carte chargée au clic
+
+Une carte intégrée (Google Maps, OpenStreetMap) dépose des cookies ou transmet l'adresse IP du visiteur dès l'affichage de la page, ce qui demande son consentement préalable (RGPD, recommandations de la CNIL). Le bloc **Carte** (`vitrine/map`, `inc/geocode.php`) n'envoie donc rien tant que le visiteur ne l'a pas demandé.
+
+| Étape | Comportement |
+| --- | --- |
+| Avant le clic | Illustration de rues dessinée en SVG dans la page, repère, adresse, bouton « Afficher la carte » et mention « La carte est fournie par OpenStreetMap : votre adresse IP lui sera transmise. » L'iframe existe mais sans adresse : aucune requête vers un tiers. |
+| Au clic | L'iframe reçoit l'adresse de la carte OpenStreetMap (`export/embed.html`, repère centré, emprise calculée depuis le zoom) et prend le focus clavier. |
+| Choix mémorisé | Avec « Se souvenir du choix » (activé par défaut), l'accord est gardé dans le navigateur (`localStorage`, clé `vx-map-consent`) et les cartes suivantes s'affichent directement. Aucun cookie. |
+| Sans JavaScript | Bouton masqué ; les liens restent. |
+| Toujours présents | Liens « Itinéraire » (Google Maps, nouvel onglet) et « Voir sur OpenStreetMap », utiles aussi au visiteur qui refuse la carte. |
+
+| Localisation de l'adresse | Détail |
+| --- | --- |
+| Source | Service Nominatim d'OpenStreetMap, appelé **par le serveur WordPress**, jamais par le navigateur du visiteur. |
+| Adresse du site | Localisée automatiquement quand l'adresse des Coordonnées Vitrine change (option `vitrine_geo`). |
+| Autre adresse | Bouton « Localiser l'adresse » dans les réglages du bloc (route REST `vitrine/v1/geocode`, réservée aux comptes qui peuvent modifier des contenus). |
+| Cache | Une requête par adresse, résultat gardé 90 jours (transient), conformément à la politique d'usage de Nominatim. |
+| Échec | Message dans les réglages (« Adresse introuvable… », « Service injoignable… ») ; latitude et longitude se saisissent alors à la main. Sans coordonnées, le bloc affiche l'adresse et le lien d'itinéraire, sans bouton. |
+
+Vérifié dans WordPress 6.9.4 : aucune requête vers openstreetmap.org avant le clic, iframe chargée et focus déplacé après, chargement direct au rechargement une fois l'accord mémorisé, affichage sans JavaScript, aperçu dans l'éditeur, route REST (refus pour un visiteur anonyme, erreur 422 pour une adresse inconnue), cache des localisations.
 
 ## Formulaire de contact
 

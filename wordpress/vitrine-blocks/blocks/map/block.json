@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/map",
+	"title": "Carte (chargée au clic)",
+	"category": "vitrine",
+	"icon": "location-alt",
+	"description": "Carte OpenStreetMap chargée seulement quand le visiteur la demande : aucun cookie ni requête vers un service tiers avant le clic. Adresse reprise des Coordonnées Vitrine, lien d'itinéraire.",
+	"keywords": [ "carte", "plan", "accès", "itinéraire", "adresse", "openstreetmap", "rgpd" ],
+	"textdomain": "vitrine-blocks",
+	"attributes": {
+		"address": { "type": "string", "default": "" },
+		"lat": { "type": "string", "default": "" },
+		"lon": { "type": "string", "default": "" },
+		"zoom": { "type": "number", "default": 16 },
+		"ratio": { "type": "string", "enum": [ "16/9", "3/2", "4/3", "1/1" ], "default": "4/3" },
+		"remember": { "type": "boolean", "default": true },
+		"buttonText": { "type": "string", "default": "Afficher la carte" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"interactivity": true,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

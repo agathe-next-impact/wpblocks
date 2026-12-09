@@ -35,3 +35,4 @@ require __DIR__ . '/inc/bindings.php';
 require __DIR__ . '/inc/synced.php';
 require __DIR__ . '/inc/contact.php';
 require __DIR__ . '/inc/hours.php';
+require __DIR__ . '/inc/geocode.php';

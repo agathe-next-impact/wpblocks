@@ -516,6 +516,18 @@
     "viewportWidth": 1280
   },
   {
+    "slug": "vitrine/native-access",
+    "file": "native-access.html",
+    "title": "Accès et carte",
+    "description": "Adresse et horaires liés aux Coordonnées Vitrine, statut d'ouverture en direct, boutons Appeler et Écrire, et bloc « Carte » chargé seulement au clic du visiteur (aucune requête vers OpenStreetMap avant).",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
     "slug": "vitrine/native-contact",
     "file": "native-contact.html",
     "title": "Contact avec formulaire",
@@ -603,7 +615,7 @@
     "slug": "vitrine/page-contact",
     "file": "page-contact.html",
     "title": "Page contact",
-    "description": "Coordonnées liées, formulaire de contact et questions fréquentes.",
+    "description": "Coordonnées liées, formulaire de contact, accès avec carte et questions fréquentes.",
     "categories": [
       "vitrine",
       "vitrine-pages"
