@@ -24,6 +24,17 @@ require("@wordpress/hooks").addFilter("blocks.registerBlockType", "vitrine/motio
   ...settings, attributes: { ...settings.attributes, vxMotion: { type: "object" } },
 }));
 require("@wordpress/block-library").registerCoreBlocks();
+// Blocs Vitrine (src/wp-plugin/blocks) : métadonnées réelles, save identique à index.js.
+{
+  const { InnerBlocks } = require("@wordpress/block-editor");
+  const { createElement } = require("@wordpress/element");
+  const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "wp-plugin", "blocks");
+  for (const name of fs.readdirSync(dir)) {
+    const meta = JSON.parse(fs.readFileSync(path.join(dir, name, "block.json"), "utf8"));
+    const withInner = fs.readFileSync(path.join(dir, name, "index.js"), "utf8").includes("InnerBlocks.Content");
+    blocks.registerBlockType(meta, { save: withInner ? () => createElement(InnerBlocks.Content) : () => null });
+  }
+}
 // Styles de bloc : sans eux, is-style-* reste une classe libre (le balisage est identique).
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");

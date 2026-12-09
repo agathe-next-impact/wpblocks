@@ -42,7 +42,7 @@
 .vx *, .vx *::before, .vx *::after { box-sizing: border-box; }
 /* Bloc portant un style de section : couleurs et polices viennent de theme.json (style_data),
    le CSS n'ajoute que le support des fonds animés. */
-@SECTIONS { position: relative; isolation: isolate; }
+@SECTIONS { position: relative; isolation: isolate; overflow-x: clip; } /* clip, pas hidden : la position collante reste possible */
 /* Sections pleine largeur empilées : pas d’espace de bloc entre elles (fonds bord à bord). */
 :where(.is-layout-constrained, .is-layout-flow) > :is(@SECTIONS, .vx-host).alignfull + :is(@SECTIONS, .vx-host).alignfull { margin-block-start: 0; }
 :is(@S(aurora), @S(mesh), @S(dark)):not(.vx) { overflow: clip; }
@@ -942,6 +942,11 @@
 .is-style-vx-card-accent .is-style-vx-ghost .wp-block-button__link { background: transparent; color: inherit; border-color: currentColor; }
 .is-style-vx-card-accent { --v-em-color: currentColor; }
 .is-style-vx-card-accent :is(h1, h2, h3) em { opacity: .7; }
+.is-style-vx-card-accent .wp-block-vitrine-counter__value { color: inherit; }
+.is-style-vx-card-accent :is(.wp-block-vitrine-counter__affix, .wp-block-vitrine-counter__label) { color: inherit; opacity: .78; }
+/* Sur-titre centré (le style est en flex pour la pastille) */
+.is-style-vx-eyebrow.has-text-align-center { justify-content: center; }
+.is-style-vx-eyebrow.has-text-align-right { justify-content: flex-end; }
 
 /* Cadre sans média : fond doux aux couleurs du style, remplacé par la photo dès qu'elle est ajoutée */
 .wp-block-cover.is-style-vx-frame:not(:has(> .wp-block-cover__image-background, > .wp-block-cover__video-background)) { background: radial-gradient(120% 90% at 20% 10%, var(--v-soft) 0%, transparent 60%), linear-gradient(160deg, var(--v-surface), var(--v-line)); }

@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/marquee",
+	"title": "Défilement continu",
+	"category": "vitrine",
+	"icon": "leftright",
+	"description": "Bande qui défile sans fin : logos clients, mots-clés, avis courts. Bouton pause accessible, arrêt au survol et respect de « réduire les animations ».",
+	"keywords": [ "logos", "clients", "bandeau", "marquee", "défilement" ],
+	"textdomain": "vitrine-blocks",
+	"attributes": {
+		"speed": { "type": "number", "default": 40 },
+		"reverse": { "type": "boolean", "default": false },
+		"pauseOnHover": { "type": "boolean", "default": true },
+		"fade": { "type": "boolean", "default": true },
+		"pauseLabel": { "type": "string", "default": "Mettre en pause le défilement" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"interactivity": true,
+		"align": [ "wide", "full" ],
+		"color": { "text": true, "background": true },
+		"typography": { "fontSize": true },
+		"spacing": { "padding": true, "margin": [ "top", "bottom" ], "blockGap": true }
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

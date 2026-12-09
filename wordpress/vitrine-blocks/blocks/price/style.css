@@ -1,0 +1,11 @@
+.wp-block-vitrine-price > p { margin: 0; }
+.wp-block-vitrine-price strong { font-family: var(--v-fd, inherit); font-weight: var(--v-fw, 600); font-size: clamp(40px, 4vw, 52px); letter-spacing: var(--v-track, -0.03em); line-height: 1; margin-right: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wp-block-vitrine-price span { opacity: .8; }
+.wp-block-vitrine-price__row:not([hidden]) { animation: vx-price-in .35s cubic-bezier(.16,1,.3,1); }
+@keyframes vx-price-in { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
+@media (prefers-reduced-motion: reduce) { .wp-block-vitrine-price__row { animation: none !important; } }
+/* Éditeur : les deux montants restent visibles, celui qui n'est pas prévisualisé est atténué. */
+.editor-styles-wrapper .wp-block-vitrine-price__row { animation: none; }
+.editor-styles-wrapper .wp-block-vitrine-price__row:not(.is-active) { opacity: .45; }
+.editor-styles-wrapper .wp-block-vitrine-price__row:not(.is-active) strong { font-size: 24px; }
+.editor-styles-wrapper .wp-block-vitrine-price__row::after { content: attr(data-period); font: 500 11px/1 var(--wp--preset--font-family--mono, monospace); letter-spacing: .08em; text-transform: uppercase; margin-left: 8px; opacity: .6; }

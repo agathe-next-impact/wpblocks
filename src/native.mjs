@@ -12,7 +12,8 @@
 // - les cartes sont verrouillées en « contenu seul » : textes, liens et images modifiables,
 //   structure fixe ; la carte se duplique depuis la grille ;
 // - les animations passent par l'attribut vxMotion (panneau « Animation » de l'éditeur), traduit
-//   en data-vx-* au rendu par inc/motion.php ; reste la bascule de tarifs (vx-billing, vx-price-*).
+//   en data-vx-* au rendu par inc/motion.php ;
+// - compteurs, tarifs, défilement et carrousel sont des blocs Vitrine (src/wp-plugin/blocks).
 
 export const B = (name, attrs = {}, ...inner) => ({ name, attrs, inner: inner.flat(Infinity).filter(Boolean) });
 const cls = (...c) => c.filter(Boolean).join(" ") || undefined;
@@ -27,9 +28,12 @@ const eyebrow = (t, attrs = {}) => P(t, { ...fx({ reveal: "fade" }), ...attrs, c
 const lead = (t, attrs = {}) => P(t, { ...fx({ reveal: "fade", delay: 100 }), ...attrs, className: cls("is-style-vx-lead", attrs.className) });
 const btns = (list, attrs = {}) => B("core/buttons", attrs, list.map(([text, style, url = "#", extra = {}]) =>
   B("core/button", { text, url, ...(style ? { className: `is-style-vx-${style}` } : {}), ...extra })));
-/** Grille native : au plus `cols` colonnes, jamais plus étroites que `min` (passe seule à 2 puis 1 colonne). */
-const grid = (min, children, { className, cols = 3, motion = { stagger: "fade" } } = {}) => B("core/group", {
-  align: "wide", className, ...fx(motion), style: { spacing: { blockGap: sp(6) } }, layout: { type: "grid", columnCount: cols, minimumColumnWidth: min },
+/** Grille native en mode « largeur minimale » (auto-fill) : seul mode réactif de WordPress 6.9.
+ *  Le nombre de colonnes découle de la largeur large (1180 px) : 18rem et 20rem donnent 3 colonnes,
+ *  15rem en donne 4 ; la grille passe seule à 2 puis 1 colonne. Un nombre de colonnes fixe
+ *  (columnCount) resterait figé sur mobile. */
+const grid = (min, children, { className, motion = { stagger: "fade" } } = {}) => B("core/group", {
+  align: "wide", className, ...fx(motion), style: { spacing: { blockGap: sp(6) } }, layout: { type: "grid", minimumColumnWidth: min },
 }, children);
 const stack = (children, gap = 4, { className, align, justify, style = {}, motion } = {}) => B("core/group", {
   className, align, ...(motion ? fx(motion) : {}), style: { ...style, spacing: { ...(style.spacing || {}), blockGap: sp(gap) } },
@@ -103,15 +107,15 @@ const services = () => section("minimal", [
 
 const stats = () => section("minimal", [
   head({ eb: "En chiffres", title: "Quinze ans de projets <em>bien faits</em>" }),
-  grid("11rem", [
-    ["15<sup>ans</sup>", "d'expérience dans la région"],
-    ["1240", "clients accompagnés"],
-    ["98<sup>%</sup>", "recommandent nos services"],
-    ["4,9<sup>/5</sup>", "note moyenne sur 312 avis"],
-  ].map(([n, l]) => stack([
-    P(n, { className: "is-style-vx-figure", ...fx({ count: true }) }),
-    P(l, { className: "is-style-vx-muted" }),
-  ], 2, { style: { border: { top: { width: "1px", style: "solid", color: "var(--v-line, #e3e3e0)" } }, spacing: { padding: { top: sp(6) } } } })), { cols: 4 }),
+  grid("15rem", [
+    [15, 0, "", " ans", "d'expérience dans la région"],
+    [1240, 0, "", "", "clients accompagnés"],
+    [98, 0, "", " %", "recommandent nos services"],
+    [4.9, 1, "", "/5", "note moyenne sur 312 avis"],
+  ].map(([value, decimals, prefix, suffix, label]) => B("vitrine/counter", {
+    value, decimals, prefix, suffix, label,
+    style: { border: { top: { width: "1px", style: "solid", color: "var(--v-line, #e3e3e0)" } }, spacing: { padding: { top: sp(6) } } },
+  }))),
 ]);
 
 const testimonials = () => section("minimal", [
@@ -125,21 +129,87 @@ const testimonials = () => section("minimal", [
 
 const pricing = () => section("minimal", [
   head({ eb: "Tarifs", title: "Des formules <em>simples et sans engagement</em>", center: true }),
-  P("Mensuel | Annuel | 2 mois offerts", { className: "vx-billing", align: "center", ...fx({ reveal: "fade" }) }),
-  grid("17rem", [
-    ["Essentiel", "Pour démarrer avec un site clair.", "29 €", "24 €", ["5 pages", "Hébergement et sauvegardes", "Formulaire de contact"], false],
-    ["Pro", "Pour être trouvé et convertir.", "59 €", "49 €", ["Pages illimitées", "Référencement local suivi", "Statistiques mensuelles", "Support prioritaire"], true],
-    ["Sur mesure", "Pour les projets plus ambitieux.", "Sur devis", "Sur devis", ["Fonctionnalités spécifiques", "Multilingue", "Accompagnement dédié"], false],
-  ].map(([name, desc, pm, py, items, featured]) => card([
-    featured ? P("Le plus choisi", { className: "is-style-vx-eyebrow" }) : null,
-    H(name, 3, { fontSize: "title" }),
-    P(desc, { className: "is-style-vx-muted" }),
-    P(`<strong>${pm}</strong> / mois HT`, { className: "vx-price vx-price-month" }),
-    P(`<strong>${py}</strong> / mois HT, facturé à l'année`, { className: "vx-price vx-price-year" }),
-    B("core/list", { className: "is-style-vx-checks" }, items.map((t) => B("core/list-item", { content: t }))),
-    btns([["Choisir", featured ? "" : "ghost", "#", { width: 100 }]], { className: "vx-plan-cta" }),
-  ], { accent: featured, className: "vx-plan" }))),
-], { className: "vx-npricing" });
+  B("vitrine/pricing", { align: "wide", style: { spacing: { blockGap: sp(8) } }, ...fx({ reveal: "fade" }) },
+    grid("20rem", [
+      ["Essentiel", "Pour démarrer avec un site clair.", "29 €", "24 €", ["5 pages", "Hébergement et sauvegardes", "Formulaire de contact"], false],
+      ["Pro", "Pour être trouvé et convertir.", "59 €", "49 €", ["Pages illimitées", "Référencement local suivi", "Statistiques mensuelles", "Support prioritaire"], true],
+      ["Sur mesure", "Pour les projets plus ambitieux.", "Sur devis", "Sur devis", ["Fonctionnalités spécifiques", "Multilingue", "Accompagnement dédié"], false],
+    ].map(([name, desc, monthly, yearly, items, featured]) => card([
+      featured ? P("Le plus choisi", { className: "is-style-vx-eyebrow" }) : null,
+      H(name, 3, { fontSize: "title" }),
+      P(desc, { className: "is-style-vx-muted" }),
+      B("vitrine/price", monthly === "Sur devis"
+        ? { monthly, yearly, monthlyNote: "", yearlyNote: "" }
+        : { monthly, yearly }),
+      B("core/list", { className: "is-style-vx-checks" }, items.map((t) => B("core/list-item", { content: t }))),
+      btns([["Choisir", featured ? "" : "ghost", "#", { width: 100 }]], { className: "vx-plan-cta" }),
+    ], { accent: featured, className: "vx-plan" }))))
+]);
+
+/* Bandeau de logos : bloc Défilement continu */
+const logos = () => section("minimal", [
+  P("Ils nous font confiance", { className: "is-style-vx-eyebrow", align: "center" }),
+  B("vitrine/marquee", { align: "wide", speed: 36, style: { spacing: { blockGap: sp(16) } }, fontSize: "title" },
+    ["Atelier Lumen", "Maison Brune", "Studio Nord", "Café Lune", "Kinésis", "Bistrot Saïgon", "Menuiserie Lemaire"].map((t) =>
+      P(t, { style: { typography: { fontWeight: "600", letterSpacing: "-0.02em" } }, className: "is-style-vx-muted" }))),
+], { className: "vx-nlogos" });
+
+/* Réalisations : bloc Carrousel, une carte par diapositive */
+const projects = () => section("minimal", [
+  head({ eb: "Réalisations", title: "Des projets <em>qui durent</em>", text: "Faites défiler au doigt, à la molette ou avec les flèches du clavier." }),
+  B("vitrine/carousel", { align: "wide", perView: 3, peek: true, label: "Nos réalisations" },
+    [["Maison Brune", "Rénovation d'une longère, 180 m²"], ["Café Lune", "Identité et aménagement du comptoir"], ["Studio Nord", "Bureaux pour 24 personnes"], ["Kinésis", "Cabinet de kinésithérapie et site de réservation"], ["Atelier Lumen", "Boutique en ligne et catalogue"]]
+      .map(([t, d]) => card([
+        B("core/cover", { dimRatio: 0, minHeight: 260, className: "is-style-vx-frame", layout: { type: "constrained" } }, P("", { placeholder: "Photo du projet" })),
+        H(t, 3, { fontSize: "title" }),
+        P(d, { className: "is-style-vx-muted" }),
+      ], { motion: { hover: "tilt" } }))),
+]);
+
+/* Bento : grille native, chaque tuile règle sa largeur et sa hauteur (columnSpan / rowSpan) */
+const tile = (children, span = [1, 1], { accent = false, motion } = {}) => B("core/group", {
+  className: accent ? "is-style-vx-card-accent" : "is-style-vx-card", ...(motion ? fx(motion) : {}),
+  style: { layout: { columnSpan: span[0], rowSpan: span[1] }, spacing: { blockGap: sp(3) } },
+  layout: { type: "flex", orientation: "vertical", justifyContent: "stretch", verticalAlignment: "space-between" },
+}, children);
+const bento = () => section("bento", [
+  head({ eb: "Pourquoi nous", title: "Tout ce qu'il faut, <em>rien de trop</em>" }),
+  B("core/group", { align: "wide", ...fx({ stagger: "scale" }), style: { spacing: { blockGap: sp(4) } }, layout: { type: "grid", minimumColumnWidth: "15rem" } },
+    tile([
+      P("Délai moyen", { className: "is-style-vx-eyebrow" }),
+      B("vitrine/counter", { value: 5, suffix: " sem.", label: "entre le premier rendez-vous et la mise en ligne", fontSize: "display" }),
+    ], [2, 2], { accent: true }),
+    tile([H("Un seul interlocuteur", 3, { fontSize: "title" }), P("Du devis à la maintenance, la même personne suit votre projet.", { className: "is-style-vx-muted" })], [2, 1], { motion: { hover: "spotlight" } }),
+    tile([B("vitrine/counter", { value: 4.9, decimals: 1, suffix: "/5", label: "312 avis vérifiés" })], [1, 1]),
+    tile([B("vitrine/counter", { value: 98, suffix: " %", label: "de clients satisfaits" })], [1, 1]),
+    tile([
+      B("core/cover", { dimRatio: 0, minHeight: 220, className: "is-style-vx-frame", layout: { type: "constrained" } }, P("", { placeholder: "Photo d'atelier" })),
+      H("Fabriqué à Lyon", 3, { fontSize: "title" }),
+    ], [2, 1]),
+    tile([H("Sans engagement", 3, { fontSize: "title" }), P("Résiliable à tout moment, vos contenus vous appartiennent.", { className: "is-style-vx-muted" })], [2, 1], { motion: { hover: "spotlight" } })),
+]);
+
+/* Récit au défilement : colonne gauche collante (position sticky native), étapes à droite */
+const story = () => section("story", [
+  B("core/columns", { align: "wide", style: { spacing: { blockGap: { left: sp(16) } } } },
+    B("core/column", { width: "42%" },
+      B("core/group", { style: { position: { type: "sticky", top: "96px" }, spacing: { blockGap: sp(6) } }, layout: { type: "flex", orientation: "vertical", justifyContent: "stretch" } },
+        eyebrow("Notre méthode"),
+        H("Quatre étapes, <em>aucune surprise</em>", 2, { fontSize: "headline", ...fx({ split: true }) }),
+        lead("La colonne de gauche reste visible pendant que les étapes défilent : réglage natif « Position › Collante » du bloc Groupe."),
+        B("core/cover", { dimRatio: 0, minHeight: 280, className: "is-style-vx-frame", layout: { type: "constrained" }, ...fx({ reveal: "mask" }) }, P("", { placeholder: "Image d'illustration" })))),
+    B("core/column", { width: "58%" },
+      stack([
+        ["01", "Écouter", "Un rendez-vous pour comprendre votre métier, vos clients et ce qui vous distingue."],
+        ["02", "Esquisser", "Maquettes et premiers textes en dix jours. Vous validez avant toute production."],
+        ["03", "Construire", "Développement, contenus, photos. Vous suivez l'avancement chaque semaine."],
+        ["04", "Lancer", "Mise en ligne, formation d'une heure et suivi pendant trois mois."],
+      ].map(([n, t, d]) => stack([
+        P(n, { fontFamily: "mono", fontSize: "caption", className: "is-style-vx-muted" }),
+        H(t, 3, { fontSize: "headline" }),
+        P(d, { className: "is-style-vx-lead" }),
+      ], 3, { motion: { reveal: "fade" }, style: { spacing: { padding: { top: sp(16), bottom: sp(16) } }, border: { top: { width: "1px", style: "solid", color: "var(--v-line, #e3e3e0)" } } } })), 0, { justify: "stretch" }))),
+]);
 
 const faqItems = [
   ["Combien de temps pour créer un site vitrine ?", "Comptez quatre à six semaines entre le premier rendez-vous et la mise en ligne, selon le nombre de pages et la disponibilité des contenus."],
@@ -201,11 +271,15 @@ export const nativePatterns = [
   S("native-hero", "Héros éditable", "Deux colonnes : sur-titre, grand titre découpé en mots, accroche, boutons Flèche et Contour, et un bloc Couverture prêt à recevoir une photo.", hero()),
   S("native-hero-cover", "Héros plein écran (Couverture)", "Bloc Couverture pleine largeur, 88 % de la hauteur d'écran, voile dégradé réglable : déposez une photo ou une vidéo de fond.", heroCover()),
   S("native-services", "Services éditables", "En-tête puis cartes de service dans une grille native qui passe de 3 à 1 colonne selon la largeur. Cartes verrouillées en contenu seul.", services()),
-  S("native-stats", "Chiffres clés éditables", "Quatre chiffres qui comptent jusqu'à leur valeur (style de paragraphe « Chiffre »). Le nombre est lu dans le texte : « 1240 », « 4,9/5 ».", stats()),
+  S("native-stats", "Chiffres clés", "Quatre blocs « Compteur animé » : valeur, décimales, préfixe et suffixe dans les réglages du bloc.", stats()),
   S("native-testimonials", "Témoignages éditables", "Citations clients (style « Témoignage ») dans des cartes, en grille native.", testimonials()),
-  S("native-pricing", "Tarifs éditables", "Trois formules avec bascule mensuel ou annuel. La formule mise en avant utilise le style « Carte accent ».", pricing()),
+  S("native-pricing", "Tarifs mensuel ou annuel", "Bloc « Tarifs » avec interrupteur et blocs « Prix » : les montants changent sans recharger la page. Formule mise en avant en « Carte accent ».", pricing()),
   S("native-faq", "FAQ éditable", "Bloc Accordéon de WordPress 6.9 : une question ouverte à la fois, clavier et ARIA gérés par WordPress.", faq()),
   S("native-cta", "Appel à l'action éditable", "Encadré « Carte accent » centré qui s'agrandit à l'apparition, titre découpé en mots et deux boutons.", cta()),
+  S("native-logos", "Logos en défilement continu", "Bloc « Défilement continu » : bande de noms ou de logos qui défile sans fin, pause accessible, arrêt au survol.", logos()),
+  S("native-projects", "Réalisations en carrousel", "Bloc « Carrousel » : une carte par diapositive, défilement aimanté natif, boutons et position annoncée.", projects()),
+  S("native-bento", "Grille bento", "Grille native à tuiles de tailles différentes (réglages Largeur et Hauteur de chaque tuile), compteurs et carte accent.", bento()),
+  S("native-story", "Récit au défilement", "Colonne gauche collante (position sticky native) et étapes qui apparaissent une à une à droite.", story()),
   S("native-contact", "Contact éditable", "Coordonnées et carte d'action. Placez le bloc de votre extension de formulaire dans la carte.", contact()),
 ];
 
@@ -215,8 +289,8 @@ const page = (slug, title, description, trees) => ({
   blockTypes: ["core/post-content"], postTypes: ["page"], categories: ["vitrine-pages"],
 });
 export const pagePatterns = [
-  page("page-accueil", "Page d'accueil", "Héros, services, chiffres, témoignages et appel à l'action.", [hero(), services(), stats(), testimonials(), cta()]),
-  page("page-accueil-image", "Page d'accueil avec photo", "Héros plein écran en Couverture, services, témoignages, FAQ et appel à l'action.", [heroCover(), services(), testimonials(), faq(), cta()]),
+  page("page-accueil", "Page d'accueil", "Héros, logos, services, chiffres, réalisations, témoignages et appel à l'action.", [hero(), logos(), services(), stats(), projects(), testimonials(), cta()]),
+  page("page-accueil-image", "Page d'accueil avec photo", "Héros plein écran en Couverture, grille bento, méthode en récit au défilement, témoignages, FAQ et appel à l'action.", [heroCover(), bento(), story(), testimonials(), faq(), cta()]),
   page("page-tarifs", "Page tarifs", "Formules avec bascule mensuel ou annuel, questions fréquentes et appel à l'action.", [pricing(), faq(), cta()]),
   page("page-contact", "Page contact", "Coordonnées, carte d'action et questions fréquentes.", [contact(), faq()]),
 ];

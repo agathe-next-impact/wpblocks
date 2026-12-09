@@ -1,0 +1,21 @@
+.wp-block-vitrine-marquee { position: relative; --vx-marquee-gap: var(--wp--style--block-gap, 48px); }
+.wp-block-vitrine-marquee__viewport { display: flex; overflow: hidden; gap: var(--vx-marquee-gap); }
+.wp-block-vitrine-marquee.has-edge-fade .wp-block-vitrine-marquee__viewport { -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.wp-block-vitrine-marquee__track { display: flex; flex: none; align-items: center; gap: var(--vx-marquee-gap); min-width: 100%; justify-content: space-around; }
+.wp-block-vitrine-marquee__track > * { flex: none; margin: 0 !important; white-space: nowrap; }
+.wp-block-vitrine-marquee__track img { max-height: 40px; width: auto; }
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-vitrine-marquee .wp-block-vitrine-marquee__viewport > .wp-block-vitrine-marquee__track { animation: vx-marquee var(--vx-marquee-duration, 40s) linear infinite; }
+	.wp-block-vitrine-marquee.is-reverse .wp-block-vitrine-marquee__viewport > .wp-block-vitrine-marquee__track { animation-direction: reverse; }
+	.wp-block-vitrine-marquee.is-paused .wp-block-vitrine-marquee__track,
+	.wp-block-vitrine-marquee.has-hover-pause:hover .wp-block-vitrine-marquee__track,
+	.wp-block-vitrine-marquee:focus-within .wp-block-vitrine-marquee__track { animation-play-state: paused; }
+}
+@keyframes vx-marquee { to { transform: translateX(calc(-100% - var(--vx-marquee-gap))); } }
+.wp-block-vitrine-marquee__pause { position: absolute; right: 0; bottom: -40px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--v-line, currentColor); background: transparent; color: inherit; cursor: pointer; opacity: 0; transition: opacity .2s; }
+.wp-block-vitrine-marquee:hover .wp-block-vitrine-marquee__pause, .wp-block-vitrine-marquee__pause:focus-visible, .wp-block-vitrine-marquee.is-paused .wp-block-vitrine-marquee__pause { opacity: 1; }
+.wp-block-vitrine-marquee__pause::before { content: ""; position: absolute; inset: 10px 11px; border-inline: 3px solid currentColor; }
+.wp-block-vitrine-marquee.is-paused .wp-block-vitrine-marquee__pause::before { inset: 9px 9px 9px 12px; border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+@media (prefers-reduced-motion: reduce) { .wp-block-vitrine-marquee__pause, .wp-block-vitrine-marquee__track[aria-hidden] { display: none; } .wp-block-vitrine-marquee__track { flex-wrap: wrap; justify-content: center; } }
+/* Éditeur : une seule piste, immobile, qui passe à la ligne. */
+.editor-styles-wrapper .wp-block-vitrine-marquee__track { flex-wrap: wrap; justify-content: flex-start; animation: none; }

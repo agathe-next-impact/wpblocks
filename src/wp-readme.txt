@@ -14,7 +14,8 @@ Sections de site vitrine animées en 9 styles, construites sur les fonctions nat
   Styles > Blocs > Groupe.
 * Styles de bloc : Bouton (Contour, Tonal, Flèche), Groupe et Colonne (Carte), Paragraphe (Sur-titre, Accroche,
   Atténué), Liste (Coches), Citation (Témoignage). Ils s'adaptent au style de la section qui les contient.
-* {{COUNT_NATIVE}} compositions en blocs natifs (catégorie « Vitrine · Blocs natifs »), {{COUNT_PAGES}} pages complètes proposées à la création d'une page, et {{COUNT_HTML}} compositions HTML.
+* {{COUNT_NATIVE}} compositions en blocs natifs (catégorie « Vitrine · Blocs natifs »), {{COUNT_PAGES}} pages complètes proposées à la création d’une page, et {{COUNT_HTML}} compositions HTML.
+* 5 blocs interactifs (API Interactivity) : Compteur animé, Tarifs mensuel ou annuel, Prix, Défilement continu, Carrousel.
 
 == Thème compagnon ==
 Le thème bloc « Vitrine » (dossier vitrine-theme) redéclare les mêmes préréglages pour les rendre modifiables,

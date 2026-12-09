@@ -58,7 +58,7 @@ if (/<\/script|<!--/i.test(js)) throw new Error("bundle.js contient </script ou 
 if (/<\/style/i.test(css)) throw new Error("bundle.css contient </style");
 
 /* ---------- 3. WordPress : extension + thème ---------- */
-const VERSION = "2.0.0";
+const VERSION = "2.1.0";
 const REQUIRES = "6.9";
 const engine = readEngine(cssSrc);
 const sections = sectionStyles(tokens, engine);

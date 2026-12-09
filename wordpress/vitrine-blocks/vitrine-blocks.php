@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Vitrine Blocks
  * Description:       Sections de site vitrine animées en 9 styles (Minimal, Swiss, Material, Bento, Éditorial, Storytelling, Sombre, Aurora, Mesh) : préréglages theme.json, styles de section, styles de bloc, compositions natives et HTML.
- * Version:           2.0.0
+ * Version:           2.1.0
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * License:           GPL-2.0-or-later
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VITRINE_BLOCKS_VERSION', '2.0.0' );
+define( 'VITRINE_BLOCKS_VERSION', '2.1.0' );
 define( 'VITRINE_BLOCKS_DIR', __DIR__ );
 define( 'VITRINE_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
 
@@ -30,3 +30,4 @@ require __DIR__ . '/inc/styles.php';
 require __DIR__ . '/inc/assets.php';
 require __DIR__ . '/inc/patterns.php';
 require __DIR__ . '/inc/motion.php';
+require __DIR__ . '/inc/blocks.php';

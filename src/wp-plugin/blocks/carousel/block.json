@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/carousel",
+	"title": "Carrousel",
+	"category": "vitrine",
+	"icon": "slides",
+	"description": "Chaque bloc placé à l'intérieur devient une diapositive. Défilement natif aimanté (scroll-snap), boutons précédent et suivant, position annoncée aux lecteurs d'écran.",
+	"keywords": [ "slider", "diaporama", "galerie", "témoignages", "projets" ],
+	"textdomain": "vitrine-blocks",
+	"attributes": {
+		"perView": { "type": "number", "default": 3 },
+		"peek": { "type": "boolean", "default": true },
+		"label": { "type": "string", "default": "Carrousel" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"interactivity": true,
+		"align": [ "wide", "full" ],
+		"color": { "text": true, "background": true },
+		"spacing": { "padding": true, "margin": [ "top", "bottom" ], "blockGap": true }
+	},
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

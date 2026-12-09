@@ -1,0 +1,8 @@
+.wp-block-vitrine-counter { display: grid; gap: var(--wp--preset--spacing--space-2, 8px); }
+.wp-block-vitrine-counter > p { margin: 0; }
+.wp-block-vitrine-counter__value { font-family: var(--v-fd, inherit); font-weight: var(--v-fw, 600); letter-spacing: var(--v-track, -0.03em); font-size: var(--wp--preset--font-size--headline, clamp(32px, 5vw, 56px)); line-height: 1; font-variant-numeric: tabular-nums; color: var(--v-ink, inherit); }
+.wp-block-vitrine-counter.has-text-color .wp-block-vitrine-counter__value { color: inherit; }
+.wp-block-vitrine-counter[style*="font-size"] .wp-block-vitrine-counter__value, .wp-block-vitrine-counter[class*="-font-size"] .wp-block-vitrine-counter__value { font-size: inherit; }
+.wp-block-vitrine-counter__affix { font-size: .45em; letter-spacing: 0; margin-inline: .08em; vertical-align: .9em; color: var(--v-muted, inherit); }
+.wp-block-vitrine-counter__label { color: var(--v-muted, inherit); font-size: var(--wp--preset--font-size--caption, 14px); }
+.wp-block-vitrine-counter.has-text-align-center { justify-items: center; }

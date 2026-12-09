@@ -386,8 +386,8 @@
   {
     "slug": "vitrine/native-stats",
     "file": "native-stats.html",
-    "title": "Chiffres clés éditables",
-    "description": "Quatre chiffres qui comptent jusqu'à leur valeur (style de paragraphe « Chiffre »). Le nombre est lu dans le texte : « 1240 », « 4,9/5 ».",
+    "title": "Chiffres clés",
+    "description": "Quatre blocs « Compteur animé » : valeur, décimales, préfixe et suffixe dans les réglages du bloc.",
     "categories": [
       "vitrine",
       "vitrine-natifs"
@@ -410,8 +410,8 @@
   {
     "slug": "vitrine/native-pricing",
     "file": "native-pricing.html",
-    "title": "Tarifs éditables",
-    "description": "Trois formules avec bascule mensuel ou annuel. La formule mise en avant utilise le style « Carte accent ».",
+    "title": "Tarifs mensuel ou annuel",
+    "description": "Bloc « Tarifs » avec interrupteur et blocs « Prix » : les montants changent sans recharger la page. Formule mise en avant en « Carte accent ».",
     "categories": [
       "vitrine",
       "vitrine-natifs"
@@ -444,6 +444,54 @@
     "viewportWidth": 1280
   },
   {
+    "slug": "vitrine/native-logos",
+    "file": "native-logos.html",
+    "title": "Logos en défilement continu",
+    "description": "Bloc « Défilement continu » : bande de noms ou de logos qui défile sans fin, pause accessible, arrêt au survol.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/native-projects",
+    "file": "native-projects.html",
+    "title": "Réalisations en carrousel",
+    "description": "Bloc « Carrousel » : une carte par diapositive, défilement aimanté natif, boutons et position annoncée.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/native-bento",
+    "file": "native-bento.html",
+    "title": "Grille bento",
+    "description": "Grille native à tuiles de tailles différentes (réglages Largeur et Hauteur de chaque tuile), compteurs et carte accent.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
+    "slug": "vitrine/native-story",
+    "file": "native-story.html",
+    "title": "Récit au défilement",
+    "description": "Colonne gauche collante (position sticky native) et étapes qui apparaissent une à une à droite.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
     "slug": "vitrine/native-contact",
     "file": "native-contact.html",
     "title": "Contact éditable",
@@ -459,7 +507,7 @@
     "slug": "vitrine/page-accueil",
     "file": "page-accueil.html",
     "title": "Page d'accueil",
-    "description": "Héros, services, chiffres, témoignages et appel à l'action.",
+    "description": "Héros, logos, services, chiffres, réalisations, témoignages et appel à l'action.",
     "categories": [
       "vitrine",
       "vitrine-pages"
@@ -477,7 +525,7 @@
     "slug": "vitrine/page-accueil-image",
     "file": "page-accueil-image.html",
     "title": "Page d'accueil avec photo",
-    "description": "Héros plein écran en Couverture, services, témoignages, FAQ et appel à l'action.",
+    "description": "Héros plein écran en Couverture, grille bento, méthode en récit au défilement, témoignages, FAQ et appel à l'action.",
     "categories": [
       "vitrine",
       "vitrine-pages"

@@ -1,5 +1,5 @@
-<!-- wp:group {"tagName":"section","align":"full","className":"is-style-vx-minimal vx-npricing","style":{"spacing":{"padding":{"top":"var:preset|spacing|space-24","bottom":"var:preset|spacing|space-24"},"blockGap":"var:preset|spacing|space-12"}},"layout":{"type":"constrained"}} -->
-<section class="wp-block-group alignfull is-style-vx-minimal vx-npricing" style="padding-top:var(--wp--preset--spacing--space-24);padding-bottom:var(--wp--preset--spacing--space-24)"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|space-4"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+<!-- wp:group {"tagName":"section","align":"full","className":"is-style-vx-minimal","style":{"spacing":{"padding":{"top":"var:preset|spacing|space-24","bottom":"var:preset|spacing|space-24"},"blockGap":"var:preset|spacing|space-12"}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull is-style-vx-minimal" style="padding-top:var(--wp--preset--spacing--space-24);padding-bottom:var(--wp--preset--spacing--space-24)"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|space-4"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 <div class="wp-block-group alignwide"><!-- wp:paragraph {"vxMotion":{"reveal":"fade"},"className":"is-style-vx-eyebrow"} -->
 <p class="is-style-vx-eyebrow">Tarifs</p>
 <!-- /wp:paragraph -->
@@ -9,11 +9,8 @@
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {"align":"center","vxMotion":{"reveal":"fade"},"className":"vx-billing"} -->
-<p class="has-text-align-center vx-billing">Mensuel | Annuel | 2 mois offerts</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:group {"vxMotion":{"stagger":"fade"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|space-6"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"17rem"}} -->
+<!-- wp:vitrine/pricing {"vxMotion":{"reveal":"fade"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|space-8"}}} -->
+<!-- wp:group {"vxMotion":{"stagger":"fade"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|space-6"}},"layout":{"type":"grid","minimumColumnWidth":"20rem"}} -->
 <div class="wp-block-group alignwide"><!-- wp:group {"templateLock":"contentOnly","className":"is-style-vx-card vx-plan","style":{"spacing":{"blockGap":"var:preset|spacing|space-4"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group is-style-vx-card vx-plan"><!-- wp:heading {"level":3,"fontSize":"title"} -->
 <h3 class="wp-block-heading has-title-font-size">Essentiel</h3>
@@ -23,13 +20,7 @@
 <p class="is-style-vx-muted">Pour démarrer avec un site clair.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"vx-price vx-price-month"} -->
-<p class="vx-price vx-price-month"><strong>29 €</strong> / mois HT</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"vx-price vx-price-year"} -->
-<p class="vx-price vx-price-year"><strong>24 €</strong> / mois HT, facturé à l'année</p>
-<!-- /wp:paragraph -->
+<!-- wp:vitrine/price /-->
 
 <!-- wp:list {"className":"is-style-vx-checks"} -->
 <ul class="wp-block-list is-style-vx-checks"><!-- wp:list-item -->
@@ -65,13 +56,7 @@
 <p class="is-style-vx-muted">Pour être trouvé et convertir.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"vx-price vx-price-month"} -->
-<p class="vx-price vx-price-month"><strong>59 €</strong> / mois HT</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"vx-price vx-price-year"} -->
-<p class="vx-price vx-price-year"><strong>49 €</strong> / mois HT, facturé à l'année</p>
-<!-- /wp:paragraph -->
+<!-- wp:vitrine/price {"monthly":"59 €","yearly":"49 €"} /-->
 
 <!-- wp:list {"className":"is-style-vx-checks"} -->
 <ul class="wp-block-list is-style-vx-checks"><!-- wp:list-item -->
@@ -107,13 +92,7 @@
 <p class="is-style-vx-muted">Pour les projets plus ambitieux.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"vx-price vx-price-month"} -->
-<p class="vx-price vx-price-month"><strong>Sur devis</strong> / mois HT</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"vx-price vx-price-year"} -->
-<p class="vx-price vx-price-year"><strong>Sur devis</strong> / mois HT, facturé à l'année</p>
-<!-- /wp:paragraph -->
+<!-- wp:vitrine/price {"monthly":"Sur devis","yearly":"Sur devis","monthlyNote":"","yearlyNote":""} /-->
 
 <!-- wp:list {"className":"is-style-vx-checks"} -->
 <ul class="wp-block-list is-style-vx-checks"><!-- wp:list-item -->
@@ -135,5 +114,6 @@
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
-<!-- /wp:group --></section>
+<!-- /wp:group -->
+<!-- /wp:vitrine/pricing --></section>
 <!-- /wp:group -->

@@ -86,12 +86,14 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 
 **Compositions HTML (29)** : le contenu est un bloc « HTML personnalisé » ; textes, liens et images se modifient dans le code du bloc. Pour une photo, remplacez `<div class="vx-media" …></div>` par `<div class="vx-media"><img src="…" alt="…"></div>`.
 
-**Compositions natives (9)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
+**Compositions natives (13)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
 
 | Besoin | Outil WordPress utilisé |
 | --- | --- |
 | Largeurs | Mise en page « contrainte » de la section : textes à 760 px, grilles et colonnes alignées « large » à 1180 px |
-| Grilles de cartes | Groupe en mise en page **Grille** : nombre maximal de colonnes et largeur minimale ; passe seule à 2 puis 1 colonne |
+| Grilles de cartes | Groupe en mise en page **Grille**, mode « largeur minimale » (18 ou 20rem : 3 colonnes, 15rem : 4 colonnes) ; passe seule à 2 puis 1 colonne. En 6.9, un nombre de colonnes fixe reste figé sur mobile, d'où ce choix. |
+| Bento | Même grille ; chaque tuile règle sa **largeur** et sa **hauteur** en colonnes et rangées (Réglages › Disposition). WordPress replie les tuiles larges sur petit écran. |
+| Récit au défilement | Groupe en **Position › Collante** dans la colonne gauche, étapes animées à droite |
 | Héros | Colonnes + bloc **Couverture** (style Cadre) prêt à recevoir une photo ; variante plein écran en Couverture 88 vh avec voile dégradé |
 | FAQ | Bloc **Accordéon** de WordPress 6.9 : une question ouverte à la fois, clavier et ARIA gérés par WordPress |
 | Espacements, tailles | Préréglages `space-*` et tailles `display`, `headline`, `title`, `lead` |
@@ -103,7 +105,7 @@ Structure d'une section native :
 ```html
 <!-- wp:group {"tagName":"section","align":"full","className":"is-style-vx-minimal","layout":{"type":"constrained"}} -->
   en-tête (Groupe flex vertical : Sur-titre, Titre « headline », Accroche)
-  <!-- wp:group {"align":"wide","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"18rem"}} -->
+  <!-- wp:group {"align":"wide","layout":{"type":"grid","minimumColumnWidth":"18rem"}} -->
     <!-- wp:group {"templateLock":"contentOnly","className":"is-style-vx-card"} --> carte <!-- /wp:group -->
   <!-- /wp:group -->
 <!-- /wp:group -->
@@ -117,8 +119,8 @@ Pour changer de style : sélectionner la section, panneau Styles, choisir « Vit
 | --- | --- |
 | Image | Sélectionner la Couverture › Remplacer › choisir une photo ou une vidéo ; le voile se règle dans le panneau Styles. |
 | Bouton | Panneau Styles du bouton : Remplissage, Contour, Tonal ou Flèche. Largeur 100 % dans le panneau Réglages. |
-| Chiffre animé | Paragraphe style « Chiffre », réglage Animation › Compteur : le premier nombre du texte compte jusqu'à sa valeur (« 1240 », « 4,9 », « 98 % »). Exposant via Format › Exposant. |
-| Tarifs | Le paragraphe « Mensuel \| Annuel \| 2 mois offerts » devient un interrupteur sur la page publiée. Chaque formule a deux paragraphes de prix, `vx-price-month` et `vx-price-year`, tous deux visibles dans l'éditeur. Formule mise en avant : style « Carte accent ». |
+| Chiffre animé | Bloc « Compteur animé » (réglages ci-dessous) ; sur un titre ou un paragraphe libre, réglage Animation › Compteur : le premier nombre du texte compte jusqu'à sa valeur (« 1240 », « 4,9 », « 98 % »). Exposant via Format › Exposant. |
+| Tarifs | Bloc « Tarifs mensuel ou annuel » : libellés dans ses réglages ; montants dans chaque bloc « Prix ». Formule mise en avant : style « Carte accent ». |
 | FAQ | Sélectionner l'Accordéon › bouton + pour ajouter une question. « Ouvert par défaut » dans les réglages de l'élément ; « Fermeture automatique » sur l'Accordéon. |
 | Formulaire | Dans la carte de la composition Contact, remplacer le paragraphe par le bloc de votre extension de formulaire : les champs prennent le style de la section. |
 | Carte verrouillée | Barre d'outils de la carte › « Modifier » pour déverrouiller la structure (ajouter un bloc, réordonner). |
@@ -149,11 +151,25 @@ Les animations ne jouent que sur la page publiée et sont neutralisées quand le
 
 Les anciennes classes restent reconnues pour les contenus existants (Avancé › Classe(s) CSS additionnelle(s)) : `vx-reveal`, `vx-reveal--blur`, `--scale`, `--left`, `--right`, `--mask`, `--wipe`, `vx-split`, `vx-stagger`, `vx-count`, `vx-spotlight`, `vx-tilt`, `vx-magnetic`.
 
+## Blocs Vitrine (API Interactivity)
+
+Quatre besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
+
+| Bloc | Réglages | Côté visiteur |
+| --- | --- | --- |
+| **Compteur animé** `vitrine/counter` | Valeur, départ, décimales, préfixe, suffixe, durée ; légende modifiable dans le canevas ; couleurs, typographie, bordure | Compte de « départ » à la valeur quand le bloc entre à l'écran. Le serveur imprime la valeur finale (lisible par les moteurs) ; un compteur déjà visible au chargement ne repart pas de zéro. |
+| **Tarifs mensuel ou annuel** `vitrine/pricing` | Libellés de l'interrupteur, pastille d'avantage, annuel par défaut (sert aussi d'aperçu dans l'éditeur) | Interrupteur accessible (`role="switch"`, `aria-checked`) ; l'état est partagé avec les blocs Prix grâce au contexte imbriqué. |
+| **Prix** `vitrine/price` | Montant et mention mensuels, montant et mention annuels, modifiables dans le canevas (y compris dans une carte verrouillée) | Une seule ligne visible selon l'interrupteur, avec une transition courte. Uniquement dans un bloc Tarifs. |
+| **Défilement continu** `vitrine/marquee` | Durée d'un tour, sens, pause au survol, fondu des bords, libellé du bouton pause | Défilement CSS sans fin, copie masquée aux lecteurs d'écran (`aria-hidden`, `inert`), bouton pause (WCAG 2.2.2), arrêt si « réduire les animations ». |
+| **Carrousel** `vitrine/carousel` | Diapositives visibles (1 à 4), aperçu de la suivante, nom accessible | Défilement natif aimanté (doigt, molette, clavier), boutons précédent et suivant désactivés aux extrémités, position « 2 / 5 » annoncée (`aria-live`). |
+
+Dans l'éditeur, le défilement est immobile et les deux prix restent visibles (le montant non prévisualisé est atténué) : tout reste modifiable sans bascule.
+
 ## Validation du balisage
 
 Les compositions natives ne contiennent aucun HTML écrit à la main. `src/native.mjs` décrit des arbres de blocs ; `tools/serialize-native.mjs` les passe à `createBlock()` puis `serialize()` de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library` à l'étiquette npm `wp-6.9`) et écrit `src/native/*.html`. Le balisage est donc celui que l'éditeur produirait lui-même.
 
-Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 9 compositions natives, 4 pages, 5 gabarits et 2 parties, soit 62 fichiers et 972 blocs, aucun invalide. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
+Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 13 compositions natives, 4 pages, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 70 fichiers et 1 252 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
 
 ```bash
 cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd .. && node build.mjs
@@ -165,8 +181,7 @@ La composition Contact apporte le style (`.vx-form`, `.vx-field`, étiquettes fl
 
 ## Limites connues
 
-- Les 29 compositions HTML restent modifiables dans le code seulement. Les sections sans équivalent en blocs de base (récit au défilement, carrousel, galerie filtrable, grille bento) n'ont pas de version native.
+- Les 29 compositions HTML restent modifiables dans le code seulement. Récit au défilement, carrousel et grille bento ont désormais une version native ; la galerie filtrable n'en a pas encore.
 - Les compositions natives n'ont pas de formulaire intégré : WordPress n'a pas de bloc formulaire stable en 6.9.
-- Les deux prix d'une formule (mensuel et annuel) sont visibles l'un sous l'autre dans l'éditeur ; seule la page publiée affiche la bascule.
 - Les polices sont limitées au sous-ensemble latin (français, anglais et langues d'Europe de l'Ouest).
 - Le paquet de démonstration (`dist/vitrine.bundle.css`, hors WordPress) charge toujours les polices depuis Google Fonts.

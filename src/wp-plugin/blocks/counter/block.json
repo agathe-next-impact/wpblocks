@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/counter",
+	"title": "Compteur animé",
+	"category": "vitrine",
+	"icon": "chart-bar",
+	"description": "Chiffre clé qui compte jusqu'à sa valeur quand il apparaît à l'écran, avec préfixe, suffixe et légende.",
+	"keywords": [ "chiffre", "statistique", "nombre", "compteur" ],
+	"textdomain": "vitrine-blocks",
+	"attributes": {
+		"value": { "type": "number", "default": 1240, "role": "content" },
+		"start": { "type": "number", "default": 0 },
+		"decimals": { "type": "number", "default": 0 },
+		"prefix": { "type": "string", "default": "", "role": "content" },
+		"suffix": { "type": "string", "default": "", "role": "content" },
+		"label": { "type": "rich-text", "role": "content" },
+		"duration": { "type": "number", "default": 1600 }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"interactivity": true,
+		"align": [ "left", "center", "right" ],
+		"color": { "text": true, "background": true },
+		"typography": { "fontSize": true, "lineHeight": true, "textAlign": true },
+		"spacing": { "padding": true, "margin": [ "top", "bottom" ] },
+		"__experimentalBorder": { "color": true, "width": true, "style": true, "radius": true }
+	},
+	"example": { "attributes": { "value": 98, "suffix": " %", "label": "recommandent nos services" } },
+	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}
