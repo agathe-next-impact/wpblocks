@@ -506,8 +506,8 @@
   {
     "slug": "vitrine/native-contact",
     "file": "native-contact.html",
-    "title": "Contact éditable",
-    "description": "Coordonnées et carte d'action. Placez le bloc de votre extension de formulaire dans la carte.",
+    "title": "Contact avec formulaire",
+    "description": "Coordonnées liées aux réglages et bloc « Formulaire de contact » : envoi sans rechargement, message reçu par e-mail et enregistré dans « Messages ».",
     "categories": [
       "vitrine",
       "vitrine-natifs"

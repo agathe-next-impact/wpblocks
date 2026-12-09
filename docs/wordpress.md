@@ -124,7 +124,7 @@ Pour changer de style : sélectionner la section, panneau Styles, choisir « Vit
 | Tarifs | Bloc « Tarifs mensuel ou annuel » : libellés dans ses réglages ; montants dans chaque bloc « Prix ». Formule mise en avant : style « Carte accent ». |
 | Galerie filtrable | Sélectionner un élément › réglages › **Catégories**, séparées par des virgules (« Maisons, Rénovation »). Le nombre de projets d'une composition est fixe ; pour une galerie dont on choisit le nombre d'éléments, insérer le bloc « Galerie filtrable » seul (outil d'insertion › Vitrine). Dans l'éditeur, chaque élément affiche ses catégories en pastille et cliquer un filtre atténue les autres éléments. |
 | FAQ | Questions et réponses modifiables ; leur nombre est fixé par la composition. « Ouvert par défaut » dans les réglages de l'élément ; « Fermeture automatique » sur l'Accordéon. |
-| Formulaire | Dans la carte de la composition Contact, remplacer le paragraphe par le bloc de votre extension de formulaire : les champs prennent le style de la section. |
+| Formulaire | Bloc « Formulaire de contact » : étiquette de chaque champ modifiable dans le canevas ; type, obligation et choix dans les réglages du Champ ; objet de l'e-mail et messages après envoi dans les réglages du formulaire. |
 
 ### Structure verrouillée
 
@@ -174,7 +174,7 @@ Les anciennes classes restent reconnues pour les contenus existants (Avancé ›
 
 ## Blocs Vitrine (API Interactivity)
 
-Six besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
+Sept besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais blocs (catégorie « Vitrine » de l'outil d'insertion), rendus par le serveur (`render.php`) et rendus interactifs par l'**API Interactivity** de WordPress (`view.js`, module chargé seulement sur les pages qui contiennent le bloc). Sans JavaScript, chaque bloc reste lisible et utilisable.
 
 | Bloc | Réglages | Côté visiteur |
 | --- | --- | --- |
@@ -183,6 +183,7 @@ Six besoins n'ont pas d'équivalent dans le cœur. Ils sont fournis comme vrais 
 | **Prix** `vitrine/price` | Montant et mention mensuels, montant et mention annuels, modifiables dans le canevas (y compris dans une composition verrouillée) | Une seule ligne visible selon l'interrupteur, avec une transition courte. Uniquement dans un bloc Tarifs. |
 | **Défilement continu** `vitrine/marquee` | Durée d'un tour, sens, pause au survol, fondu des bords, libellé du bouton pause | Défilement CSS sans fin, copie masquée aux lecteurs d'écran (`aria-hidden`, `inert`), bouton pause (WCAG 2.2.2), arrêt si « réduire les animations ». |
 | **Galerie filtrable** `vitrine/gallery` et **Élément de galerie** `vitrine/gallery-item` | Grille native (largeur minimale des colonnes, espacement) ; libellé du bouton « tout », nom accessible des filtres, nombre d'éléments par filtre ; catégories sur chaque élément ; l'élément accepte n'importe quels blocs | Boutons de filtre créés depuis les catégories, dans l'ordre d'apparition (`aria-pressed`, groupe nommé). Les éléments hors filtre reçoivent l'attribut `hidden`, les autres réapparaissent avec un fondu court. Nombre de résultats annoncé (`aria-live`). Sans JavaScript, tout reste visible et les boutons sont masqués. L'état initial est calculé aussi par le serveur (état dérivé PHP de l'API Interactivity). |
+| **Formulaire de contact** `vitrine/contact-form` et **Champ** `vitrine/form-field` | Voir « Formulaire de contact » ci-dessous | Envoi sans rechargement, validation accessible, message enregistré dans « Messages » |
 | **Carrousel** `vitrine/carousel` | Diapositives visibles (1 à 4), aperçu de la suivante, nom accessible | Défilement natif aimanté (doigt, molette, clavier), boutons précédent et suivant désactivés aux extrémités, position « 2 / 5 » annoncée (`aria-live`). |
 
 Dans l'éditeur, le défilement est immobile et les deux prix restent visibles (le montant non prévisualisé est atténué) : tout reste modifiable sans bascule.
@@ -217,7 +218,7 @@ Modifier la composition elle-même change toutes les pages qui l'utilisent ; les
 
 Les compositions natives ne contiennent aucun HTML écrit à la main. `src/native.mjs` décrit des arbres de blocs ; `tools/serialize-native.mjs` les passe à `createBlock()` puis `serialize()` de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library` à l'étiquette npm `wp-6.9`) et écrit `src/native/*.html`. Le balisage est donc celui que l'éditeur produirait lui-même.
 
-Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 14 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 76 fichiers et 1 506 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
+Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 14 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 76 fichiers et 1 530 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
 
 ```bash
 cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd .. && node build.mjs
@@ -225,11 +226,34 @@ cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd
 
 ## Formulaire de contact
 
-La composition Contact apporte le style (`.vx-form`, `.vx-field`, étiquettes flottantes, erreurs) mais pas l'envoi. Deux possibilités : renseigner l'attribut `action` vers votre traitement, ou appliquer les classes `vx-form` et `vx-field` dans le gabarit de votre extension de formulaire.
+Bloc natif **Formulaire de contact** (`vitrine/contact-form`), avec des blocs **Champ** (`vitrine/form-field`) et le bloc **Bouton** du cœur réglé en `<button type="submit">` : le bouton d'envoi prend donc les styles Flèche, Contour, Tonal. La disposition est la mise en page Grille native : 2 colonnes dans une carte, 1 sur mobile ; un champ s'étend sur toute la largeur avec Disposition › Largeur (Message, consentement, bouton).
+
+| Champ | Réglages |
+| --- | --- |
+| Types | Texte court, E-mail, Téléphone, Message (plusieurs lignes), Liste de choix, Case à cocher (consentement, lien autorisé dans l'étiquette) |
+| Étiquette | Modifiable dans le canevas ; astérisque automatique si le champ est obligatoire |
+| Réglages | Obligatoire, texte d'exemple, choix de la liste (séparés par des virgules), nom technique (déduit de l'étiquette si vide) |
+
+| Côté visiteur | Détail |
+| --- | --- |
+| Envoi | Sans rechargement (API Interactivity, point REST `vitrine/v1/contact`) ; sans JavaScript, envoi classique par `admin-post.php` et message affiché au retour sur la page |
+| Validation | Messages du navigateur dans la langue du visiteur, reliés au champ (`aria-describedby`, `aria-invalid`), curseur placé sur le premier champ à corriger ; l'erreur disparaît dès que le champ est corrigé ; le serveur revalide tout (e-mail, téléphone, choix de la liste, longueur) |
+| Après envoi | Le formulaire laisse place au message de confirmation, qui reçoit le focus (annoncé par les lecteurs d'écran) |
+
+| Côté site | Détail |
+| --- | --- |
+| Destinataire | E-mail des Coordonnées Vitrine (Réglages › Général), sinon e-mail d'administration ; jamais écrit dans la page. Réponse directe à l'expéditeur (`Reply-To`). |
+| Messages | Chaque envoi est aussi enregistré dans le menu **Messages** de l'administration (lecture seule), avec l'adresse de réponse, la page d'origine et l'état de l'e-mail (« Échec » si le serveur n'a pas pu l'envoyer : rien n'est perdu) |
+| Sécurité | Configuration du formulaire signée au rendu (`wp_hash`) : seuls les champs imprimés par le serveur sont acceptés ; valeurs nettoyées et échappées |
+| Antispam | Champ piège invisible, délai minimal de 3 secondes, 5 envois par adresse IP et par tranche de 10 minutes ; un robot reçoit une fausse confirmation |
+
+Vérifié dans WordPress 6.9.4 : envoi avec et sans JavaScript, jeton falsifié refusé, champ inventé ignoré, limite d'envois, enregistrement quand l'e-mail échoue.
+
+Pour l'envoi des e-mails, WordPress utilise la fonction `mail()` de l'hébergeur ; une extension SMTP (par exemple WP Mail SMTP) améliore la délivrabilité sans rien changer au formulaire.
 
 ## Limites connues
 
 - Les 29 compositions HTML restent modifiables dans le code seulement. Toutes les sections sans équivalent dans les blocs de base ont désormais une version native : défilement de logos, carrousel, grille bento, récit au défilement et galerie filtrable.
-- Les compositions natives n'ont pas de formulaire intégré : WordPress n'a pas de bloc formulaire stable en 6.9.
+- Le formulaire ne gère pas l'envoi de fichiers ni les champs conditionnels.
 - Les polices sont limitées au sous-ensemble latin (français, anglais et langues d'Europe de l'Ouest).
 - Le paquet de démonstration (`dist/vitrine.bundle.css`, hors WordPress) charge toujours les polices depuis Google Fonts.

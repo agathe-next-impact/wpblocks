@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vitrine/form-field",
+	"title": "Champ",
+	"category": "vitrine",
+	"icon": "edit-large",
+	"description": "Champ du formulaire de contact : texte, e-mail, téléphone, message, liste ou case à cocher. L’étiquette se modifie directement dans le bloc.",
+	"textdomain": "vitrine-blocks",
+	"ancestor": [ "vitrine/contact-form" ],
+	"attributes": {
+		"type": { "type": "string", "enum": [ "text", "email", "tel", "textarea", "select", "checkbox" ], "default": "text" },
+		"label": { "type": "string", "default": "", "role": "content" },
+		"name": { "type": "string", "default": "" },
+		"placeholder": { "type": "string", "default": "", "role": "content" },
+		"options": { "type": "string", "default": "", "role": "content" },
+		"required": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"interactivity": true,
+		"spacing": { "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

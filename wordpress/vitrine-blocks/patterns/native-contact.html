@@ -64,19 +64,29 @@
 <h3 class="wp-block-heading has-title-font-size">Écrivez-nous</h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"className":"is-style-vx-muted"} -->
-<p class="is-style-vx-muted">Remplacez ce paragraphe par le bloc de votre extension de formulaire (Contact Form 7, WPForms, Gravity Forms…). Les champs prennent automatiquement le style de la section.</p>
+<!-- wp:paragraph {"className":"is-style-vx-muted","fontSize":"caption"} -->
+<p class="is-style-vx-muted has-caption-font-size">Les champs marqués d'un astérisque sont obligatoires.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-vx-arrow","metadata":{"name":"Courriel","bindings":{"url":{"source":"vitrine/site-info","args":{"key":"email_link"}}}}} -->
-<div class="wp-block-button is-style-vx-arrow"><a class="wp-block-button__link wp-element-button" href="mailto:bonjour@exemple.fr">Envoyer un courriel</a></div>
-<!-- /wp:button -->
+<!-- wp:vitrine/contact-form {"style":{"spacing":{"blockGap":"var:preset|spacing|space-6"}},"layout":{"type":"grid","minimumColumnWidth":"14rem"}} -->
+<!-- wp:vitrine/form-field {"label":"Nom","required":true} /-->
 
-<!-- wp:button {"className":"is-style-vx-ghost","metadata":{"name":"Itinéraire","bindings":{"url":{"source":"vitrine/site-info","args":{"key":"map_link"}}}}} -->
-<div class="wp-block-button is-style-vx-ghost"><a class="wp-block-button__link wp-element-button" href="#">Itinéraire</a></div>
+<!-- wp:vitrine/form-field {"type":"email","label":"E-mail","required":true} /-->
+
+<!-- wp:vitrine/form-field {"type":"tel","label":"Téléphone"} /-->
+
+<!-- wp:vitrine/form-field {"type":"select","label":"Votre demande","options":"Demande de devis, Prise de rendez-vous, Autre question"} /-->
+
+<!-- wp:vitrine/form-field {"type":"textarea","label":"Message","placeholder":"Quelques mots sur votre projet, vos délais, votre budget.","required":true,"style":{"layout":{"columnSpan":2}}} /-->
+
+<!-- wp:vitrine/form-field {"type":"checkbox","label":"J'accepte que mes informations soient utilisées pour répondre à ma demande.","name":"consentement","required":true,"style":{"layout":{"columnSpan":2}}} /-->
+
+<!-- wp:buttons {"style":{"layout":{"columnSpan":2}}} -->
+<div class="wp-block-buttons"><!-- wp:button {"tagName":"button","type":"submit","className":"is-style-vx-arrow"} -->
+<div class="wp-block-button is-style-vx-arrow"><button type="submit" class="wp-block-button__link wp-element-button">Envoyer le message</button></div>
 <!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
+<!-- /wp:buttons -->
+<!-- /wp:vitrine/contact-form --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>

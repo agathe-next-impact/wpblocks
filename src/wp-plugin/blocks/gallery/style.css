@@ -1,4 +1,4 @@
-.wp-block-vitrine-gallery { align-items: stretch; }
+.wp-block-vitrine-gallery { align-items: stretch; width: 100%; box-sizing: border-box; }
 .wp-block-vitrine-gallery__filters { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--wp--preset--spacing--space-4, 16px); }
 .wp-block-vitrine-gallery__filters[hidden] { display: none; }
 .wp-block-vitrine-gallery__chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--v-btn-r, 999px); border: 1px solid var(--v-line, currentColor); background: transparent; color: inherit; font: 500 14px/1 var(--wp--preset--font-family--body, inherit); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, transform .2s cubic-bezier(.34,1.56,.64,1); }

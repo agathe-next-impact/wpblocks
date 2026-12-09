@@ -281,6 +281,19 @@ const siteInfo = (opts = {}) => stack([
   ["Horaires", "hours", "du lundi au vendredi, 9h à 18h"],
 ].map(([k, key, v]) => stack([P(k, { className: "is-style-vx-eyebrow" }), P(v, { fontSize: "lead", ...bind({ content: key }, k) })], 1)), 6, opts);
 
+/* Formulaire de contact natif : blocs « Formulaire de contact » et « Champ », bouton d'envoi natif.
+   Grille native : les champs longs s'étendent sur deux colonnes (Disposition › Largeur). */
+const wide = { style: { layout: { columnSpan: 2 } } };
+const field = (type, label, extra = {}) => B("vitrine/form-field", { type, label, ...extra });
+const contactForm = () => B("vitrine/contact-form", { style: { spacing: { blockGap: sp(6) } }, layout: { type: "grid", minimumColumnWidth: "14rem" } },
+  field("text", "Nom", { required: true }),
+  field("email", "E-mail", { required: true }),
+  field("tel", "Téléphone"),
+  field("select", "Votre demande", { options: "Demande de devis, Prise de rendez-vous, Autre question" }),
+  field("textarea", "Message", { required: true, placeholder: "Quelques mots sur votre projet, vos délais, votre budget.", ...wide }),
+  field("checkbox", "J'accepte que mes informations soient utilisées pour répondre à ma demande.", { required: true, name: "consentement", ...wide }),
+  B("core/buttons", wide, B("core/button", { tagName: "button", type: "submit", text: "Envoyer le message", className: "is-style-vx-arrow" })));
+
 const contact = () => section("minimal", [
   B("core/columns", { align: "wide", style: { spacing: { blockGap: { left: sp(16) } } } },
     B("core/column", { width: "45%" },
@@ -293,10 +306,8 @@ const contact = () => section("minimal", [
     B("core/column", { width: "55%" },
       card([
         H("Écrivez-nous", 3, { fontSize: "title" }),
-        P("Remplacez ce paragraphe par le bloc de votre extension de formulaire (Contact Form 7, WPForms, Gravity Forms…). Les champs prennent automatiquement le style de la section.", { className: "is-style-vx-muted" }),
-        B("core/buttons", {},
-          B("core/button", { text: "Envoyer un courriel", url: "mailto:bonjour@exemple.fr", className: "is-style-vx-arrow", ...bind({ url: "email_link" }, "Courriel") }),
-          B("core/button", { text: "Itinéraire", url: "#", className: "is-style-vx-ghost", ...bind({ url: "map_link" }, "Itinéraire") })),
+        P("Les champs marqués d'un astérisque sont obligatoires.", { className: "is-style-vx-muted", fontSize: "caption" }),
+        contactForm(),
       ], { motion: { reveal: "right" } }))),
 ]);
 
@@ -343,7 +354,7 @@ export const nativePatterns = [
   S("native-gallery", "Galerie filtrable", "Bloc « Galerie filtrable » : grille native, catégories saisies sur chaque élément, boutons de filtre créés automatiquement, zoom lent des photos au survol.", gallery()),
   S("native-bento", "Grille bento", "Grille native à tuiles de tailles différentes (réglages Largeur et Hauteur de chaque tuile), compteurs et carte accent.", bento()),
   S("native-story", "Récit au défilement", "Colonne gauche collante (position sticky native) et étapes qui apparaissent une à une à droite.", story()),
-  S("native-contact", "Contact éditable", "Coordonnées et carte d'action. Placez le bloc de votre extension de formulaire dans la carte.", contact()),
+  S("native-contact", "Contact avec formulaire", "Coordonnées liées aux réglages et bloc « Formulaire de contact » : envoi sans rechargement, message reçu par e-mail et enregistré dans « Messages ».", contact()),
 ];
 
 /* ---------- Compositions de page : proposées à la création d'une page ---------- */

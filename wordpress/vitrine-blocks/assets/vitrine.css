@@ -977,8 +977,9 @@ p.vx-billing { display: flex; justify-content: center; align-items: center; gap:
 :is(:is(.vx[data-vx="swiss"], .vx-host.is-style-vx-swiss .vx, .is-style-vx-swiss:not(.vx-host)), :is(.vx[data-vx="editorial"], .vx-host.is-style-vx-editorial .vx, .is-style-vx-editorial:not(.vx-host))) .wp-block-accordion-heading__toggle-icon { border-radius: 0; }
 
 /* Formulaire d'une extension placé dans une carte : champs au style de la section */
-:is(.is-style-vx-card, .is-style-vx-card-accent) :is(input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, select) { width: 100%; font: inherit; color: inherit; background: transparent; border: 0; border-bottom: 1px solid color-mix(in oklab, currentColor 35%, transparent); padding: 12px 0; border-radius: 0; }
-:is(.is-style-vx-card, .is-style-vx-card-accent) :is(input, textarea, select):focus-visible { outline: none; border-bottom-color: var(--v-accent); }
+/* Champs d'une extension de formulaire placée dans une carte (le bloc Formulaire de contact a son propre style). */
+:is(.is-style-vx-card, .is-style-vx-card-accent) :is(input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, select):not(.wp-block-vitrine-form-field *) { width: 100%; font: inherit; color: inherit; background: transparent; border: 0; border-bottom: 1px solid color-mix(in oklab, currentColor 35%, transparent); padding: 12px 0; border-radius: 0; }
+:is(.is-style-vx-card, .is-style-vx-card-accent) :is(input, textarea, select):not(.wp-block-vitrine-form-field *):focus-visible { outline: none; border-bottom-color: var(--v-accent); }
 
 /* Animations déclarées par classe : masquées jusqu'à leur conversion par vitrine.js */
 @media (prefers-reduced-motion: no-preference) {
