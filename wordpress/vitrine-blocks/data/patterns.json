@@ -504,6 +504,18 @@
     "viewportWidth": 1280
   },
   {
+    "slug": "vitrine/native-press",
+    "file": "native-press.html",
+    "title": "Revue de presse",
+    "description": "Article mis en avant (photo, média, titre, extrait, liens vers l'article et le PDF), trois parutions en cartes (média, citation, type et date, lien) et un espace presse dont le bouton « Écrire » est lié au courriel des Coordonnées.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
     "slug": "vitrine/native-before-after",
     "file": "native-before-after.html",
     "title": "Avant / après",

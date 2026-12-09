@@ -135,7 +135,8 @@ export function blockStyles() {
   return [
     { blockTypes: ["core/button"], name: "vx-ghost", label: "Contour", style_data: { color: { background: "transparent", text: "var(--v-ink, currentColor)" }, border: { color: "var(--v-line, currentColor)" } } },
     { blockTypes: ["core/button"], name: "vx-tonal", label: "Tonal", style_data: { color: { background: "var(--v-soft, #f4f4f2)", text: "var(--v-on-soft, #111113)" }, border: { color: "transparent" } } },
-    { blockTypes: ["core/button"], name: "vx-arrow", label: "Flèche", style_data: { css: `& .wp-block-button__link{display:inline-flex;align-items:center;gap:10px}& .wp-block-button__link::after{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:${ARROW} center/contain no-repeat;mask:${ARROW} center/contain no-repeat;transition:transform var(--wp--custom--duration--short,200ms) var(--wp--custom--easing--out,ease)}& .wp-block-button__link:hover::after{transform:translateX(4px)}` } },
+    /* Bouton : WordPress fait pointer « & » sur le lien (.wp-block-button .wp-block-button__link), pas sur le conteneur. */
+    { blockTypes: ["core/button"], name: "vx-arrow", label: "Flèche", style_data: { css: `&{display:inline-flex;align-items:center;gap:10px}&::after{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:${ARROW} center/contain no-repeat;mask:${ARROW} center/contain no-repeat;transition:transform var(--wp--custom--duration--short,200ms) var(--wp--custom--easing--out,ease)}&:hover::after{transform:translateX(4px)}` } },
     { blockTypes: ["core/group", "core/column"], name: "vx-card", label: "Carte", style_data: {
       color: { background: "var(--v-card-bg, var(--v-card, #ffffff))" },
       border: {

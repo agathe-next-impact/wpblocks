@@ -221,6 +221,46 @@ const galleryAccordion = () => section("minimal", [
         ])))),
 ]);
 
+/* Revue de presse : un article mis en avant, des parutions en cartes, un espace presse.
+   Noms de médias génériques : à remplacer par les parutions réelles, avec leur lien. */
+const pressCard = (media, quote, date, kind) => card([
+  P(media, { className: "is-style-vx-eyebrow" }),
+  P(`« ${quote} »`, { fontSize: "lead", style: { typography: { lineHeight: "1.4" } } }),
+  P(`${kind} · ${date}`, { className: "is-style-vx-muted", fontSize: "caption" }),
+  btns([["Lire l'article", "ghost", "#"]], { style: { spacing: { margin: { top: "auto" } } } }),
+]);
+const press = () => section("minimal", [
+  head({ eb: "Revue de presse", title: "Ils parlent <em>de nous</em>", text: "Articles, reportages et émissions consacrés à l'atelier. Chaque extrait renvoie vers la parution d'origine." }),
+  B("core/columns", { align: "wide", verticalAlignment: "center", style: { spacing: { blockGap: { left: sp(16) } } } },
+    B("core/column", { width: "45%" },
+      B("core/cover", { dimRatio: 0, minHeight: 380, isDark: false, className: "is-style-vx-frame", ...fx({ reveal: "mask" }), layout: { type: "constrained" } },
+        P("", { placeholder: "Photo ou page de l'article" }))),
+    B("core/column", { width: "55%" },
+      stack([
+        P("Magazine régional · Octobre 2026", { className: "is-style-vx-eyebrow" }),
+        H("« Un atelier qui rénove sans effacer l'histoire des maisons »", 3, { fontSize: "headline", ...fx({ split: true }) }),
+        lead("Reportage de quatre pages sur la restauration d'une maison de ville de 1930 : parquet d'origine conservé, isolation en fibre de bois, chantier livré à la date prévue."),
+        btns([["Lire l'article", "arrow", "#"], ["Télécharger le PDF", "ghost", "#"]]),
+      ], 6))),
+  grid("18rem", [
+    pressCard("Quotidien régional", "Une des rares entreprises du département à former deux apprentis chaque année.", "juin 2026", "Article"),
+    pressCard("Radio locale", "Trois générations, une même exigence : réparer plutôt que remplacer.", "mars 2026", "Émission"),
+    pressCard("Revue professionnelle", "Un chantier de rénovation énergétique cité en exemple pour sa coordination.", "novembre 2025", "Dossier"),
+  ]),
+  card([
+    B("core/group", { style: { spacing: { blockGap: sp(6) } }, layout: { type: "flex", flexWrap: "wrap", justifyContent: "space-between", verticalAlignment: "center" } }, [
+      stack([
+        H("Espace presse", 3, { fontSize: "title" }),
+        P("Dossier de presse, photos haute définition et logo sur demande ; réponse sous 24 heures.", { className: "is-style-vx-muted" }),
+      ], 2),
+      btns([
+        ["Dossier de presse", "", "#"],
+        ["Écrire", "ghost", "mailto:bonjour@exemple.fr", bind({ url: "email_link" }, "Écrire")],
+      ]),
+    ]),
+  ], { className: "alignwide" }),
+]);
+
 /* Avant / après : un grand comparateur, puis deux chantiers en cartes */
 const beforeAfter = () => section("minimal", [
   head({ eb: "Rénovation", title: "Avant, après : <em>jugez sur pièce</em>", text: "Faites glisser la poignée, au doigt, à la souris ou avec les flèches du clavier." }),
@@ -642,6 +682,7 @@ export const nativePatterns = [
   S("native-gallery", "Galerie filtrable", "Bloc « Galerie filtrable » : grille native, catégories saisies sur chaque élément, boutons de filtre créés automatiquement, zoom lent des photos au survol.", gallery()),
   S("native-gallery-masonry", "Mosaïque de réalisations", "Bloc « Galerie filtrable », style « Mosaïque » : huit cartes de hauteurs différentes en colonnes, filtres par matière ; les colonnes se recomposent au filtrage.", galleryMasonry()),
   S("native-gallery-accordion", "Galerie en accordéon", "Bloc « Galerie filtrable », style « Accordéon » : cinq projets en panneaux côte à côte qui s'élargissent au survol ou au focus clavier ; grille normale sur téléphone.", galleryAccordion()),
+  S("native-press", "Revue de presse", "Article mis en avant (photo, média, titre, extrait, liens vers l'article et le PDF), trois parutions en cartes (média, citation, type et date, lien) et un espace presse dont le bouton « Écrire » est lié au courriel des Coordonnées.", press()),
   S("native-before-after", "Avant / après", "Bloc « Avant / après » : deux photos superposées et une poignée à faire glisser (souris, toucher, clavier). Un grand comparateur puis deux chantiers en cartes.", beforeAfter()),
   S("native-bento", "Grille bento", "Grille native à tuiles de tailles différentes (réglages Largeur et Hauteur de chaque tuile), compteurs et carte accent.", bento()),
   S("native-story", "Récit au défilement", "Colonne gauche collante (position sticky native) et étapes qui apparaissent une à une à droite.", story()),
