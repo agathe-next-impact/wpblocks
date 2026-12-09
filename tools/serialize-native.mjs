@@ -23,6 +23,9 @@ const blocks = require("@wordpress/blocks");
 require("@wordpress/hooks").addFilter("blocks.registerBlockType", "vitrine/motion-attribute", (settings) => ({
   ...settings, attributes: { ...settings.attributes, vxMotion: { type: "object" } },
 }));
+// Attribut vxBackdrop du réglage « Motif de fond » (inc/backdrop.php), bloc Groupe seulement.
+require("@wordpress/hooks").addFilter("blocks.registerBlockType", "vitrine/backdrop-attribute", (settings, name) => (name === "core/group"
+  ? { ...settings, attributes: { ...settings.attributes, vxBackdrop: { type: "string" } } } : settings));
 require("@wordpress/block-library").registerCoreBlocks();
 // Blocs Vitrine (src/wp-plugin/blocks) : métadonnées réelles, save identique à index.js.
 {

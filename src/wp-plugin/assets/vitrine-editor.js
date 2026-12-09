@@ -290,3 +290,55 @@
 		} );
 	} )();
 } )( window.wp );
+
+/* 5. Motif de fond du bloc Groupe : attribut vxBackdrop (inc/backdrop.php), panneau « Motif de fond »
+   dans l'onglet Styles, aperçu par les mêmes classes CSS sur l'enveloppe du bloc dans le canevas. */
+( function ( wp ) {
+	var el = wp.element.createElement;
+	var Fragment = wp.element.Fragment;
+	var addFilter = wp.hooks.addFilter;
+	var createHOC = wp.compose.createHigherOrderComponent;
+	var InspectorControls = wp.blockEditor.InspectorControls;
+	var C = wp.components;
+	var __ = wp.i18n.__;
+	var MOTIFS = [
+		{ value: '', label: __( 'Aucun', 'vitrine-blocks' ) },
+		{ value: 'grid', label: __( 'Grille', 'vitrine-blocks' ) },
+		{ value: 'dots', label: __( 'Points', 'vitrine-blocks' ) },
+		{ value: 'cross', label: __( 'Croisillons', 'vitrine-blocks' ) },
+		{ value: 'halo', label: __( 'Halo coloré en haut', 'vitrine-blocks' ) },
+		{ value: 'fade', label: __( 'Fondu coloré vers le bas', 'vitrine-blocks' ) },
+	];
+	var valid = function ( v ) { return MOTIFS.some( function ( m ) { return m.value && m.value === v; } ); };
+
+	addFilter( 'blocks.registerBlockType', 'vitrine/backdrop-attribute', function ( settings, name ) {
+		if ( name !== 'core/group' ) return settings;
+		settings.attributes = Object.assign( {}, settings.attributes, { vxBackdrop: { type: 'string' } } );
+		return settings;
+	} );
+
+	addFilter( 'editor.BlockEdit', 'vitrine/backdrop-panel', createHOC( function ( BlockEdit ) {
+		return function ( props ) {
+			if ( props.name !== 'core/group' || ! props.isSelected ) return el( BlockEdit, props );
+			var v = props.attributes.vxBackdrop || '';
+			return el( Fragment, null,
+				el( BlockEdit, props ),
+				el( InspectorControls, { group: 'styles' },
+					el( C.PanelBody, { title: __( 'Motif de fond', 'vitrine-blocks' ), initialOpen: !! v },
+						el( C.SelectControl, {
+							label: __( 'Motif', 'vitrine-blocks' ), value: v, options: MOTIFS,
+							help: __( 'Dessiné sous le contenu, à la couleur du texte (grille, points, croisillons, estompés vers les bords) ou dans les couleurs d’ambiance du style de section (halo, fondu). S’ajoute au style de section.', 'vitrine-blocks' ),
+							onChange: function ( x ) { props.setAttributes( { vxBackdrop: x || undefined } ); },
+							__nextHasNoMarginBottom: true, __next40pxDefaultSize: true,
+						} ) ) ) );
+		};
+	}, 'withVitrineBackdropPanel' ) );
+
+	addFilter( 'editor.BlockListBlock', 'vitrine/backdrop-preview', createHOC( function ( BlockListBlock ) {
+		return function ( props ) {
+			var v = props.name === 'core/group' ? props.attributes.vxBackdrop : '';
+			if ( ! valid( v ) ) return el( BlockListBlock, props );
+			return el( BlockListBlock, Object.assign( {}, props, { className: [ props.className, 'has-vx-backdrop', 'has-vx-backdrop-' + v ].filter( Boolean ).join( ' ' ) } ) );
+		};
+	}, 'withVitrineBackdropPreview' ) );
+} )( window.wp );

@@ -223,6 +223,25 @@
 .wp-block-button.vx-btn--arrow:hover > .wp-block-button__link::after { transform: translateX(4px); }
 /* Titre visé par un lien d'ancre (sommaire de page) : un peu d'air au-dessus, au lieu d'être collé au bord. */
 .wp-block-heading[id] { scroll-margin-top: var(--space-8, 32px); }
+
+/* Motifs de fond du bloc Groupe (réglage « Motif de fond », attribut vxBackdrop, inc/backdrop.php).
+   Pseudo-élément ::after sous le contenu (les fonds animés Aurora, Mesh, Sombre occupent ::before).
+   Grille, points, croisillons : motif tracé dans un masque, couleur du texte à 9 %, estompé vers
+   les bords par un second masque (intersection). Halo et fondu : dégradés des couleurs
+   d'ambiance du style (--v-a1, --v-a2), lumineuses dans chaque style, alors que l'accent de Minimal
+   est presque noir. */
+.has-vx-backdrop { isolation: isolate; }
+.has-vx-backdrop:not(.is-position-sticky, .is-position-fixed) { position: relative; }
+.has-vx-backdrop::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; --vx-bd: color-mix(in srgb, var(--v-ink, currentColor) 9%, transparent); --vx-bd-fade: radial-gradient(closest-side, #000 45%, transparent); }
+/* Calques de masque de haut en bas : l'estompage (intersection) puis le motif ; « mask » remet
+   mask-composite à sa valeur initiale, d'où les longhands placés après. */
+.has-vx-backdrop-grid::after, .has-vx-backdrop-dots::after, .has-vx-backdrop-cross::after { background: var(--vx-bd); }
+.has-vx-backdrop-grid::after { --vx-bd: color-mix(in srgb, var(--v-ink, currentColor) 8%, transparent); -webkit-mask: var(--vx-bd-fade), linear-gradient(90deg, #000 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(#000 1px, transparent 1px) 0 0 / 56px 56px; mask: var(--vx-bd-fade), linear-gradient(90deg, #000 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(#000 1px, transparent 1px) 0 0 / 56px 56px; -webkit-mask-composite: source-in, source-over, source-over; mask-composite: intersect, add, add; }
+.has-vx-backdrop-dots::after { --vx-bd: color-mix(in srgb, var(--v-ink, currentColor) 22%, transparent); -webkit-mask: var(--vx-bd-fade), radial-gradient(circle, #000 1.1px, transparent 1.6px) 0 0 / 22px 22px; mask: var(--vx-bd-fade), radial-gradient(circle, #000 1.1px, transparent 1.6px) 0 0 / 22px 22px; -webkit-mask-composite: source-in, source-over; mask-composite: intersect, add; }
+.has-vx-backdrop-cross::after { --vx-bd: color-mix(in srgb, var(--v-ink, currentColor) 22%, transparent); -webkit-mask: var(--vx-bd-fade), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 19v10M19 24h10' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / 48px 48px; mask: var(--vx-bd-fade), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 19v10M19 24h10' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / 48px 48px; -webkit-mask-composite: source-in, source-over; mask-composite: intersect, add; }
+.has-vx-backdrop-halo::after { background: radial-gradient(65% 60% at 50% 0%, color-mix(in srgb, var(--v-a1, currentColor) 45%, transparent), transparent 75%); }
+.has-vx-backdrop-fade::after { background: linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--v-a2, currentColor) 85%, transparent)); }
+@media (forced-colors: active) { .has-vx-backdrop::after { display: none; } }
 .vx-btn:hover { transform: translateY(-2px); }
 .vx-btn:active { transform: translateY(0) scale(.97); transition-duration: var(--dur-micro); }
 .vx-btn:focus-visible, .vx-link:focus-visible, .vx-ulink:focus-visible, .vx-chip:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px; }

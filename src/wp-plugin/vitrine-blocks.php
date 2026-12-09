@@ -30,6 +30,7 @@ require __DIR__ . '/inc/styles.php';
 require __DIR__ . '/inc/assets.php';
 require __DIR__ . '/inc/patterns.php';
 require __DIR__ . '/inc/motion.php';
+require __DIR__ . '/inc/backdrop.php';
 require __DIR__ . '/inc/blocks.php';
 require __DIR__ . '/inc/bindings.php';
 require __DIR__ . '/inc/synced.php';

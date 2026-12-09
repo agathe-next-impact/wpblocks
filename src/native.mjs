@@ -62,8 +62,8 @@ const card = (children, { accent = false, className, motion } = {}) => B("core/g
 }, children);
 /** Section pleine largeur. Mise en page « contrainte » : les textes prennent la largeur de contenu
  *  (760 px), les enfants alignés « large » la largeur large (1180 px). */
-const section = (style, children, { className } = {}) => B("core/group", {
-  tagName: "section", align: "full", className: cls(`is-style-vx-${style}`, className),
+const section = (style, children, { className, backdrop } = {}) => B("core/group", {
+  tagName: "section", align: "full", className: cls(`is-style-vx-${style}`, className), ...(backdrop ? { vxBackdrop: backdrop } : {}),
   style: { spacing: { padding: { top: sp(24), bottom: sp(24) }, blockGap: sp(12) } },
   layout: { type: "constrained" },
 }, children);
@@ -300,7 +300,7 @@ const countdown = () => section("minimal", [
   head({ eb: "Portes ouvertes", title: "Venez voir <em>l'atelier</em>", text: "Samedi 13 mars, de 10 h à 18 h : démonstrations de pose, devis sur place et café offert.", center: true }),
   B("vitrine/countdown", { target: "2027-03-13T10:00", endMessage: "<strong>C'est aujourd'hui !</strong> Nous vous attendons jusqu'à 18 h, 12 rue des Tanneurs."}),
   btns([["Préparer ma visite", "arrow", "#contact"]], { layout: { type: "flex", justifyContent: "center" } }),
-]);
+], { backdrop: "halo" });
 
 /* Bandeau de confiance : note réelle, labels vérifiables, garanties. Tout est saisi par l'entreprise. */
 const badge = (name, detail) => B("core/group", { className: "is-style-vx-badge", style: { spacing: { blockGap: "2px" } }, layout: { type: "flex", orientation: "vertical" } }, [P(name), P(detail)]);

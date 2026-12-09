@@ -46,6 +46,24 @@ Les valeurs sont lues automatiquement dans le moteur CSS (`--v-bg`, `--v-ink`, `
 
 Deux sections pleine largeur qui se suivent sont posées bord à bord (pas d'espace de bloc entre elles).
 
+### Motif de fond
+
+Un Groupe porte un seul style de bloc (sa section Minimal, Sombre…). Le motif est donc un réglage à part, qui s'ajoute au style : sélectionner le Groupe, onglet **Styles**, panneau **Motif de fond**.
+
+| Motif | Dessin |
+| --- | --- |
+| Grille | Lignes de 1 px tous les 56 px, couleur du texte à 8 % |
+| Points | Points de 2 px tous les 22 px, couleur du texte à 22 % |
+| Croisillons | Petites croix de 10 px tous les 48 px, couleur du texte à 22 % |
+| Halo coloré en haut | Dégradé radial de la première couleur d'ambiance du style (`--v-a1` : gris clair en Minimal, rouge en Swiss, vert en Aurora, pêche en Mesh) |
+| Fondu coloré vers le bas | Dégradé linéaire de la deuxième couleur d'ambiance (`--v-a2`) |
+
+- Grille, points et croisillons s'estompent vers les bords (masque radial en intersection) : le centre, où se trouve le texte, reste lisible et les côtés propres.
+- Dessin en CSS pur sur le pseudo-élément `::after`, sous le contenu ; les fonds animés Aurora, Mesh et Sombre utilisent `::before` et restent visibles dessous. Aucune image, aucun script.
+- Rendu : attribut `vxBackdrop` ajouté au bloc Groupe, traduit au rendu en classes `has-vx-backdrop has-vx-backdrop-{motif}` (`inc/backdrop.php`) ; la fonction `save` du Groupe n'est pas modifiée, aucun risque de bloc invalide. Dans l'éditeur, le canevas reçoit les mêmes classes : l'aperçu est exact.
+- Masqué en mode de contraste forcé. Un Groupe à position collante ou fixe garde sa position.
+- Exemple livré : composition « Compte à rebours » (halo).
+
 ## Styles de bloc
 
 | Bloc | Style | Effet |
