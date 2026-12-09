@@ -58,6 +58,7 @@ Deux sections pleine largeur qui se suivent sont posées bord à bord (pas d'esp
 | Couverture, Image, Groupe | Cadre | Rayon du style ; sans média, fond doux aux couleurs de la section. |
 | Paragraphe | Chiffre | Famille et graisse des titres, taille `headline`, chiffres tabulaires, exposant atténué. |
 | Citation | Témoignage | Guillemet d'accent, corps agrandi, citation en légende. |
+| Groupe (Ligne) | Pointillés | Ligne de tarif : premier bloc à gauche, dernier bloc à droite (prix en gras, chiffres tabulaires, jamais coupé), pointillés de liaison entre les deux, alignés sur la ligne de base. Fonctionne sur tout groupe en mise en page Ligne : insérer un Groupe › Ligne, y mettre deux paragraphes, choisir le style. |
 
 Ces styles lisent les variables `--v-*` de la section qui les contient : un même Bouton « Contour » change d'aspect en passant d'une section Minimal à une section Swiss.
 
@@ -86,7 +87,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 
 **Compositions HTML (29)** : le contenu est un bloc « HTML personnalisé » ; textes, liens et images se modifient dans le code du bloc. Pour une photo, remplacez `<div class="vx-media" …></div>` par `<div class="vx-media"><img src="…" alt="…"></div>`.
 
-**Compositions natives (18)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
+**Compositions natives (19)** : uniquement des blocs du cœur, sans classe de mise en page. Tout se règle dans l'éditeur visuel avec les outils natifs :
 
 | Besoin | Outil WordPress utilisé |
 | --- | --- |
@@ -95,6 +96,7 @@ Le Groupe porte le style ; la section `.vx` à l'intérieur n'a pas d'attribut `
 | Bento | Même grille ; chaque tuile règle sa **largeur** et sa **hauteur** en colonnes et rangées (Réglages › Disposition). WordPress replie les tuiles larges sur petit écran. |
 | Galerie filtrable | Bloc **Galerie filtrable** : grille native, un bloc « Élément de galerie » par projet, catégories saisies sur chaque élément ; les boutons de filtre se créent seuls |
 | Avant / après | Bloc **Avant / après** : un grand comparateur en 16:9, puis deux chantiers en cartes (format 4:3) dans une grille de 2 colonnes |
+| Carte des prestations | Grille de cartes par catégorie ; chaque prestation : une ligne « nom, pointillés, prix » (style de groupe **Pointillés**) et son détail en dessous |
 | Prestations en onglets | En-tête puis bloc **Onglets** en largeur « large » : dans chaque onglet, colonnes avec titre, texte, liste cochée, bouton et Couverture pour la photo |
 | Simulateur de devis | En-tête puis bloc **Simulateur de devis** en largeur « large » : questions à gauche, estimation collante à droite (barre de prix collée en bas de l'écran sur mobile) |
 | Accès | Colonnes : adresse liée, bloc **Horaires d'ouverture**, boutons Appeler et Écrire liés, et bloc **Carte** (4:3) à droite |
@@ -136,7 +138,7 @@ Pour changer de style : sélectionner la section, panneau Styles, choisir « Vit
 
 ### Structure verrouillée
 
-Chaque composition livrée (18 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
+Chaque composition livrée (19 natives, 5 pages, 2 synchronisées, 29 HTML) a une structure fixe :
 
 | Possible | Impossible |
 | --- | --- |
@@ -252,7 +254,7 @@ Vérifié dans WordPress 6.9.4 avec un visiteur sur le fuseau de New York et le 
 
 Les compositions natives ne contiennent aucun HTML écrit à la main. `src/native.mjs` décrit des arbres de blocs ; `tools/serialize-native.mjs` les passe à `createBlock()` puis `serialize()` de WordPress 6.9 (`@wordpress/blocks` et `@wordpress/block-library` à l'étiquette npm `wp-6.9`) et écrit `src/native/*.html`. Le balisage est donc celui que l'éditeur produirait lui-même.
 
-Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 18 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 84 fichiers et 1 890 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
+Le même outil valide ensuite tout ce qui est livré (`parse` puis `validateBlock`) : 29 compositions HTML, 19 compositions natives, 5 pages, 2 compositions synchronisées, 5 gabarits et 2 parties (et une seconde fois les compositions natives telles que copiées dans l'extension), soit 86 fichiers et 2 098 blocs, aucun invalide. Les blocs Vitrine y sont enregistrés depuis leur `block.json` réel. Vérifié aussi dans un WordPress 6.9.4 réel : aucune erreur de validation dans l'éditeur.
 
 ```bash
 cd design-system/vitrine/tools && npm install && node serialize-native.mjs && cd .. && node build.mjs

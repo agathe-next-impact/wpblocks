@@ -14,7 +14,7 @@ Sections de site vitrine animées en 9 styles, construites sur les fonctions nat
   Styles > Blocs > Groupe.
 * Styles de bloc : Bouton (Contour, Tonal, Flèche), Groupe et Colonne (Carte), Paragraphe (Sur-titre, Accroche,
   Atténué), Liste (Coches), Citation (Témoignage). Ils s'adaptent au style de la section qui les contient.
-* 18 compositions en blocs natifs (catégorie « Vitrine · Blocs natifs »), 5 pages complètes proposées à la création d’une page, et 29 compositions HTML.
+* 19 compositions en blocs natifs (catégorie « Vitrine · Blocs natifs »), 5 pages complètes proposées à la création d’une page, et 29 compositions HTML.
 * 16 blocs interactifs (API Interactivity) : Compteur animé, Tarifs mensuel ou annuel, Prix, Défilement continu, Carrousel, Galerie filtrable, Élément de galerie, Avant / après, Horaires d'ouverture, Carte chargée au clic, Simulateur de devis, Question du simulateur, Onglets, Onglet, Formulaire de contact, Champ.
 * Formulaire de contact natif : envoi sans rechargement, e-mail à l'adresse des Coordonnées, messages enregistrés dans le menu « Messages », antispam sans service externe.
 * Coordonnées saisies une fois (Réglages › Général) et liées aux blocs par l'API Block Bindings.

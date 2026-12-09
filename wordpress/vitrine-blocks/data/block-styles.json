@@ -983,6 +983,16 @@
   },
   {
     "blockTypes": [
+      "core/group"
+    ],
+    "name": "vx-leader",
+    "label": "Pointillés",
+    "style_data": {
+      "css": "&{align-items:baseline;flex-wrap:nowrap;align-self:stretch}& > *{margin:0}& > :first-child{order:0;min-width:0}&::after{content:\"\";order:1;flex:1 1 1.5rem;min-width:1.5rem;align-self:baseline;border-bottom:2px dotted currentColor;opacity:.3;transform:translateY(-.3em)}& > :last-child{order:2;flex:none;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}"
+    }
+  },
+  {
+    "blockTypes": [
       "core/quote"
     ],
     "name": "vx-testimonial",

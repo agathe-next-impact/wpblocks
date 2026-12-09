@@ -292,6 +292,21 @@ const siteInfo = (opts = {}) => stack([
 ].map(([k, key, v]) => stack([P(k, { className: "is-style-vx-eyebrow" }), P(v, { fontSize: "lead", ...bind({ content: key }, k) })], 1))
   .concat(stack([P("Horaires", { className: "is-style-vx-eyebrow" }), B("vitrine/hours", { groupDays: true })], 2)), 6, opts);
 
+/* Carte des prestations : lignes « nom, détail, pointillés, prix » (style de groupe Pointillés) */
+const priceRow = (name, detail, price) => stack([
+  B("core/group", { className: "is-style-vx-leader", style: { spacing: { blockGap: sp(3) } }, layout: { type: "flex", flexWrap: "nowrap" } },
+    P(`<strong>${name}</strong>`), P(price)),
+  detail ? P(detail, { className: "is-style-vx-muted", fontSize: "caption" }) : null,
+].filter(Boolean), 1, { justify: "stretch" });
+const priceCard = (title, rows) => card([H(title, 3, { fontSize: "title" }), stack(rows.map((r) => priceRow(...r)), 4, { justify: "stretch" })]);
+const priceList = () => section("minimal", [
+  head({ eb: "Tarifs", title: "Nos prestations <em>à la carte</em>", text: "Prix toutes taxes comprises, durée indicative. Un forfait sur mesure est proposé pour les mariages et les événements." }),
+  grid("28rem", [
+    priceCard("Coupe et coiffage", [["Coupe femme", "Shampoing, coupe, brushing · 45 min", "48 €"], ["Coupe homme", "Shampoing, coupe, coiffage · 30 min", "29 €"], ["Coupe enfant", "Moins de 12 ans · 20 min", "18 €"], ["Brushing", "Cheveux courts à longs · 30 min", "26 à 34 €"]]),
+    priceCard("Couleur et soins", [["Couleur racines", "Une teinte · 1 h", "45 €"], ["Balayage", "Patine comprise · 2 h", "à partir de 85 €"], ["Soin profond", "Masque et massage du cuir chevelu · 20 min", "22 €"], ["Lissage", "Kératine végétale · 2 h 30", "150 €"]]),
+  ]),
+]);
+
 /* Onglets : une prestation par onglet (texte, liste, bouton et photo), accordéon sur mobile */
 const tabPane = (label, title, text, items, photo) => B("vitrine/tab", { label },
   B("core/columns", { verticalAlignment: "center", style: { spacing: { blockGap: { left: sp(12) } } } },
@@ -414,6 +429,7 @@ export const nativePatterns = [
   S("native-before-after", "Avant / après", "Bloc « Avant / après » : deux photos superposées et une poignée à faire glisser (souris, toucher, clavier). Un grand comparateur puis deux chantiers en cartes.", beforeAfter()),
   S("native-bento", "Grille bento", "Grille native à tuiles de tailles différentes (réglages Largeur et Hauteur de chaque tuile), compteurs et carte accent.", bento()),
   S("native-story", "Récit au défilement", "Colonne gauche collante (position sticky native) et étapes qui apparaissent une à une à droite.", story()),
+  S("native-price-list", "Carte des prestations", "Prestations par catégorie en cartes : nom, détail ou durée, pointillés de liaison et prix (style de groupe « Pointillés »). Le style s'applique aussi à tout groupe « Ligne » inséré librement.", priceList()),
   S("native-tabs", "Prestations en onglets", "Bloc « Onglets » : une prestation par onglet (texte, liste, bouton, photo), clavier et lecteurs d'écran gérés, accordéon sous 600 px de large.", tabs()),
   S("native-estimate", "Simulateur de devis", "Bloc « Simulateur de devis » : surface, choix et options avec leurs prix, fourchette recalculée en direct, et bouton qui place le détail dans le formulaire de contact.", estimate()),
   S("native-access", "Accès et carte", "Adresse et horaires liés aux Coordonnées Vitrine, statut d'ouverture en direct, boutons Appeler et Écrire, et bloc « Carte » chargé seulement au clic du visiteur (aucune requête vers OpenStreetMap avant).", access()),
@@ -428,7 +444,7 @@ const page = (slug, title, description, trees) => ({
 export const pagePatterns = [
   page("page-accueil", "Page d'accueil", "Héros, logos, services, prestations en onglets, chiffres, réalisations, témoignages et appel à l'action.", [hero(), logos(), services(), tabs(), stats(), projects(), testimonials(), cta()]),
   page("page-accueil-image", "Page d'accueil avec photo", "Héros plein écran en Couverture, grille bento, méthode en récit au défilement, témoignages, FAQ et appel à l'action.", [heroCover(), bento(), story(), testimonials(), faq(), cta()]),
-  page("page-tarifs", "Page tarifs", "Formules avec bascule mensuel ou annuel, simulateur de devis, questions fréquentes et appel à l'action.", [pricing(), estimate(), faq(), cta()]),
+  page("page-tarifs", "Page tarifs", "Formules avec bascule mensuel ou annuel, carte des prestations, simulateur de devis, questions fréquentes et appel à l'action.", [pricing(), priceList(), estimate(), faq(), cta()]),
   page("page-realisations", "Page réalisations", "Galerie filtrable des projets, avant / après, témoignages et appel à l'action.", [gallery(), beforeAfter(), testimonials(), cta()]),
   page("page-contact", "Page contact", "Coordonnées liées, formulaire de contact, accès avec carte et questions fréquentes.", [contact(), access(), faq()]),
 ];

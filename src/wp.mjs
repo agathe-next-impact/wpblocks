@@ -183,6 +183,11 @@ export function blockStyles() {
       spacing: { padding: { left: "0" } },
       css: `&{list-style:none;display:grid;gap:10px}& li{position:relative;padding-left:28px}& li::before{content:"";position:absolute;left:0;top:.2em;width:18px;height:18px;background:var(--v-accent,currentColor);-webkit-mask:${CHECK} center/contain no-repeat;mask:${CHECK} center/contain no-repeat}`,
     } },
+    /* Ligne de tarif : nom (et détail) à gauche, prix à droite, pointillés de liaison entre les deux.
+       Le pseudo-élément est un élément flexible placé entre les enfants (order). */
+    { blockTypes: ["core/group"], name: "vx-leader", label: "Pointillés", style_data: {
+      css: "&{align-items:baseline;flex-wrap:nowrap;align-self:stretch}& > *{margin:0}& > :first-child{order:0;min-width:0}&::after{content:\"\";order:1;flex:1 1 1.5rem;min-width:1.5rem;align-self:baseline;border-bottom:2px dotted currentColor;opacity:.3;transform:translateY(-.3em)}& > :last-child{order:2;flex:none;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}",
+    } },
     { blockTypes: ["core/quote"], name: "vx-testimonial", label: "Témoignage", style_data: {
       border: { width: "0", style: "none" },
       spacing: { padding: { left: "0", right: "0" } },

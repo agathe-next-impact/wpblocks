@@ -516,6 +516,18 @@
     "viewportWidth": 1280
   },
   {
+    "slug": "vitrine/native-price-list",
+    "file": "native-price-list.html",
+    "title": "Carte des prestations",
+    "description": "Prestations par catégorie en cartes : nom, détail ou durée, pointillés de liaison et prix (style de groupe « Pointillés »). Le style s'applique aussi à tout groupe « Ligne » inséré librement.",
+    "categories": [
+      "vitrine",
+      "vitrine-natifs"
+    ],
+    "style": "minimal",
+    "viewportWidth": 1280
+  },
+  {
     "slug": "vitrine/native-tabs",
     "file": "native-tabs.html",
     "title": "Prestations en onglets",
@@ -603,7 +615,7 @@
     "slug": "vitrine/page-tarifs",
     "file": "page-tarifs.html",
     "title": "Page tarifs",
-    "description": "Formules avec bascule mensuel ou annuel, simulateur de devis, questions fréquentes et appel à l'action.",
+    "description": "Formules avec bascule mensuel ou annuel, carte des prestations, simulateur de devis, questions fréquentes et appel à l'action.",
     "categories": [
       "vitrine",
       "vitrine-pages"
